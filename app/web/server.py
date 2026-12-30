@@ -3,7 +3,7 @@
 하는 일
 1. 저장된 실행(output/examples/*.json)을 키 없이 다시 보여 준다.
 2. 새 실행을 받아 jobs.JobManager에 맡기고 진행 상태를 돌려준다.
-3. 접속자의 키는 X-OpenAI-Key, X-Tavily-Key 헤더로만 받고 되돌려 보여 주지 않는다.
+3. 접속자의 키는 X-OpenAI-Key, X-Tavily-Key, X-YouTube-Key 헤더로만 받고 되돌려 보여 주지 않는다.
 4. 입력과 본문 크기를 검사하고, 보안 헤더를 붙이고, 응답에서 서버 키 값을 가린다.
 
 근거: docs/03-data-and-api.md API, docs/05-security-and-cost.md, docs/06-deployment.md
@@ -25,7 +25,7 @@ from starlette.exceptions import HTTPException
 
 from app.config import ROOT, get_settings
 from app.domain.models import Request, Run
-from app.web.jobs import JobManager, Rejected, utc_now
+from app.web.jobs import JobManager, Rejected, utc_now, warm_up
 
 log = logging.getLogger(__name__)
 
@@ -34,6 +34,7 @@ MAX_BODY_BYTES = 10 * 1024
 MAX_EXAMPLE_BYTES = 5 * 1024 * 1024
 KEY_HEADER = "x-openai-key"
 TAVILY_HEADER = "x-tavily-key"
+YOUTUBE_HEADER = "x-youtube-key"
 SECURITY_HEADERS = {
     "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
                                "object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
@@ -94,7 +95,7 @@ def create_app(runner=None, examples_dir=None, settings_fn=get_settings, now_fn=
         """어떤 경로로든 서버 키가 결과에 섞였으면 가린다."""
         text = json.dumps(data, ensure_ascii=False)
         settings = settings_fn()
-        for key in (settings.openai_api_key, settings.tavily_api_key):
+        for key in (settings.openai_api_key, settings.tavily_api_key, settings.youtube_api_key):
             if len(key) >= 8:
                 text = text.replace(key, "[가림]")
         return Response(text.encode("utf-8", "replace"), status_code=status, media_type="application/json")
@@ -168,10 +169,11 @@ def create_app(runner=None, examples_dir=None, settings_fn=get_settings, now_fn=
             return error(400, INPUT_MESSAGES.get(name, "입력 형식이 올바르지 않습니다."))
         api_key = http.headers.get(KEY_HEADER, "")
         tavily_key = http.headers.get(TAVILY_HEADER, "")
-        if any(key and not valid_key(key) for key in (api_key, tavily_key)):
+        youtube_key = http.headers.get(YOUTUBE_HEADER, "")
+        if any(key and not valid_key(key) for key in (api_key, tavily_key, youtube_key)):
             return error(400, "API 키 형식이 올바르지 않습니다. 공백 없이 20~300자인지 확인해 주세요.")
         try:
-            run_id = jobs.submit(request, client_address(http), api_key, tavily_key)
+            run_id = jobs.submit(request, client_address(http), api_key, tavily_key, youtube_key)
         except Rejected as exc:
             return error(exc.status, exc.message)
         return JSONResponse({"id": run_id}, status_code=202)
@@ -192,3 +194,5 @@ def create_app(runner=None, examples_dir=None, settings_fn=get_settings, now_fn=
 
 
 app = create_app()
+if os.getenv("RENDER"):
+    warm_up()

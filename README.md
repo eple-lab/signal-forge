@@ -60,7 +60,7 @@ Copy-Item .env.example .env
 .venv\Scripts\python.exe -m uvicorn app.web.server:app --port 8000
 ```
 
-`.env`에 `OPENAI_API_KEY`를 넣고 `http://127.0.0.1:8000`을 엽니다. `TAVILY_API_KEY`와 `YOUTUBE_API_KEY`는 선택입니다. 키가 없어도 저장된 실행은 볼 수 있습니다.
+`.env`에 `OPENAI_API_KEY`를 넣고 `http://127.0.0.1:8000`을 엽니다. `TAVILY_API_KEY`와 `YOUTUBE_API_KEY`는 선택입니다. 키가 없어도 미리 돌린 실제 실행 하나를 볼 수 있습니다.
 
 테스트는 모델과 네트워크를 부르지 않습니다.
 

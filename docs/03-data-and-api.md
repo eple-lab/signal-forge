@@ -38,7 +38,7 @@
 | `output/compare.json` | 지표 | 올림 |
 
 ## API
-키는 `POST /api/runs`의 `X-OpenAI-Key`, `X-Tavily-Key`(선택) 헤더로만 받는다. 서버에 `.env` 키가 있으면 생략할 수 있다.
+키는 `POST /api/runs`의 `X-OpenAI-Key`, `X-YouTube-Key`(선택), `X-Tavily-Key`(선택) 헤더로만 받는다. 서버에 `.env` 키가 있으면 생략할 수 있다.
 
 | 요청 | 하는 일 | 응답 |
 | --- | --- | --- |

@@ -5,7 +5,7 @@
   1. 저장된 실행을 불러 보여 주고, 새 실행을 걸고 2초마다 상태를 묻는다.
   2. 보드, 팀이 일한 과정, 시간 막대, 사용량·경고를 그린다.
   3. 바깥에서 온 글은 모두 textContent로 넣고, 링크는 http와 https만 연다.
-  4. API 키(OpenAI, Tavily)는 입력칸에만 두었다가 헤더로 한 번 보내고 비운다. 저장소, 쿠키, 주소에 넣지 않는다.
+  4. API 키(OpenAI, Tavily, YouTube)는 입력칸에만 두었다가 헤더로 한 번 보내고 비운다. 저장소, 쿠키, 주소에 넣지 않는다.
 
   근거: docs/03-data-and-api.md, docs/05-security-and-cost.md 웹과 수집
 
@@ -211,7 +211,8 @@ async function submit(event) {
   if (submitting || $("run").disabled) return;
   const key = $("key").value.trim();
   const tavily = $("tavily").value.trim();
-  if ((key && !KEY_RULE.test(key)) || (tavily && !KEY_RULE.test(tavily))) {
+  const youtube = $("youtube").value.trim();
+  if ((key && !KEY_RULE.test(key)) || (tavily && !KEY_RULE.test(tavily)) || (youtube && !KEY_RULE.test(youtube))) {
     notice("API 키 형식이 올바르지 않습니다. 공백 없이 20~300자인지 확인해 주세요.");
     return;
   }
@@ -222,9 +223,11 @@ async function submit(event) {
   const headers = { "Content-Type": "application/json" };
   if (key) headers["X-OpenAI-Key"] = key;
   if (tavily) headers["X-Tavily-Key"] = tavily;
+  if (youtube) headers["X-YouTube-Key"] = youtube;
   submitting = true;
   $("key").value = "";
   $("tavily").value = "";
+  $("youtube").value = "";
   updateRunButton();
   notice("");
   try {
@@ -542,7 +545,7 @@ $("query").addEventListener("input", () => {
   updateRunButton();
 });
 $("key").addEventListener("input", updateRunButton);
-window.addEventListener("pagehide", () => { $("key").value = ""; $("tavily").value = ""; });
+window.addEventListener("pagehide", () => { $("key").value = ""; $("tavily").value = ""; $("youtube").value = ""; });
 $("saved").addEventListener("change", (e) => { if (e.target.value) openSaved(e.target.value, true); });
 $("back").addEventListener("click", () => { if (activeId) { follow(activeId); reveal(); } });
 setInterval(() => { if (!activeId && !document.hidden) refreshStatus(); }, 15000);

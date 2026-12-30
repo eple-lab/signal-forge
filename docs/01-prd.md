@@ -57,7 +57,7 @@
 ### 채점 기준 2. 분업 구조
 - [ ] 판별 질문 세 개에 실제 입력을 근거로 답했다
 - [x] 분업 구조를 표로 정리했다: [아키텍처](02-architecture.md#분업-구조)
-- [x] 실행 로그에서 워커 시간이 겹친다: `output/examples/security-rss-only.json`의 워커 5명
+- [x] 실행 로그에서 워커 시간이 겹친다: `output/examples/demo-security.json`
 - [x] 호출과 재위임 상한이 코드에 있고 테스트를 통과한다: `tests/test_graph.py`
 
 ### 채점 기준 3. 비교와 판단

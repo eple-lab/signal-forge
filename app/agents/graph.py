@@ -85,10 +85,10 @@ class Team:
     """실행 하나의 기록과 한도를 맡는다. 워커 스레드가 함께 쓰므로 잠금을 둔다."""
 
     def __init__(self, request: Request, on_update: Callable[[Run], None] | None, coordinator, worker,
-                 model_name: str, tavily_key: str = ""):
+                 model_name: str, tavily_key: str = "", youtube_key: str = ""):
         self.request, self.on_update = request, on_update
         self.coordinator, self.worker_model = coordinator, worker
-        self.tavily_key = tavily_key
+        self.tavily_key, self.youtube_key = tavily_key, youtube_key
         self.lock = threading.Lock()
         self.started = time.monotonic()
         self.run = Run(id=f"run-{uuid.uuid4().hex[:12]}", mode="team", status="running", stage="collect",
@@ -128,7 +128,7 @@ class Team:
         snapshot = state.get("snapshot")
         if snapshot is None:
             from app.adapters.feeds import collect
-            snapshot = collect(self.request)
+            snapshot = collect(self.request, youtube_key=self.youtube_key)
         self.update(stage="plan", snapshot_id=snapshot.id, signal_count=len(snapshot.signals),
                     source_errors=snapshot.source_errors, quarantined=snapshot.quarantined)
         if not snapshot.signals:
@@ -273,13 +273,14 @@ class Team:
 
 def run_team(request: Request, snapshot: Snapshot | None = None, on_update: Callable[[Run], None] | None = None,
              models: tuple | None = None, api_key: str | None = None,
-             tavily_key: str | None = None) -> Run:
+             tavily_key: str | None = None, youtube_key: str | None = None) -> Run:
     """팀을 끝까지 돌린다. 실패해도 예외 대신 status="failed"인 기록을 돌려준다."""
     settings = get_settings()
     names = list(dict.fromkeys([settings.coordinator_model, settings.worker_model]))
-    # 접속자가 자기 키로 돌릴 때는 서버의 Tavily 키를 쓰지 않는다(하루 한도 없이 할당량이 나가는 것을 막기 위해)
+    # 접속자가 자기 키로 돌릴 때는 서버의 Tavily·유튜브 키를 쓰지 않는다(하루 한도 없이 할당량이 나가는 것을 막기 위해)
     web_key = (tavily_key or "").strip() or ("" if api_key else settings.tavily_api_key)
-    team = Team(request, on_update, None, None, " / ".join(names), web_key)
+    video_key = (youtube_key or "").strip() or ("" if api_key else settings.youtube_api_key)
+    team = Team(request, on_update, None, None, " / ".join(names), web_key, video_key)
     try:
         team.coordinator, team.worker_model = models or (make_model(settings.coordinator_model, api_key),
                                                          make_model(settings.worker_model, api_key))

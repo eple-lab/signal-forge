@@ -42,16 +42,23 @@ class Settings:
 
 
 def get_settings() -> Settings:
-    """부를 때마다 환경변수를 다시 읽는다(테스트에서 바꾸기 쉽게)."""
+    """부를 때마다 환경변수를 다시 읽는다(테스트에서 바꾸기 쉽게).
+
+    배포 서버(Render가 RENDER 변수를 넣어 준다)에서는 서버에 키가 있어도 쓰지 않는다.
+    키는 사용자에게서만 받는다(결정 0005).
+    """
     try:
         daily = max(0, int(os.getenv("DEMO_DAILY_RUNS") or 10))
     except ValueError:
         daily = 10
+    def key(name: str) -> str:
+        return "" if os.getenv("RENDER") else (os.getenv(name) or "").strip()
+
     return Settings(
-        openai_api_key=(os.getenv("OPENAI_API_KEY") or "").strip(),
+        openai_api_key=key("OPENAI_API_KEY"),
         coordinator_model=os.getenv("COORDINATOR_MODEL") or "gpt-5.6-luna",
         worker_model=os.getenv("WORKER_MODEL") or "gpt-5.6-luna",
         demo_daily_runs=daily,
-        youtube_api_key=(os.getenv("YOUTUBE_API_KEY") or "").strip(),
-        tavily_api_key=(os.getenv("TAVILY_API_KEY") or "").strip(),
+        youtube_api_key=key("YOUTUBE_API_KEY"),
+        tavily_api_key=key("TAVILY_API_KEY"),
     )

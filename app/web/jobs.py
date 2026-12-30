@@ -3,7 +3,7 @@
 하는 일
 1. 실행 중 여부, 서버 키의 하루 한도(UTC 날짜), 같은 접속자의 60초 제한을 잠금 안에서 확인하고 자리를 잡는다.
 2. 백그라운드 스레드 1개에서 팀을 돌리고 진행 상태를 메모리에 최근 20개만 보관한다.
-3. 접속자가 준 모델 키와 Tavily 키는 작업 스레드 인자로만 넘기고 기록, 전역 상태, 로그에 남기지 않는다.
+3. 접속자가 준 키(OpenAI, Tavily, 유튜브)는 작업 스레드 인자로만 넘기고 기록, 전역 상태, 로그에 남기지 않는다.
 4. 접속자 주소 원문은 저장하지도 로그에 남기지도 않는다.
 
 근거: docs/05-security-and-cost.md 비용 한도와 로그, docs/03-data-and-api.md API
@@ -42,11 +42,19 @@ class Rejected(Exception):
 
 
 def default_runner(request: Request, snapshot=None, on_update=None, api_key: str | None = None,
-                   tavily_key: str | None = None) -> Run:
+                   tavily_key: str | None = None, youtube_key: str | None = None) -> Run:
     # 에이전트 코드는 무거우므로 실행할 때 불러온다.
     from app.agents.graph import run_team
 
-    return run_team(request, snapshot=snapshot, on_update=on_update, api_key=api_key, tavily_key=tavily_key)
+    return run_team(request, snapshot=snapshot, on_update=on_update, api_key=api_key, tavily_key=tavily_key,
+                    youtube_key=youtube_key)
+
+
+def warm_up() -> None:
+    """무거운 에이전트 코드를 미리 불러온다. 느린 무료 서버에서 첫 실행이 오래 멈춘 듯 보이는 것을 줄인다."""
+    def load():
+        import app.agents.graph  # noqa: F401
+    threading.Thread(target=load, daemon=True).start()
 
 
 def utc_now() -> datetime:
@@ -95,7 +103,8 @@ class JobManager:
             remaining = max(0, settings.demo_daily_runs - self._used_today())
             return {"server_key": bool(settings.openai_api_key), "remaining_today": remaining, "busy": self._busy}
 
-    def submit(self, request: Request, client: str, api_key: str = "", tavily_key: str = "") -> str:
+    def submit(self, request: Request, client: str, api_key: str = "", tavily_key: str = "",
+               youtube_key: str = "") -> str:
         """api_key가 있으면 그것으로 돌리고, 없으면 서버 키를 쓴다. 하루 한도는 서버 키 실행만 센다."""
         settings = self.settings_fn()
         if not api_key and not settings.openai_api_key:
@@ -116,7 +125,8 @@ class JobManager:
                                      created_at=self.now_fn().isoformat())
             while len(self._runs) > KEEP_RUNS:
                 self._runs.popitem(last=False)
-            self._thread = threading.Thread(target=self._work, args=(run_id, request, api_key, tavily_key), daemon=True)
+            self._thread = threading.Thread(target=self._work, daemon=True,
+                                            args=(run_id, request, api_key, tavily_key, youtube_key))
             self._thread.start()  # _work가 기록을 바꾸려면 이 잠금이 풀려야 한다
             self._busy = True
             if not api_key:
@@ -147,15 +157,15 @@ class JobManager:
             copy.created_at = copy.created_at or old.created_at
             self._runs[run_id] = copy
 
-    def _work(self, run_id: str, request: Request, api_key: str, tavily_key: str) -> None:
-        keys = [k for k in (api_key, tavily_key) if k]
+    def _work(self, run_id: str, request: Request, api_key: str, tavily_key: str, youtube_key: str) -> None:
+        keys = [k for k in (api_key, tavily_key, youtube_key) if k]
 
         def on_update(run: Run) -> None:
             self._store(run_id, run, keys)
 
         try:
             final = self.runner(request, on_update=on_update, api_key=api_key or None,
-                                tavily_key=tavily_key or None).model_copy(deep=True)
+                                tavily_key=tavily_key or None, youtube_key=youtube_key or None).model_copy(deep=True)
             if final.status not in ("done", "failed"):
                 final.status = "done" if final.board else "failed"
             if final.status == "done":

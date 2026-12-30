@@ -401,7 +401,9 @@ def select(signals: list[Signal], limit: int = MAX_SIGNALS) -> list[Signal]:
     return [s.model_copy(update={"id": f"s{n}"}) for n, s in enumerate(videos + trends + (shared + rest)[:limit - len(videos) - len(trends)], 1)]
 
 
-def collect(request: Request, now: datetime | None = None, client: httpx.Client | None = None) -> Snapshot:
+def collect(request: Request, now: datetime | None = None, client: httpx.Client | None = None,
+            youtube_key: str | None = None) -> Snapshot:
+    """youtube_key가 None이면 .env 키를, 빈 글이면 유튜브 없이 모은다."""
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     own_client = client is None
     client = client or httpx.Client(timeout=REQUEST_TIMEOUT_S)
@@ -411,7 +413,7 @@ def collect(request: Request, now: datetime | None = None, client: httpx.Client 
     try:
         jobs = [(s.label, pool.submit(_collect_one, s, client, request, now, deadline))
                 for s in SOURCES[request.field]]
-        youtube_key = get_settings().youtube_api_key
+        youtube_key = get_settings().youtube_api_key if youtube_key is None else youtube_key.strip()
         if youtube_key:
             from app.adapters import youtube  # youtube가 이 파일의 함수를 쓰므로 여기서 불러온다
             jobs.append(("YouTube", pool.submit(youtube.search, request, youtube_key, client, now)))

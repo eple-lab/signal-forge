@@ -1,0 +1,970 @@
+{
+ "id": "run-242b33c086e6",
+ "mode": "team",
+ "status": "done",
+ "stage": "done",
+ "created_at": "2026-12-30T03:16:08.097+00:00",
+ "request": {
+  "query": "보안 담당자가 이번 주에 챙겨야 할 이슈",
+  "field": "ai_dev",
+  "hours": 48,
+  "audience": "회사 보안 담당자"
+ },
+ "model": "gpt-5.6-luna",
+ "snapshot_id": "snap-ai_dev-48h-20261230T031131",
+ "signal_count": 80,
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "구글 제미나이 코드 유출 및 모델 가중치 탈취 여부",
+   "instruction": "구글 해킹으로 제미나이 2종의 코드가 유출됐다는 보도의 사실관계와 공격 경로, 영향받은 제품·저장소를 확인하라. 모델 가중치가 탈취됐는지는 아직 불명확하므로 확인된 사실과 추정을 구분하고, 유사한 비밀·소스코드 노출 여부 점검 및 접근권한 재검토 필요성을 판단하라.",
+   "signal_ids": [
+    "s19"
+   ]
+  },
+  {
+   "id": "t2",
+   "title": "클로드의 PC·스마트폰 정보 수집 논란",
+   "instruction": "앤트로픽이 클로드를 통해 PC·스마트폰 정보를 수집했다가 중단했다는 내용에서 수집 대상, 동의 방식, 실제 전송·보관 여부와 적용 범위를 확인하라. 회사 내 AI 에이전트·브라우저·디바이스 연동 기능에 대해 권한 최소화, 데이터 유출 방지, 사용 중단 또는 정책 변경이 필요한지 판단하라.",
+   "signal_ids": [
+    "s29"
+   ]
+  },
+  {
+   "id": "t3",
+   "title": "AI를 악용한 금융권 공격 위험 증가",
+   "instruction": "글로벌 은행들이 AI 해킹에 대응해 보안 예산을 확대하고 있다는 보도의 구체적 공격 유형, 피해 사례, 신뢰할 만한 외부 근거를 확인하라. 회사의 개발·운영 환경에서 생성형 AI를 이용한 피싱, 자동화 공격, 코드·자격증명 탈취 가능성을 기준으로 이번 주 우선 점검할 탐지 규칙과 방어 통제를 제안하라.",
+   "signal_ids": [
+    "s62"
+   ]
+  },
+  {
+   "id": "t4",
+   "title": "26년 된 glibc 로컬 권한상승 취약점",
+   "instruction": "비밀번호 없이 로컬 사용자가 root 권한을 얻을 수 있다는 glibc 취약점의 CVE, 영향을 받는 버전·배포판, 익스플로잇 조건과 패치 가능 여부를 확인하라. AI 개발 서버, 추론 인프라, CI/CD 러너에 취약 버전이 있는지 우선 검사하고, 패치 전에는 로컬 계정·컨테이너·권한 경계를 강화할 필요가 있는지 판단하라.",
+   "signal_ids": [
+    "s53"
+   ]
+  }
+ ],
+ "results": [
+  {
+   "task_id": "t1",
+   "attempt": 1,
+   "status": "ok",
+   "verdict": "watch",
+   "reason": "제미나이 4 카본과 하이드로젠의 코드가 외부 공격으로 탈취됐고 모델 가중치 유출 여부는 확인되지 않았다는 보도가 있으나, 현재 확인 가능한 독립 출처는 1곳뿐입니다. 따라서 사건의 사실관계와 공격 경로는 잠정적으로만 판단하며, 보안 담당자는 유사한 비밀·소스코드 노출 점검과 관련 접근권한 재검토를 우선 검토해야 합니다.",
+   "evidence": [
+    {
+     "signal_id": "s19",
+     "quote": "구글이 해커의 공격으로 최고급 AI 모델인 '제미나이 4 카본'과 고속 처리 모델인 '하이드로젠'의 코드를 탈취당했다."
+    },
+    {
+     "signal_id": "s19",
+     "quote": "AI의 핵심 자산인 모델 가중치까지 유출됐는지는 확인되지 않았다."
+    },
+    {
+     "signal_id": "s19",
+     "quote": "구글은 29일(현지시간) 공식 블로그를 통해 지난 24~25일 제미나이 모델을 가동하는 독립된 클라우드 테스트 환경이 외부 공격을 받았다고 밝혔다."
+    },
+    {
+     "signal_id": "s19",
+     "quote": "공격자는 직원 인증 정보와 관련된 취약점을 이용해 시스템에 침입"
+    }
+   ],
+   "not_found": [
+    "공격에 악용된 직원 인증 관련 취약점의 구체적인 종류와 최초 침투·확산 경로",
+    "유출된 코드의 범위, 구체적인 저장소·프로젝트·파일 목록",
+    "모델 가중치가 탈취됐는지 여부에 대한 확인 결과",
+    "영향받은 제품·서비스 및 고객 데이터 침해 여부",
+    "구글 공식 발표를 독립적으로 확인할 수 있는 두 번째 출처",
+    "유사한 비밀·소스코드 노출 여부와 접근권한 재검토가 실제로 수행됐는지 여부"
+   ],
+   "found": [
+    {
+     "id": "w1-1-1",
+     "source": "kingy.ai",
+     "kind": "article",
+     "title": "AI Launch Tracker: New AI Tools, Models & Agents | Kingy AI",
+     "text": "# AI Launch Tracker ## Showing 1–18 of 360 records ### Gemini 4 Hydrogen Google announced Gemini 4 Hydrogen on November 12, 2026. It is available through free and paid Gemini API and AI Studio tiers, with paid Google AI Pro and Ultra access in Antigravity. Google says free Gemini app access uses aut",
+     "url": "https://kingy.ai/ai-launch-tracker",
+     "domain": "kingy.ai",
+     "published_at": "2026-12-25T17:04:18+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w1-1-2",
+     "source": "siagentnews.com",
+     "kind": "article",
+     "title": "Google Gemini limits on cracking encryption may misfire",
+     "text": "# Google adds Gemini safeguards against breaking common cryptography, and some valid requests may be refused ## The short version - The safeguards started on Dec. 27, 2026. - The safeguards cover Gemini 4 Carbon and also Gemini 4 Neon. - Google says the guardrails followed talks with security defend",
+     "url": "https://siagentnews.com/articles/google-adds-gemini-safeguards-against-breaking-common-cryptography-and-011cac.html",
+     "domain": "siagentnews.com",
+     "published_at": "2026-12-28T00:04:40+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w1-1-3",
+     "source": "x.com",
+     "kind": "article",
+     "title": "Kunal Chowdhury on X: \"Google is locking down Gemini on encryption attacks: ✅ Blocks breaking common encryption ✅ Hits Gemi…\"",
+     "text": "# Kunal Chowdhury on X: \"Google is locking down Gemini on encryption attacks: ✅ Blocks breaking common encryption ✅ Hits Gemi…\" Google is locking down Gemini on encryption attacks: ✅ Blocks breaking common encryption ✅ Hits Gemini 4 Carbon & Neon ✅ Keeps PQC defense & study open ✅ Follows Dec 2 US f",
+     "url": "https://x.com/kunaldchowdhury/status/2137328858349355251",
+     "domain": "x.com",
+     "published_at": "2026-12-27T23:24:44+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w1-1-4",
+     "source": "instagram.com",
+     "kind": "article",
+     "title": "Korey llinas on Instagram: \"Today's Insight Letter: Google locks Gemini out of codebreaking. Google DeepMind said on December 27…\"",
+     "text": "# Korey llinas on Instagram: \"Today's Insight Letter: Google locks Gemini out of codebreaking. Google DeepMind said on December 27…\" Today's Insight Letter: Google locks Gemini out of codebreaking. Google DeepMind said on December 27 that it has started rolling out dedicated cryptanalysis safeguards",
+     "url": "https://www.instagram.com/reel/DheGXUoJVg-",
+     "domain": "instagram.com",
+     "published_at": "2026-12-27T23:23:49+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w1-1-5",
+     "source": "datastudios.org",
+     "kind": "article",
+     "title": "Google adds cryptanalysis blocks to Gemini 4 Carbon and Neon: what is blocked",
+     "text": "# Google adds cryptanalysis blocks to Gemini 4 Carbon and Neon ## GOOGLE'S PROHIBITED USE POLICY UPDATE ON JANUARY 5, 2027. ........ | | | | |---|---|---| | Reverse engineering or extracting models | Not explicit | Prohibited, with model weights as an example | | Blocking or modifying prompts and re",
+     "url": "https://www.datastudios.org/post/google-gemini-4-carbon-neon-cryptanalysis-safeguards",
+     "domain": "datastudios.org",
+     "published_at": "2026-12-27T19:52:53+00:00",
+     "metrics": {}
+    }
+   ],
+   "trace": {
+    "instruction": "요청: 보안 담당자가 이번 주에 챙겨야 할 이슈\n독자: 회사 보안 담당자\n분야: ai_dev\n기간: 최근 48시간\n\n맡은 이슈: 구글 제미나이 코드 유출 및 모델 가중치 탈취 여부\n확인할 것: 구글 해킹으로 제미나이 2종의 코드가 유출됐다는 보도의 사실관계와 공격 경로, 영향받은 제품·저장소를 확인하라. 모델 가중치가 탈취됐는지는 아직 불명확하므로 확인된 사실과 추정을 구분하고, 유사한 비밀·소스코드 노출 여부 점검 및 접근권한 재검토 필요성을 판단하라.\n다른 워커가 맡은 이슈: 클로드의 PC·스마트폰 정보 수집 논란; AI를 악용한 금융권 공격 위험 증가; 26년 된 glibc 로컬 권한상승 취약점\n\n맡은 신호:\n<external_content>\n[s19] article | AI타임스 | 2026-12-29T21:52 | 구글, 해킹으로 제미나이 2종 코드 유출...'가중치' 탈취 여부 미공개\n</external_content>",
+    "tool_calls": [
+     {
+      "tool": "read_signals",
+      "input": "s19"
+     },
+     {
+      "tool": "search_signals",
+      "input": "구글 제미나이 4 카본 하이드로젠 코드 유출 공격 경로 가중치"
+     },
+     {
+      "tool": "web_search",
+      "input": "Google Gemini 4 Carbon Hydrogen code stolen hack December 29 2026 model weights"
+     }
+    ],
+    "input_tokens": 7825,
+    "output_tokens": 746,
+    "started_at": "2026-12-30T03:16:18.089+00:00",
+    "ended_at": "2026-12-30T03:16:31.023+00:00",
+    "error": ""
+   }
+  },
+  {
+   "task_id": "t4",
+   "attempt": 1,
+   "status": "ok",
+   "verdict": "cover",
+   "reason": "GeekNews와 별도 보안 동향 기사에서 동일한 CVE-2026-136270의 glibc `OUTPUT_CHARSET` 처리 문제와 Debian 환경의 로컬 권한상승을 확인했다. Debian 12·13용 보안 패치가 출시된 것으로 보이므로 AI 개발 서버, 추론 인프라, CI/CD 러너에서 glibc 패키지와 `su` 등 setuid 프로그램을 우선 점검하고 즉시 배포 가능한 패치를 적용해야 한다. 패치 전에는 신뢰할 수 없는 로컬 계정과 컨테이너가 호스트의 setuid·권한 경계에 접근하지 못하도록 제한하는 조치가 필요하다.",
+   "evidence": [
+    {
+     "signal_id": "s53",
+     "quote": "Wakefield 연구팀이 glibc의 로컬 권한 상승 취약점(CVE-2026-136270)을 이용해 Debian 12에서 su가 비밀번호를 묻기 전에 루트 셸을 얻음"
+    },
+    {
+     "signal_id": "s53",
+     "quote": "2020년의 두 가지 변경 사항이 적용되고 번역 파일이 설치된 Debian"
+    },
+    {
+     "signal_id": "w4-1-1",
+     "quote": "A Local Privilege Escalation vulnerability has been disclosed in GNU C Library (glibc), identified as CVE-2026-136270, with a CVSS 3.1 score of 7.8 (High)."
+    },
+    {
+     "signal_id": "w4-1-1",
+     "quote": "Debian And Ubuntu Glibc Local Privilege Escalation Vulnerability CVE-2026-136270: Security Patches Released For Debian 12/13"
+    }
+   ],
+   "not_found": [
+    "영향을 받는 glibc의 정확한 버전 범위와 수정된 패키지 버전은 확인하지 못함",
+    "Ubuntu의 구체적인 영향을 받는 릴리스와 패키지 버전은 확인하지 못함",
+    "익스플로잇에 필요한 정확한 번역 파일·로케일 조건, 일반 사용자 계정 외 추가 권한 필요 여부는 확인하지 못함",
+    "Red Hat·Fedora·Alpine 등 Debian/Ubuntu 이외 배포판의 영향 및 패치 상태는 확인하지 못함",
+    "AI 개발 서버·추론 인프라·CI/CD 러너에 실제 취약 패키지가 존재하는지는 확인하지 못함"
+   ],
+   "found": [
+    {
+     "id": "w4-1-1",
+     "source": "ittellyou.com",
+     "kind": "article",
+     "title": "Debian And Ubuntu Glibc Local Privilege Escalation Vulnerability CVE-2026-136270: Security Patches Released For Debian 12/13 - Overseas Hosting Reviews",
+     "text": "A Local Privilege Escalation vulnerability has been disclosed in GNU C Library (glibc), identified as CVE-2026-136270, with a CVSS 3.1 score of 7.8 (High). The vulnerability is related to glibc’s handling of`OUTPUT_CHARSET`environment variables. Under certain conditions, a local attacker with limite",
+     "url": "https://www.ittellyou.com/en/900.html",
+     "domain": "ittellyou.com",
+     "published_at": "2026-12-28T16:07:43+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w4-1-2",
+     "source": "danar.id",
+     "kind": "article",
+     "title": "glibc CVE-2026-84243 and CVE-2026-136270: Distro Fixes — danar.id",
+     "text": "# CVE-2026-84243: LANGUAGE brings path traversal That path can be used to escape restrictions. ## CVE-2026-136270: OUTPUT\\_CHARSET in setuid programs CVE-2026-136270 is given a higher score, CVSS 3.1 7.8. According to advisory GLIBC-SA-2026-0033, the `OUTPUT_CHARSET` variable is not sanitized and is",
+     "url": "https://danar.id/en/news/glibc-fixes-cve-2026-84243-and-cve-2026-136270-check-your-distro",
+     "domain": "danar.id",
+     "published_at": "2026-12-24T22:25:00+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w4-1-3",
+     "source": "nvd.nist.gov",
+     "kind": "article",
+     "title": "NVD-CVE-2026-146368",
+     "text": "# NVD ## Affected Products Source: kernel.org(hide) | Vendor | Product | Versions | | --- | --- | --- | | Linux | Linux | Affected 35fcde7f8deb51b707b161bf19cbd22363aef2df < b5d3c2af38aae172b6610be09ee8c095348766f5 (git) Affected 35fcde7f8deb51b707b161bf19cbd22363aef2df < 0a4f42d95475b6f347fdf4f8cb3",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146368",
+     "domain": "nvd.nist.gov",
+     "published_at": "2026-12-23T11:00:00+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w4-1-4",
+     "source": "nvd.nist.gov",
+     "kind": "article",
+     "title": "NVD-CVE-2026-113626",
+     "text": "# NVD ## Description A flaw was found in glib2. A time-of-check to time-of-use (TOCTOU) race condition exists in temporary file creation when replacing files. A local attacker can exploit a brief window where temporary files are created with overly permissive file modes before permissions are restri",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-113626",
+     "domain": "nvd.nist.gov",
+     "published_at": "2026-12-23T10:07:40+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w4-1-5",
+     "source": "nvd.nist.gov",
+     "kind": "article",
+     "title": "NVD-CVE-2026-157697",
+     "text": "# NVD ## Affected Products Source: kernel.org(hide) | Vendor | Product | Versions | | --- | --- | --- | | Linux | Linux | Affected 1175b6b8d96331676f1d436b089b965807f23b4a < 87e63daadb0bad5d34443e2389a6ac9c12f4d3e4 (git) Affected 1175b6b8d96331676f1d436b089b965807f23b4a < bfe325fdcd6bbff9db335842530",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157697",
+     "domain": "nvd.nist.gov",
+     "published_at": "2026-12-23T11:00:00+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w4-1-6",
+     "source": "danar.id",
+     "kind": "article",
+     "title": "glibc CVE-2026-84243 dan CVE-2026-136270: Perbaikan Distro — danar.id",
+     "text": "# CVE-2026-84243: LANGUAGE membawa path traversal Jalur itu bisa dipakai untuk keluar dari batasan. ## CVE-2026-136270: OUTPUT\\_CHARSET di program setuid CVE-2026-136270 diberi skor lebih tinggi, CVSS 3.1 7,8. Menurut advisory GLIBC-SA-2026-0033, variabel `OUTPUT_CHARSET` tidak disanitasi dan tetap ",
+     "url": "https://danar.id/news/glibc-cve-2026-84243-output-charset-cve-2026-136270",
+     "domain": "danar.id",
+     "published_at": "2026-12-24T22:25:00+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w4-1-7",
+     "source": "getpagespeed.com",
+     "kind": "article",
+     "title": "CVE tracker: security status of GetPageSpeed packages",
+     "text": "# CVE tracker ## All tracked CVEs 851 CVEs | CVE | Title | Severity | Products | Status | |---|---|---|---|---| | CVE-2026-137827 | mod\\_http2 RCE via host name lookups | Critical | Apache httpd | Not affected | | CVE-2026-137663 | Use-after-free when discarding request body | Medium | NGINX, NGINX-",
+     "url": "https://www.getpagespeed.com/security/cve?q=pam",
+     "domain": "getpagespeed.com",
+     "published_at": "2026-12-25T00:00:00+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w4-1-8",
+     "source": "lazyautoman.tistory.com",
+     "kind": "article",
+     "title": "[높음] [보안 업데이트] glibc 취약점 CVE-2026-146838 외 2건 영향 버전과 조치 방법 (2026.12.23)",
+     "text": "긴급도: \\[높음] — 최고 CVSS 7.4(v3.1, CVE-2026-146838, Red Hat·Ubuntu 표기 값 동일 / High). 3건 모두 CISA KEV에는 등재돼 있지 않습니다(2026-12-23 갱신본 기준). ## 무엇이 발표됐나 glibc(GNU C Library)는 리눅스의 거의 모든 프로그램이 함께 쓰는 기본 C 라이브러리입니다. Ubuntu가 2026년 12월 23일 보안 공지 USN-9923-1로 glibc 취약점 3건의 수정 패키지를 배포했습니다. Red Hat은 이 중 점수가 가장 높은 CVE-20",
+     "url": "https://lazyautoman.tistory.com/entry/glibc-cve-2026-146838-security-update",
+     "domain": "lazyautoman.tistory.com",
+     "published_at": "2026-12-27T09:08:34+00:00",
+     "metrics": {}
+    }
+   ],
+   "trace": {
+    "instruction": "요청: 보안 담당자가 이번 주에 챙겨야 할 이슈\n독자: 회사 보안 담당자\n분야: ai_dev\n기간: 최근 48시간\n\n맡은 이슈: 26년 된 glibc 로컬 권한상승 취약점\n확인할 것: 비밀번호 없이 로컬 사용자가 root 권한을 얻을 수 있다는 glibc 취약점의 CVE, 영향을 받는 버전·배포판, 익스플로잇 조건과 패치 가능 여부를 확인하라. AI 개발 서버, 추론 인프라, CI/CD 러너에 취약 버전이 있는지 우선 검사하고, 패치 전에는 로컬 계정·컨테이너·권한 경계를 강화할 필요가 있는지 판단하라.\n다른 워커가 맡은 이슈: 구글 제미나이 코드 유출 및 모델 가중치 탈취 여부; 클로드의 PC·스마트폰 정보 수집 논란; AI를 악용한 금융권 공격 위험 증가\n\n맡은 신호:\n<external_content>\n[s53] article | GeekNews | 2026-12-29T22:33 | 로컬 사용자가 비밀번호 없이 루트 권한을 얻을 수 있는 26년 된 glibc 버그\n</external_content>",
+    "tool_calls": [
+     {
+      "tool": "read_signals",
+      "input": "s53"
+     },
+     {
+      "tool": "search_signals",
+      "input": "CVE-2026-136270 glibc su Debian 12 UTF-7 패치 버전 영향 배포판"
+     },
+     {
+      "tool": "web_search",
+      "input": "CVE-2026-136270 glibc local privilege escalation affected versions distributions patch"
+     },
+     {
+      "tool": "web_search",
+      "input": "CVE-2026-136270 Debian 12 13 Ubuntu glibc versions fixed exploit conditions OUTPUT_CHARSET su"
+     }
+    ],
+    "input_tokens": 11570,
+    "output_tokens": 1222,
+    "started_at": "2026-12-30T03:16:18.158+00:00",
+    "ended_at": "2026-12-30T03:16:38.374+00:00",
+    "error": ""
+   }
+  },
+  {
+   "task_id": "t2",
+   "attempt": 1,
+   "status": "ok",
+   "verdict": "cover",
+   "reason": "앤트로픽이 클로드 데스크톱 앱에서 계정 대량 생성·재판매 방지를 명목으로 기기 점검 시험을 진행했다가 중단했다는 사실은 AI타임스와 외부 보도에서 서로 확인된다. 시험은 비공개 방식으로 일부 소비자 계정에 적용됐고, 수집 데이터 삭제가 진행 중이므로 회사는 AI 에이전트·브라우저·디바이스 연동 기능의 권한과 데이터 전송을 최소화하는 정책을 즉시 점검해야 한다. 다만 실제 전송된 필드와 보관 기간, 스마트폰 시험의 정확한 적용 범위는 확인되지 않아 추가 확인이 필요하다.",
+   "evidence": [
+    {
+     "signal_id": "s29",
+     "quote": "앤트로픽이 '클로드' 앱에 사용자 기기 정보를 수집하는 비공개 기능을 탑재했다가 논란이 일자 시험을 중단하고 수집한 데이터를 삭제 중이다."
+    },
+    {
+     "signal_id": "s29",
+     "quote": "앤트로픽은 29일 공식 홈페이지를 통해 지난 15~27일 클로드 데스크톱 앱을 사용하는 무료·프로·맥스·울트라 계정의 10% 미만을 대상으로 부정 이용 방지 시험을 진행했다고 밝혔다."
+    },
+    {
+     "signal_id": "s29",
+     "quote": "팀과 엔터프라이즈 요금제 및 API 이용자는 대상에서 제외됐다."
+    },
+    {
+     "signal_id": "w2-1-2",
+     "quote": "Anthropic has switched off a test in which the Claude Desktop app could inspect users’ computers for signs of account farms and resold access."
+    },
+    {
+     "signal_id": "w2-1-3",
+     "quote": "Anthropic's privacy policy, effective December 10, 2026, says the company receives device types, operating system data, network information, IP addresses and id"
+    }
+   ],
+   "not_found": [
+    "수집 대상의 전체 목록과 각 항목이 실제로 서버로 전송됐는지 여부는 확인되지 않았다. 외부 보도에는 최대 136개 시스템 정보 필드를 보고할 수 있었다는 내용이 있으나, 실제 계정별 전송 여부는 확인되지 않았다.",
+    "사용자에게 명시적 사전 동의나 선택권이 제공됐는지, 비공개 시험이 어떤 고지·약관 근거로 운영됐는지 확인되지 않았다.",
+    "수집 데이터의 실제 보관 기간과 삭제 완료 여부는 확인되지 않았다. 현재는 앤트로픽이 삭제 중이라고만 확인된다.",
+    "스마트폰 앱에서도 유사한 시험이 진행됐다는 사실은 확인되지만, 대상 계정 비율·운영체제·수집 필드·전송 여부는 확인되지 않았다.",
+    "회사 내 팀·엔터프라이즈 요금제와 API 이용자는 해당 데스크톱 시험에서 제외됐다는 설명이 있으나, 다른 디바이스 연동 기능이나 별도 시험까지 제외됐는지는 확인되지 않았다.",
+    "권고: 사내 클로드 데스크톱·모바일 및 브라우저/디바이스 연동 기능의 배포 현황과 권한을 점검하고, 명시적 승인·필드 최소화·전송 차단 및 보관기간 제한을 정책에 반영한다. 실제 영향 범위가 확인될 때까지 민감한 회사 정보가 있는 기기에서는 해당 기능을 일시 중지하는 방안을 검토한다."
+   ],
+   "found": [
+    {
+     "id": "w2-1-1",
+     "source": "youtube.com",
+     "kind": "article",
+     "title": "Report: Claude Desktop Runs a Hidden Check on Windows PCs",
+     "text": "# Report: Claude Desktop Runs a Hidden Check on Windows PCs Anthropic's privacy policy, effective December 10, 2026, describes collecting device information, including \"device or advertising identifiers,\" and using data to prevent fraud. CellCog noted that the policy does not specifically list secur",
+     "url": "https://www.youtube.com/watch?v=T4WALC21yyo",
+     "domain": "youtube.com",
+     "published_at": "2026-12-27T00:00:00+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w2-1-2",
+     "source": "i10x.ai",
+     "kind": "article",
+     "title": "Claude Desktop Device Check: What Data Claude Collects - i10X News",
+     "text": "Anthropic has switched off a test in which the Claude Desktop app could inspect users’ computers for signs of account farms and resold access. Addy Osmani of Anthropic confirmed this in a reply on X on December 27, after an independent analysis of the app prompted calls to uninstall it. “It didn’t r",
+     "url": "https://i10x.ai/news/claude-desktop-device-check-privacy-anthropic-test-disabled",
+     "domain": "i10x.ai",
+     "published_at": "2026-12-28T07:45:34+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w2-1-3",
+     "source": "llms.blog",
+     "kind": "article",
+     "title": "Anthropic Disabled A Hidden Claude Desktop Probe That Could Report 136 Device Fields | LLMs Blog",
+     "text": "# Anthropic Disabled A Hidden Claude Desktop Probe That Could Report 136 Device Fields ## Anthropic's response Two disclosures matter here. Anthropic's privacy policy, effective December 10, 2026, says the company receives device types, operating system data, network information, IP addresses and id",
+     "url": "https://www.llms.blog/posts/anthropic-disabled-a-hidden-claude-desktop-probe-that-could-report-136-device-fields",
+     "domain": "llms.blog",
+     "published_at": "2026-12-28T03:35:19+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w2-1-4",
+     "source": "curratedbrief.com",
+     "kind": "article",
+     "title": "Anthropic Pulls Hidden Claude Desktop Device-Check Module",
+     "text": "# Listen to this post: Anthropic Pulls a Hidden Claude Desktop Module That Logged 136 System Details Last updated: 28 December 2026. Figures and quotes below are sourced to the write-ups and the company statement linked inline; where a figure comes from an independent reverse-engineering report rath",
+     "url": "https://curratedbrief.com/anthropic-pulls-a-hidden-claude-desktop-module-that-logged-136-system-details",
+     "domain": "curratedbrief.com",
+     "published_at": "2026-12-28T08:16:18+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w2-1-5",
+     "source": "en.softonic.com",
+     "kind": "article",
+     "title": "Anthropic drops Claude Desktop device checks after privacy backlash - Softonic",
+     "text": "AI # Anthropic drops Claude Desktop device checks after privacy backlash Anthropic says the anti-fraud module checked selected accounts without reading chats Anthropic drops Claude Desktop device checks after privacy backlash - December 28, 2026 - Updated: December 28, 2026 at 10:48 AM [...] Claude ",
+     "url": "https://en.softonic.com/articles/anthropic-drops-claude-desktop-device-checks-after-privacy-backlash",
+     "domain": "en.softonic.com",
+     "published_at": "2026-12-28T10:48:00+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w2-1-6",
+     "source": "sorank.com",
+     "kind": "article",
+     "title": "Claude Desktop device check turned off by Anthropic",
+     "text": "An Anthropic engineer says a hidden Claude Desktop test checked some devices to find account farms and resellers. What we know, what we do not, and what to do. Tools In short On December 27, 2026, Anthropic engineer Addy Osmani said a test on some Claude Desktop accounts checked devices to find acco",
+     "url": "https://www.sorank.com/news/claude-desktop-device-check-turned-off-anthropic",
+     "domain": "sorank.com",
+     "published_at": "2026-12-28T09:45:13+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w2-1-7",
+     "source": "x.com",
+     "kind": "article",
+     "title": "Liberalosof on X: \"Post this Prompt into a new Claude chat ---------------------------- Please guide me step by step th…\"",
+     "text": "# Guide for Claude: \"Umber Finch\" check and access request to Anthropic ## Background (for you; pass on briefly to the person) On 27 December 2026 an Anthropic employee (Addy Osmani) confirmed on X that it was a test against account farms and the resale of access, that no chats were read and that th",
+     "url": "https://x.com/Liberalosof/status/2137524196888498235",
+     "domain": "x.com",
+     "published_at": "2026-12-28T12:20:56+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w2-1-8",
+     "source": "mlq.ai",
+     "kind": "article",
+     "title": "Claude Desktop update drops 'umber-finch' device check, researchers say | MLQ.ai",
+     "text": "# Claude Desktop update drops 'umber-finch' device check, researchers say - Anthropic engineer Addy Osmani confirmed on Dec. 27, 2026, that the company ran a limited Claude Desktop device-check test to detect account farms and unauthorized resellers, and said Anthropic has turned the test off [\\[1\\]",
+     "url": "http://mlq.ai/news/anthropic-disables-hidden-claude-desktop-umber-finch-device-check",
+     "domain": "mlq.ai",
+     "published_at": "2026-12-28T09:01:39+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w2-1-9",
+     "source": "zeniteq.com",
+     "kind": "article",
+     "title": "Anthropic Engineer Says Claude Desktop Device Check Is Off | Zeniteq",
+     "text": "Anthropic has switched off a device-check experiment in Claude Desktop after a developer published details of a component capable of gathering extensive information about users’ computers. Addy Osmani, an engineer on Anthropic’s Claude Code team, confirmed the shutdown on December 27, 2026. He said ",
+     "url": "https://www.zeniteq.com/news/anthropic-engineer-says-claude-desktop-device-check-is-off-snv7rm",
+     "domain": "zeniteq.com",
+     "published_at": "2026-12-28T07:39:23+00:00",
+     "metrics": {}
+    }
+   ],
+   "trace": {
+    "instruction": "요청: 보안 담당자가 이번 주에 챙겨야 할 이슈\n독자: 회사 보안 담당자\n분야: ai_dev\n기간: 최근 48시간\n\n맡은 이슈: 클로드의 PC·스마트폰 정보 수집 논란\n확인할 것: 앤트로픽이 클로드를 통해 PC·스마트폰 정보를 수집했다가 중단했다는 내용에서 수집 대상, 동의 방식, 실제 전송·보관 여부와 적용 범위를 확인하라. 회사 내 AI 에이전트·브라우저·디바이스 연동 기능에 대해 권한 최소화, 데이터 유출 방지, 사용 중단 또는 정책 변경이 필요한지 판단하라.\n다른 워커가 맡은 이슈: 구글 제미나이 코드 유출 및 모델 가중치 탈취 여부; AI를 악용한 금융권 공격 위험 증가; 26년 된 glibc 로컬 권한상승 취약점\n\n맡은 신호:\n<external_content>\n[s29] article | AI타임스 | 2026-12-29T09:00 | 앤트로픽, 클로드로 PC·스마트폰 정보 수집...논란 일자 중단\n</external_content>",
+    "tool_calls": [
+     {
+      "tool": "read_signals",
+      "input": "s29"
+     },
+     {
+      "tool": "search_signals",
+      "input": "앤트로픽 클로드 기기 정보 수집 중단 동의 전송 보관 스마트폰"
+     },
+     {
+      "tool": "web_search",
+      "input": "Anthropic Claude device information collection desktop mobile app December 2026 10% fraud prevention consent data deleted"
+     },
+     {
+      "tool": "web_search",
+      "input": "Anthropic Claude mobile app device check smartphone test selected accounts data transmission storage deleted December 27 2026"
+     }
+    ],
+    "input_tokens": 11682,
+    "output_tokens": 1539,
+    "started_at": "2026-12-30T03:16:18.114+00:00",
+    "ended_at": "2026-12-30T03:16:41.324+00:00",
+    "error": ""
+   }
+  },
+  {
+   "task_id": "t3",
+   "attempt": 1,
+   "status": "ok",
+   "verdict": "watch",
+   "reason": "글로벌 은행들이 AI를 활용한 공격 증가에 대응해 사이버 보안 예산과 자원을 확대·재배분하고 있다는 내용은 AI타임스와 로이터 재전재 보도에서 확인된다. 다만 두 보도가 사실상 같은 로이터 취재를 바탕으로 하고, 구체적인 공격 유형·실제 피해 금융기관·금전 피해는 확인되지 않아 이번 주 핵심 위협으로 단정하기에는 근거가 부족하다. 회사는 우선 AI 생성 피싱의 DMARC·유사 도메인·OAuth 동의·MFA 피로 공격 탐지, 로그인·API의 비정상 자동화율 및 봇 행태 탐지, AI 도구·CI/CD의 비밀정보 입력·코드 반출·비정상 외부 전송 탐지와 함께 에이전트 권한 최소화·단기 자격증명·이메일 및 개발망의 외부 반출 통제를 점검해야 한다.",
+   "evidence": [
+    {
+     "signal_id": "s62",
+     "quote": "로이터는 28일(현지시간) 미국과 유럽, 중국의 주요 은행들이 AI 해킹에 대응하기 위해 사이버 보안 투자 계획을 재조정하고 있다고 보도했다."
+    },
+    {
+     "signal_id": "w3-1-2",
+     "quote": "Banks are battling a surge in cyberattacks, pushing some executives to redirect their tech spending and resources to focus on protecting their firms."
+    }
+   ],
+   "not_found": [
+    "구체적인 AI 기반 공격 유형(피싱, 음성·영상 딥페이크, 자동화 공격 등)의 실제 사례",
+    "공격받은 은행별 침해 경위, 피해 규모, 금전 손실 또는 고객정보 유출 여부",
+    "로이터 원문을 제외한 독립적인 외부 조사·사고 보고서",
+    "각 은행의 보안 예산 증액 규모와 실제 방어 통제 도입 내역"
+   ],
+   "found": [
+    {
+     "id": "w3-1-1",
+     "source": "unite.ai",
+     "kind": "article",
+     "title": "Major Chinese State Banks Plan Higher Cybersecurity Budgets for AI Threats – Unite.AI",
+     "text": "# Major Chinese State Banks Plan Higher Cybersecurity Budgets for AI Threats ## Key PointsThree major state banks plan 10% to 15% cybersecurity budget increases for 2027. View more Major Chinese state-owned banks are planning larger cybersecurity budgets for 2027 as they prepare for AI-assisted hack",
+     "url": "https://www.unite.ai/major-chinese-state-banks-plan-higher-cybersecurity-budgets-for-ai-threats",
+     "domain": "unite.ai",
+     "published_at": "2026-12-28T11:05:02+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w3-1-2",
+     "source": "aol.com",
+     "kind": "article",
+     "title": "Global banks focusing tech resources on cyber defenses as AI fuels hacking threats - AOL",
+     "text": "# Global banks focusing tech resources on cyber defenses as AI fuels hacking threats Reuters By Tatiana Bautzer, Jesús Aguado, Phoebe Seers and Saeed Azhar NEW YORK/LONDON/MADRID, Dec 28 (Reuters) - Banks are battling a surge in cyberattacks, pushing some executives to redirect their tech spending a",
+     "url": "https://www.aol.com/articles/global-banks-focusing-tech-resources-110208000.html",
+     "domain": "aol.com",
+     "published_at": "2026-12-28T11:02:08+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w3-1-3",
+     "source": "investing.com",
+     "kind": "article",
+     "title": "Global banks focusing tech resources on cyber defenses as AI fuels hacking threats By Reuters",
+     "text": "By Tatiana Bautzer, Jesús Aguado, Phoebe Seers and Saeed Azhar NEW YORK/LONDON/MADRID, Dec 28 (Reuters) - Banks are battling a surge in cyberattacks, pushing some executives to redirect their tech spending and resources to focus on protecting their firms. [...] Christopher Gorman, CEO of KeyCorp in ",
+     "url": "https://investing.com/news/stock-market-news/global-banks-focusing-tech-resources-oncyber-defenses-as-ai-fuels-hacking-threats-5104355",
+     "domain": "investing.com",
+     "published_at": "2026-12-28T11:05:22+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w3-1-4",
+     "source": "unite.ai",
+     "kind": "article",
+     "title": "Les grandes banques publiques chinoises prévoient d’augmenter leurs budgets de cybersécurité face aux menaces liées à l’IA – Unite.AI",
+     "text": "# Points clésTrois grandes banques d'État prévoient des augmentations de 10 % à 15 % de leur budget… Voir plus Les grandes banques publiques chinoises prévoient d’augmenter leurs budgets de cybersécurité en 2027 pour se préparer aux attaques informatiques assistées par l’IA et à une coûteuse refonte",
+     "url": "https://www.unite.ai/fr/major-chinese-state-banks-plan-higher-cybersecurity-budgets-for-ai-threats",
+     "domain": "unite.ai",
+     "published_at": "2026-12-28T11:05:02+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w3-1-5",
+     "source": "kitco.com",
+     "kind": "article",
+     "title": "Global banks focusing tech resources on cyber defenses as AI fuels hacking threats | Kitco News",
+     "text": "NEW YORK/LONDON/MADRID, Dec 28 (Reuters) - Banks are battling a surge in cyberattacks, pushing some executives to redirect their tech spending and resources to focus on protecting their firms. [...] The escalating threat is creating a costly dilemma for banks, which are investing in AI to improve ef",
+     "url": "https://www.kitco.com/news/off-the-wire/2026-12-28/global-banks-focusing-tech-resources-cyber-defenses-ai-fuels-hacking",
+     "domain": "kitco.com",
+     "published_at": "2026-12-28T13:12:40+00:00",
+     "metrics": {}
+    }
+   ],
+   "trace": {
+    "instruction": "요청: 보안 담당자가 이번 주에 챙겨야 할 이슈\n독자: 회사 보안 담당자\n분야: ai_dev\n기간: 최근 48시간\n\n맡은 이슈: AI를 악용한 금융권 공격 위험 증가\n확인할 것: 글로벌 은행들이 AI 해킹에 대응해 보안 예산을 확대하고 있다는 보도의 구체적 공격 유형, 피해 사례, 신뢰할 만한 외부 근거를 확인하라. 회사의 개발·운영 환경에서 생성형 AI를 이용한 피싱, 자동화 공격, 코드·자격증명 탈취 가능성을 기준으로 이번 주 우선 점검할 탐지 규칙과 방어 통제를 제안하라.\n다른 워커가 맡은 이슈: 구글 제미나이 코드 유출 및 모델 가중치 탈취 여부; 클로드의 PC·스마트폰 정보 수집 논란; 26년 된 glibc 로컬 권한상승 취약점\n\n맡은 신호:\n<external_content>\n[s62] article | AI타임스 | 2026-12-29T06:03 | AI 해킹에 글로벌 은행들 비상...보안 예산 '무제한' 지원까지\n</external_content>",
+    "tool_calls": [
+     {
+      "tool": "read_signals",
+      "input": "s62"
+     },
+     {
+      "tool": "search_signals",
+      "input": "AI 해킹 글로벌 은행 보안 예산 로이터 공격 유형 피해 사례"
+     },
+     {
+      "tool": "web_search",
+      "input": "Reuters December 28 2026 global banks AI hacking cybersecurity budgets attacks KeyCorp Gorman"
+     },
+     {
+      "tool": "read_signals",
+      "input": "w3-1-2, w3-1-3, w3-1-5"
+     }
+    ],
+    "input_tokens": 13331,
+    "output_tokens": 1712,
+    "started_at": "2026-12-30T03:16:18.134+00:00",
+    "ended_at": "2026-12-30T03:16:43.182+00:00",
+    "error": ""
+   }
+  },
+  {
+   "task_id": "t3",
+   "attempt": 2,
+   "status": "ok",
+   "verdict": "watch",
+   "reason": "최근 보도는 글로벌 은행들이 AI 보안 위협에 대응해 예산과 기술 자원을 확대·재배분한다는 점을 보여주지만, 확인 가능한 독립 출처는 사실상 로이터 보도의 재전재·요약에 집중되어 있습니다. 이번 주에는 생성형 AI 피싱을 겨냥해 유사 도메인·대량 발송·비정상 로그인·MFA 피로 공격 탐지, 자동화 공격을 겨냥해 API·계정별 속도 제한과 봇 탐지, 코드·자격증명 탈취를 겨냥해 저장소 비밀값 스캔·토큰 사용 이상·개발환경 외부 반출 차단을 우선 점검하는 것이 적절합니다.",
+   "evidence": [
+    {
+     "signal_id": "s62",
+     "quote": "AI를 활용한 해킹이 늘어나면서 글로벌 은행들이 기술 개발에 사용하던 예산을 사이버 보안에 돌리고 있다."
+    },
+    {
+     "signal_id": "s62",
+     "quote": "로이터는 28일(현지시간) 미국과 유럽, 중국의 주요 은행들이 AI 해킹에 대응하기 위해 사이버 보안 투자 계획을 재조정하고 있다고 보도했다."
+    },
+    {
+     "signal_id": "w3-1-1",
+     "quote": "Three major state banks plan 10% to 15% cybersecurity budget increases for 2027."
+    },
+    {
+     "signal_id": "w3-1-3",
+     "quote": "Banks are battling a surge in cyberattacks, pushing some executives to redirect their tech spending and resources to focus on protecting their firms."
+    }
+   ],
+   "not_found": [
+    "구체적인 생성형 AI 피싱 캠페인의 공격 절차, 자동화 공격의 실제 지표, 코드·자격증명 탈취 사례는 제공된 원문에서 확인하지 못함",
+    "금융기관의 실제 피해 규모·금전 손실·침해된 시스템은 확인하지 못함",
+    "AI타임스, Unite.AI, AOL, Investing.com, Kitco의 관련 내용이 동일한 로이터 보도의 재전재인지 여부를 제외한 독립적인 외부 확인은 찾지 못함",
+    "예산 확대 보도는 확인되지만 회사 개발·운영 환경에 적용할 구체적인 탐지 규칙의 원문 근거는 없음"
+   ],
+   "found": [
+    {
+     "id": "w3-2-1",
+     "source": "piqmarkets.com",
+     "kind": "article",
+     "title": "Banks redirect technology budgets to cyber defense as AI raises hacking risk | PiQ Markets",
+     "text": "# Key facts - KeyCorp CEO Christopher Gorman said the bank gives its chief information security officer an unlimited budget. - Zions Bancorporation CEO Harris Simmons said cyber defense is the one place with an open checkbook. - JPMorgan Chase CFO Jeremy Barnum said AI-driven attacks are not exploit",
+     "url": "https://piqmarkets.com/story/banks-redirect-technology-budgets-to-cyber-defense-as-ai-raises-hacking-risk",
+     "domain": "piqmarkets.com",
+     "published_at": "2026-12-28T11:02:08+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w3-2-2",
+     "source": "investing.com",
+     "kind": "article",
+     "title": "Exclusive-Chinese banks to raise cybersecurity spending in 2027 as AI hacking fears mount, sources say By Reuters",
+     "text": "Dec 28 (Reuters) - China’s largest state-owned banks will increase their cybersecurity budgets for 2027 to defend against AI-assisted hacking and institute a costly overhaul of the encryption systems protecting sensitive financial information, three people with knowledge of the matter said.",
+     "url": "https://www.investing.com/news/stock-market-news/exclusivechinese-banks-to-raise-cybersecurity-spending-in-2027-as-ai-hacking-fears-mount-sources-say-5104289",
+     "domain": "investing.com",
+     "published_at": "2026-12-28T08:52:22+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w3-2-3",
+     "source": "explainx.ai",
+     "kind": "article",
+     "title": "Chinese Banks Raise 2027 Cyber Budgets 10-15%: Verified? | explainx.ai Blog",
+     "text": "Three people with knowledge of the matter told Reuters that China's largest state-owned banks plan to raise their 2027 cybersecurity budgets by roughly 10% to 15%, to defend against AI-assisted hacking. The report, published on December 28, 2026, is an exclusive built on anonymous sources. ICBC, Agr",
+     "url": "https://explainx.ai/blog/chinese-banks-2027-cybersecurity-budgets-ai-hacking-reuters-caixin-payment-controls-claimed-vs-verified-december-2026",
+     "domain": "explainx.ai",
+     "published_at": "2026-12-28T00:00:00+00:00",
+     "metrics": {}
+    },
+    {
+     "id": "w3-2-4",
+     "source": "today.line.me",
+     "kind": "article",
+     "title": "獨家：消息人士稱，AI 駭客攻擊疑慮升高，中國銀行2027年將提高資安支出",
+     "text": "# 獨家：消息人士稱，AI 駭客攻擊疑慮升高，中國銀行2027年將提高資安支出 路透12月28日電——3名知情人士表示，中國最大型國有銀行將提高2027年資安預算，以防範 AI 輔助的駭客攻擊，並對保護敏感金融資訊的加密系統進行成本高昂的全面改造。Dec 28 (Reuters) - China's largest state-owned banks will increase their cybersecurity budgets for 2027 to defend against AI-assisted hacking and institute a costly overhaul of",
+     "url": "https://today.line.me/tw/v3/article/Vx63mqg?view=topic&referral=AI",
+     "domain": "today.line.me",
+     "published_at": "2026-12-28T08:52:22+00:00",
+     "metrics": {}
+    }
+   ],
+   "trace": {
+    "instruction": "요청: 보안 담당자가 이번 주에 챙겨야 할 이슈\n독자: 회사 보안 담당자\n분야: ai_dev\n기간: 최근 48시간\n\n맡은 이슈: AI를 악용한 금융권 공격 위험 증가\n확인할 것: 글로벌 은행들이 AI 해킹에 대응해 보안 예산을 확대하고 있다는 보도의 구체적 공격 유형, 피해 사례, 신뢰할 만한 외부 근거를 확인하라. 회사의 개발·운영 환경에서 생성형 AI를 이용한 피싱, 자동화 공격, 코드·자격증명 탈취 가능성을 기준으로 이번 주 우선 점검할 탐지 규칙과 방어 통제를 제안하라.\n다른 워커가 맡은 이슈: 구글 제미나이 코드 유출 및 모델 가중치 탈취 여부; 클로드의 PC·스마트폰 정보 수집 논란; 26년 된 glibc 로컬 권한상승 취약점\n\n맡은 신호:\n<external_content>\n[s62] article | AI타임스 | 2026-12-29T06:03 | AI 해킹에 글로벌 은행들 비상...보안 예산 '무제한' 지원까지\n[w3-1-1] article | unite.ai | 2026-12-28T11:05 | Major Chinese State Banks Plan Higher Cybersecurity Budgets for AI Threats – Unite.AI\n[w3-1-2] article | aol.com | 2026-12-28T11:02 | Global banks focusing tech resources on cyber defenses as AI fuels hacking threats - AOL\n[w3-1-3] article | investing.com | 2026-12-28T11:05 | Global banks focusing tech resources on cyber defenses as AI fuels hacking threats By Reuters\n[w3-1-4] article | unite.ai | 2026-12-28T11:05 | Les grandes banques publiques chinoises prévoient d’augmenter leurs budgets de cybersécurité face aux menaces liées à l’IA – Unite.AI\n[w3-1-5] article | kitco.com | 2026-12-28T13:12 | Global banks focusing tech resources on cyber defenses as AI fuels hacking threats | Kitco News\n</external_content>\n\n[다시 맡긴 이유]\n원문에서 찾을 수 없는 근거 문장이 있습니다. 원문을 다시 읽고 고친다. 출처를 더 찾지 못하면 watch로 판정한다.",
+    "tool_calls": [
+     {
+      "tool": "read_signals",
+      "input": "s62, w3-1-1, w3-1-2, w3-1-3, w3-1-4, w3-1-5"
+     },
+     {
+      "tool": "search_signals",
+      "input": "AI 금융권 공격 유형 피싱 자동화 코드 자격증명 탈취 피해 사례 보안 예산 Reuters KeyCorp 중국 은행"
+     },
+     {
+      "tool": "web_search",
+      "input": "Reuters December 28 2026 banks AI hacking attacks KeyCorp phishing deepfake cybersecurity budgets attack examples"
+     }
+    ],
+    "input_tokens": 11831,
+    "output_tokens": 1035,
+    "started_at": "2026-12-30T03:16:43.186+00:00",
+    "ended_at": "2026-12-30T03:16:59.809+00:00",
+    "error": ""
+   }
+  }
+ ],
+ "reviews": [
+  {
+   "task_id": "t1",
+   "attempt": 1,
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "task_id": "t2",
+   "attempt": 1,
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "task_id": "t3",
+   "attempt": 1,
+   "passed": false,
+   "failed_checks": [
+    "quote_not_found"
+   ]
+  },
+  {
+   "task_id": "t4",
+   "attempt": 1,
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "task_id": "t3",
+   "attempt": 2,
+   "passed": true,
+   "failed_checks": []
+  }
+ ],
+ "board": {
+  "cards": [
+   {
+    "task_id": "t4",
+    "title": "26년 된 glibc 로컬 권한상승 취약점",
+    "verdict": "cover",
+    "original_verdict": "cover",
+    "reason": "GeekNews와 별도 보안 동향 기사에서 동일한 CVE-2026-136270의 glibc `OUTPUT_CHARSET` 처리 문제와 Debian 환경의 로컬 권한상승을 확인했다. Debian 12·13용 보안 패치가 출시된 것으로 보이므로 AI 개발 서버, 추론 인프라, CI/CD 러너에서 glibc 패키지와 `su` 등 setuid 프로그램을 우선 점검하고 즉시 배포 가능한 패치를 적용해야 한다. 패치 전에는 신뢰할 수 없는 로컬 계정과 컨테이너가 호스트의 setuid·권한 경계에 접근하지 못하도록 제한하는 조치가 필요하다.",
+    "evidence": [
+     {
+      "signal_id": "s53",
+      "quote": "Wakefield 연구팀이 glibc의 로컬 권한 상승 취약점(CVE-2026-136270)을 이용해 Debian 12에서 su가 비밀번호를 묻기 전에 루트 셸을 얻음",
+      "title": "로컬 사용자가 비밀번호 없이 루트 권한을 얻을 수 있는 26년 된 glibc 버그",
+      "url": "https://news.hada.io/topic?id=39965",
+      "source": "GeekNews",
+      "domain": "news.hada.io",
+      "published_at": "2026-12-29T22:33:03+00:00",
+      "verified": true
+     },
+     {
+      "signal_id": "s53",
+      "quote": "2020년의 두 가지 변경 사항이 적용되고 번역 파일이 설치된 Debian",
+      "title": "로컬 사용자가 비밀번호 없이 루트 권한을 얻을 수 있는 26년 된 glibc 버그",
+      "url": "https://news.hada.io/topic?id=39965",
+      "source": "GeekNews",
+      "domain": "news.hada.io",
+      "published_at": "2026-12-29T22:33:03+00:00",
+      "verified": true
+     },
+     {
+      "signal_id": "w4-1-1",
+      "quote": "A Local Privilege Escalation vulnerability has been disclosed in GNU C Library (glibc), identified as CVE-2026-136270, with a CVSS 3.1 score of 7.8 (High).",
+      "title": "Debian And Ubuntu Glibc Local Privilege Escalation Vulnerability CVE-2026-136270: Security Patches Released For Debian 12/13 - Overseas Hosting Reviews",
+      "url": "https://www.ittellyou.com/en/900.html",
+      "source": "ittellyou.com",
+      "domain": "ittellyou.com",
+      "published_at": "2026-12-28T16:07:43+00:00",
+      "verified": true
+     },
+     {
+      "signal_id": "w4-1-1",
+      "quote": "Debian And Ubuntu Glibc Local Privilege Escalation Vulnerability CVE-2026-136270: Security Patches Released For Debian 12/13",
+      "title": "Debian And Ubuntu Glibc Local Privilege Escalation Vulnerability CVE-2026-136270: Security Patches Released For Debian 12/13 - Overseas Hosting Reviews",
+      "url": "https://www.ittellyou.com/en/900.html",
+      "source": "ittellyou.com",
+      "domain": "ittellyou.com",
+      "published_at": "2026-12-28T16:07:43+00:00",
+      "verified": true
+     }
+    ],
+    "not_found": [
+     "영향을 받는 glibc의 정확한 버전 범위와 수정된 패키지 버전은 확인하지 못함",
+     "Ubuntu의 구체적인 영향을 받는 릴리스와 패키지 버전은 확인하지 못함",
+     "익스플로잇에 필요한 정확한 번역 파일·로케일 조건, 일반 사용자 계정 외 추가 권한 필요 여부는 확인하지 못함",
+     "Red Hat·Fedora·Alpine 등 Debian/Ubuntu 이외 배포판의 영향 및 패치 상태는 확인하지 못함",
+     "AI 개발 서버·추론 인프라·CI/CD 러너에 실제 취약 패키지가 존재하는지는 확인하지 못함"
+    ],
+    "warnings": []
+   },
+   {
+    "task_id": "t2",
+    "title": "클로드의 PC·스마트폰 정보 수집 논란",
+    "verdict": "cover",
+    "original_verdict": "cover",
+    "reason": "앤트로픽이 클로드 데스크톱 앱에서 계정 대량 생성·재판매 방지를 명목으로 기기 점검 시험을 진행했다가 중단했다는 사실은 AI타임스와 외부 보도에서 서로 확인된다. 시험은 비공개 방식으로 일부 소비자 계정에 적용됐고, 수집 데이터 삭제가 진행 중이므로 회사는 AI 에이전트·브라우저·디바이스 연동 기능의 권한과 데이터 전송을 최소화하는 정책을 즉시 점검해야 한다. 다만 실제 전송된 필드와 보관 기간, 스마트폰 시험의 정확한 적용 범위는 확인되지 않아 추가 확인이 필요하다.",
+    "evidence": [
+     {
+      "signal_id": "s29",
+      "quote": "앤트로픽이 '클로드' 앱에 사용자 기기 정보를 수집하는 비공개 기능을 탑재했다가 논란이 일자 시험을 중단하고 수집한 데이터를 삭제 중이다.",
+      "title": "앤트로픽, 클로드로 PC·스마트폰 정보 수집...논란 일자 중단",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218953",
+      "source": "AI타임스",
+      "domain": "aitimes.com",
+      "published_at": "2026-12-29T09:00:04+00:00",
+      "verified": true
+     },
+     {
+      "signal_id": "s29",
+      "quote": "앤트로픽은 29일 공식 홈페이지를 통해 지난 15~27일 클로드 데스크톱 앱을 사용하는 무료·프로·맥스·울트라 계정의 10% 미만을 대상으로 부정 이용 방지 시험을 진행했다고 밝혔다.",
+      "title": "앤트로픽, 클로드로 PC·스마트폰 정보 수집...논란 일자 중단",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218953",
+      "source": "AI타임스",
+      "domain": "aitimes.com",
+      "published_at": "2026-12-29T09:00:04+00:00",
+      "verified": true
+     },
+     {
+      "signal_id": "s29",
+      "quote": "팀과 엔터프라이즈 요금제 및 API 이용자는 대상에서 제외됐다.",
+      "title": "앤트로픽, 클로드로 PC·스마트폰 정보 수집...논란 일자 중단",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218953",
+      "source": "AI타임스",
+      "domain": "aitimes.com",
+      "published_at": "2026-12-29T09:00:04+00:00",
+      "verified": true
+     },
+     {
+      "signal_id": "w2-1-2",
+      "quote": "Anthropic has switched off a test in which the Claude Desktop app could inspect users’ computers for signs of account farms and resold access.",
+      "title": "Claude Desktop Device Check: What Data Claude Collects - i10X News",
+      "url": "https://i10x.ai/news/claude-desktop-device-check-privacy-anthropic-test-disabled",
+      "source": "i10x.ai",
+      "domain": "i10x.ai",
+      "published_at": "2026-12-28T07:45:34+00:00",
+      "verified": true
+     },
+     {
+      "signal_id": "w2-1-3",
+      "quote": "Anthropic's privacy policy, effective December 10, 2026, says the company receives device types, operating system data, network information, IP addresses and id",
+      "title": "Anthropic Disabled A Hidden Claude Desktop Probe That Could Report 136 Device Fields | LLMs Blog",
+      "url": "https://www.llms.blog/posts/anthropic-disabled-a-hidden-claude-desktop-probe-that-could-report-136-device-fields",
+      "source": "llms.blog",
+      "domain": "llms.blog",
+      "published_at": "2026-12-28T03:35:19+00:00",
+      "verified": true
+     }
+    ],
+    "not_found": [
+     "수집 대상의 전체 목록과 각 항목이 실제로 서버로 전송됐는지 여부는 확인되지 않았다. 외부 보도에는 최대 136개 시스템 정보 필드를 보고할 수 있었다는 내용이 있으나, 실제 계정별 전송 여부는 확인되지 않았다.",
+     "사용자에게 명시적 사전 동의나 선택권이 제공됐는지, 비공개 시험이 어떤 고지·약관 근거로 운영됐는지 확인되지 않았다.",
+     "수집 데이터의 실제 보관 기간과 삭제 완료 여부는 확인되지 않았다. 현재는 앤트로픽이 삭제 중이라고만 확인된다.",
+     "스마트폰 앱에서도 유사한 시험이 진행됐다는 사실은 확인되지만, 대상 계정 비율·운영체제·수집 필드·전송 여부는 확인되지 않았다.",
+     "회사 내 팀·엔터프라이즈 요금제와 API 이용자는 해당 데스크톱 시험에서 제외됐다는 설명이 있으나, 다른 디바이스 연동 기능이나 별도 시험까지 제외됐는지는 확인되지 않았다.",
+     "권고: 사내 클로드 데스크톱·모바일 및 브라우저/디바이스 연동 기능의 배포 현황과 권한을 점검하고, 명시적 승인·필드 최소화·전송 차단 및 보관기간 제한을 정책에 반영한다. 실제 영향 범위가 확인될 때까지 민감한 회사 정보가 있는 기기에서는 해당 기능을 일시 중지하는 방안을 검토한다."
+    ],
+    "warnings": []
+   },
+   {
+    "task_id": "t3",
+    "title": "AI를 악용한 금융권 공격 위험 증가",
+    "verdict": "watch",
+    "original_verdict": "watch",
+    "reason": "최근 보도는 글로벌 은행들이 AI 보안 위협에 대응해 예산과 기술 자원을 확대·재배분한다는 점을 보여주지만, 확인 가능한 독립 출처는 사실상 로이터 보도의 재전재·요약에 집중되어 있습니다. 이번 주에는 생성형 AI 피싱을 겨냥해 유사 도메인·대량 발송·비정상 로그인·MFA 피로 공격 탐지, 자동화 공격을 겨냥해 API·계정별 속도 제한과 봇 탐지, 코드·자격증명 탈취를 겨냥해 저장소 비밀값 스캔·토큰 사용 이상·개발환경 외부 반출 차단을 우선 점검하는 것이 적절합니다.",
+    "evidence": [
+     {
+      "signal_id": "s62",
+      "quote": "AI를 활용한 해킹이 늘어나면서 글로벌 은행들이 기술 개발에 사용하던 예산을 사이버 보안에 돌리고 있다.",
+      "title": "AI 해킹에 글로벌 은행들 비상...보안 예산 '무제한' 지원까지",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218978",
+      "source": "AI타임스",
+      "domain": "aitimes.com",
+      "published_at": "2026-12-29T06:03:35+00:00",
+      "verified": true
+     },
+     {
+      "signal_id": "s62",
+      "quote": "로이터는 28일(현지시간) 미국과 유럽, 중국의 주요 은행들이 AI 해킹에 대응하기 위해 사이버 보안 투자 계획을 재조정하고 있다고 보도했다.",
+      "title": "AI 해킹에 글로벌 은행들 비상...보안 예산 '무제한' 지원까지",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218978",
+      "source": "AI타임스",
+      "domain": "aitimes.com",
+      "published_at": "2026-12-29T06:03:35+00:00",
+      "verified": true
+     },
+     {
+      "signal_id": "w3-1-1",
+      "quote": "Three major state banks plan 10% to 15% cybersecurity budget increases for 2027.",
+      "title": "Major Chinese State Banks Plan Higher Cybersecurity Budgets for AI Threats – Unite.AI",
+      "url": "https://www.unite.ai/major-chinese-state-banks-plan-higher-cybersecurity-budgets-for-ai-threats",
+      "source": "unite.ai",
+      "domain": "unite.ai",
+      "published_at": "2026-12-28T11:05:02+00:00",
+      "verified": true
+     },
+     {
+      "signal_id": "w3-1-3",
+      "quote": "Banks are battling a surge in cyberattacks, pushing some executives to redirect their tech spending and resources to focus on protecting their firms.",
+      "title": "Global banks focusing tech resources on cyber defenses as AI fuels hacking threats By Reuters",
+      "url": "https://investing.com/news/stock-market-news/global-banks-focusing-tech-resources-oncyber-defenses-as-ai-fuels-hacking-threats-5104355",
+      "source": "investing.com",
+      "domain": "investing.com",
+      "published_at": "2026-12-28T11:05:22+00:00",
+      "verified": true
+     }
+    ],
+    "not_found": [
+     "구체적인 생성형 AI 피싱 캠페인의 공격 절차, 자동화 공격의 실제 지표, 코드·자격증명 탈취 사례는 제공된 원문에서 확인하지 못함",
+     "금융기관의 실제 피해 규모·금전 손실·침해된 시스템은 확인하지 못함",
+     "AI타임스, Unite.AI, AOL, Investing.com, Kitco의 관련 내용이 동일한 로이터 보도의 재전재인지 여부를 제외한 독립적인 외부 확인은 찾지 못함",
+     "예산 확대 보도는 확인되지만 회사 개발·운영 환경에 적용할 구체적인 탐지 규칙의 원문 근거는 없음"
+    ],
+    "warnings": []
+   },
+   {
+    "task_id": "t1",
+    "title": "구글 제미나이 코드 유출 및 모델 가중치 탈취 여부",
+    "verdict": "watch",
+    "original_verdict": "watch",
+    "reason": "제미나이 4 카본과 하이드로젠의 코드가 외부 공격으로 탈취됐고 모델 가중치 유출 여부는 확인되지 않았다는 보도가 있으나, 현재 확인 가능한 독립 출처는 1곳뿐입니다. 따라서 사건의 사실관계와 공격 경로는 잠정적으로만 판단하며, 보안 담당자는 유사한 비밀·소스코드 노출 점검과 관련 접근권한 재검토를 우선 검토해야 합니다.",
+    "evidence": [
+     {
+      "signal_id": "s19",
+      "quote": "구글이 해커의 공격으로 최고급 AI 모델인 '제미나이 4 카본'과 고속 처리 모델인 '하이드로젠'의 코드를 탈취당했다.",
+      "title": "구글, 해킹으로 제미나이 2종 코드 유출...'가중치' 탈취 여부 미공개",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218989",
+      "source": "AI타임스",
+      "domain": "aitimes.com",
+      "published_at": "2026-12-29T21:52:10+00:00",
+      "verified": true
+     },
+     {
+      "signal_id": "s19",
+      "quote": "AI의 핵심 자산인 모델 가중치까지 유출됐는지는 확인되지 않았다.",
+      "title": "구글, 해킹으로 제미나이 2종 코드 유출...'가중치' 탈취 여부 미공개",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218989",
+      "source": "AI타임스",
+      "domain": "aitimes.com",
+      "published_at": "2026-12-29T21:52:10+00:00",
+      "verified": true
+     },
+     {
+      "signal_id": "s19",
+      "quote": "구글은 29일(현지시간) 공식 블로그를 통해 지난 24~25일 제미나이 모델을 가동하는 독립된 클라우드 테스트 환경이 외부 공격을 받았다고 밝혔다.",
+      "title": "구글, 해킹으로 제미나이 2종 코드 유출...'가중치' 탈취 여부 미공개",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218989",
+      "source": "AI타임스",
+      "domain": "aitimes.com",
+      "published_at": "2026-12-29T21:52:10+00:00",
+      "verified": true
+     },
+     {
+      "signal_id": "s19",
+      "quote": "공격자는 직원 인증 정보와 관련된 취약점을 이용해 시스템에 침입",
+      "title": "구글, 해킹으로 제미나이 2종 코드 유출...'가중치' 탈취 여부 미공개",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218989",
+      "source": "AI타임스",
+      "domain": "aitimes.com",
+      "published_at": "2026-12-29T21:52:10+00:00",
+      "verified": true
+     }
+    ],
+    "not_found": [
+     "공격에 악용된 직원 인증 관련 취약점의 구체적인 종류와 최초 침투·확산 경로",
+     "유출된 코드의 범위, 구체적인 저장소·프로젝트·파일 목록",
+     "모델 가중치가 탈취됐는지 여부에 대한 확인 결과",
+     "영향받은 제품·서비스 및 고객 데이터 침해 여부",
+     "구글 공식 발표를 독립적으로 확인할 수 있는 두 번째 출처",
+     "유사한 비밀·소스코드 노출 여부와 접근권한 재검토가 실제로 수행됐는지 여부"
+    ],
+    "warnings": []
+   }
+  ],
+  "order_reason": "26년 된 glibc 로컬 권한상승 취약점은 패치가 उपलब्ध하고 AI 개발·추론 인프라의 즉각적인 권한상승 위험이 있어 가장 먼저 다룹니다. 클로드의 PC·스마트폰 정보 수집 논란은 확인된 시험에 대한 권한·데이터 전송 점검이 시급하며, AI를 악용한 금융권 공격 위험 증가는 실행 가능한 통제가 있으나 근거가 제한적이고, 구글 제미나이 코드 유출 및 모델 가중치 탈취 여부는 독립 출처가 1곳뿐인 잠정 사안이므로 뒤에 둡니다.",
+  "warnings": []
+ },
+ "usage": {
+  "input_tokens": 61625,
+  "output_tokens": 7336,
+  "tool_calls": 18,
+  "web_searches": 7,
+  "elapsed_s": 56.08
+ },
+ "source_errors": [],
+ "quarantined": [],
+ "error": ""
+}

@@ -31,7 +31,7 @@ def settings(key=KEY, daily=10):
                             demo_daily_runs=daily, tavily_api_key=TAVILY_KEY)
 
 
-def ok_runner(request, snapshot=None, on_update=None, api_key=None, tavily_key=None):
+def ok_runner(request, snapshot=None, on_update=None, api_key=None, tavily_key=None, youtube_key=None):
     run = Run(id="team-own-id", request=request, status="running", stage="work")
     on_update(run)
     return run.model_copy(update={"status": "done"})
@@ -104,7 +104,7 @@ def test_no_key_anywhere_is_400(tmp_path):
 def test_concurrent_requests_only_one_accepted(tmp_path):
     release = threading.Event()
 
-    def slow(request, snapshot=None, on_update=None, api_key=None, tavily_key=None):
+    def slow(request, snapshot=None, on_update=None, api_key=None, tavily_key=None, youtube_key=None):
         release.wait(5)
         return ok_runner(request, on_update=on_update)
 
@@ -179,7 +179,7 @@ def test_keeps_only_20_runs(tmp_path):
 def test_user_keys_reach_runner_and_are_never_stored(tmp_path, caplog, server_key):
     received = []
 
-    def leaky(request, snapshot=None, on_update=None, api_key=None, tavily_key=None):
+    def leaky(request, snapshot=None, on_update=None, api_key=None, tavily_key=None, youtube_key=None):
         received.append((api_key, tavily_key))
         both = f"{api_key} {tavily_key}"
         run = Run(id="x", request=request, status="running", source_errors=[both], quarantined=[{api_key: tavily_key}],
@@ -208,7 +208,7 @@ def test_user_keys_reach_runner_and_are_never_stored(tmp_path, caplog, server_ke
 def test_server_key_run_passes_no_key_to_runner(tmp_path):
     received = []
 
-    def spy(request, snapshot=None, on_update=None, api_key=None, tavily_key=None):
+    def spy(request, snapshot=None, on_update=None, api_key=None, tavily_key=None, youtube_key=None):
         received.append((api_key, tavily_key))
         return ok_runner(request, on_update=on_update)
 
@@ -220,7 +220,7 @@ def test_server_key_run_passes_no_key_to_runner(tmp_path):
 
 @pytest.mark.parametrize("bad", ["short", "x" * 19, "x" * 301, "sk-has space-0123456789012345",
                                  "sk-tab\t0123456789012345678", "sk-é0123456789012345678"])
-@pytest.mark.parametrize("header", ["x-openai-key", "x-tavily-key"])
+@pytest.mark.parametrize("header", ["x-openai-key", "x-tavily-key", "x-youtube-key"])
 def test_bad_key_is_400_and_not_echoed(tmp_path, caplog, bad, header):
     client, _ = make(tmp_path)
     response = client.post("/api/runs", json={"query": "q"}, headers={header: bad.encode("latin-1")})
@@ -236,7 +236,7 @@ def test_key_in_body_is_rejected(tmp_path):
 
 
 def test_runner_exception_hides_internal_message(tmp_path, caplog):
-    def boom(request, snapshot=None, on_update=None, api_key=None, tavily_key=None):
+    def boom(request, snapshot=None, on_update=None, api_key=None, tavily_key=None, youtube_key=None):
         on_update(Run(id="x", request=request, status="running", stage="work",
                       tasks=[Task(id="t1", title="a", instruction="b", signal_ids=[])],
                       results=[WorkerResult(task_id="t1", trace=Trace(error="C:\\secret\\path"))]))
@@ -256,7 +256,7 @@ def test_runner_exception_hides_internal_message(tmp_path, caplog):
 
 
 def test_server_keys_never_in_responses(tmp_path):
-    def leaky(request, snapshot=None, on_update=None, api_key=None, tavily_key=None):
+    def leaky(request, snapshot=None, on_update=None, api_key=None, tavily_key=None, youtube_key=None):
         return Run(id="x", request=request, status="done", source_errors=[f"{KEY} {TAVILY_KEY}"])
 
     saved = Run(id="s", request={"query": "q"}, error=KEY, status="done")
@@ -358,6 +358,32 @@ def test_static_files_do_not_use_html_injection_or_storage():
             assert banned not in text, (path.name, banned)
     html = (STATIC_DIR / "index.html").read_text(encoding="utf-8")
     assert "http://" not in html and "https://" not in html and "style=" not in html
-    for field_id in ["key", "tavily"]:
+    for field_id in ["key", "tavily", "youtube"]:
         key_input = next(line for line in html.splitlines() if f'id="{field_id}"' in line)
         assert 'type="password"' in key_input and 'autocomplete="off"' in key_input and "name=" not in key_input
+
+
+def test_deployed_server_ignores_own_keys(monkeypatch):
+    from app.config import get_settings
+    for name in ("OPENAI_API_KEY", "TAVILY_API_KEY", "YOUTUBE_API_KEY"):
+        monkeypatch.setenv(name, "server-secret-key-000000")
+    assert get_settings().openai_api_key and get_settings().youtube_api_key
+    monkeypatch.setenv("RENDER", "true")
+    s = get_settings()
+    assert (s.openai_api_key, s.tavily_api_key, s.youtube_api_key) == ("", "", "")
+
+
+def test_youtube_key_reaches_runner_and_never_leaks(tmp_path, monkeypatch):
+    from app.web.server import create_app as make
+    user = "AIza-user-FAKE-youtube-000"
+    got = []
+
+    def runner(request, snapshot=None, on_update=None, api_key=None, tavily_key=None, youtube_key=None):
+        got.append(youtube_key)
+        return Run(id="x", request=request, status="done", source_errors=[f"x {youtube_key}"])
+    app = make(runner=runner, examples_dir=tmp_path)
+    c = TestClient(app)
+    r = c.post("/api/runs", json={"query": "a"}, headers={"x-openai-key": "k" * 30, "x-youtube-key": user})
+    app.state.jobs.wait()
+    assert r.status_code == 202 and got == [user]
+    assert user not in c.get("/api/runs/" + r.json()["id"]).text
