@@ -27,9 +27,11 @@ from uuid import uuid4
 from app.config import ROOT
 from app.domain.models import Request, Run, Snapshot
 from eval.metrics import score
+from eval.publish import public_run
 
 INPUTS = ROOT / "data" / "inputs.json"
-SNAPSHOTS = ROOT / "data" / "snapshots"
+SNAPSHOTS = ROOT / "data" / "snapshots"  # 공개용: 본문 칸이 우리가 쓴 요약
+LOCAL_SNAPSHOTS = ROOT / "data" / "local-snapshots"  # 매체 원문. 있으면 이것으로 잰다
 DEFAULT_OUT = ROOT / "output" / "compare.json"
 MODES = {"team": "팀", "single": "단일"}
 METRICS = [
@@ -138,7 +140,8 @@ def compare(items: list[dict], repeats: int, out: Path, resume: bool = False) ->
                           "metrics": metrics}
                 if mode == "single":
                     record.update(tool_budget=budget, web_budget=web_budget, team_status=team_status)
-                _write(out.parent / "runs" / f"{run.id}.json", run.model_dump_json(indent=2))
+                _write(out.parent / "tmp" / "runs-full" / f"{run.id}.json", run.model_dump_json(indent=2))
+                _write(out.parent / "runs" / f"{run.id}.json", public_run(run).model_dump_json(indent=2))
                 with lock:
                     records.append(record)
                     _write(out, json.dumps({"records": records}, ensure_ascii=False, indent=2))
@@ -195,7 +198,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.out.suffix != ".json":
             raise CompareError("--out은 .json 파일이어야 합니다.")
         only = [i.strip() for i in args.inputs.split(",") if i.strip()]
-        items = load_inputs(INPUTS, SNAPSHOTS, only)
+        folder = LOCAL_SNAPSHOTS if LOCAL_SNAPSHOTS.is_dir() else SNAPSHOTS
+        print(f"재료: {folder.name}", file=sys.stderr)
+        items = load_inputs(INPUTS, folder, only)
         if args.estimate:
             print(estimate(items, args.repeats))
             return 0
