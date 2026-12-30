@@ -1,0 +1,493 @@
+{
+  "id": "single-20261230T081406-48b20e",
+  "mode": "single",
+  "status": "done",
+  "stage": "done",
+  "created_at": "2026-12-30T08:14:06.429946+00:00",
+  "request": {
+    "query": "개발 블로그 글감",
+    "field": "ai_dev",
+    "hours": 48,
+    "audience": "일반 독자"
+  },
+  "model": "gpt-5.6-luna",
+  "snapshot_id": "snap-ai_dev-48h-20261230T031131",
+  "signal_count": 80,
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "맥 없이 아이폰에서 앱을 만드는 코딩 에이전트",
+      "instruction": "",
+      "signal_ids": [
+        "s38"
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Confluence를 RAG용 지식 기반으로 바꾸는 법",
+      "instruction": "",
+      "signal_ids": [
+        "s17"
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "AI 에이전트를 위한 가벼운 브라우저 엔진, Lightpanda 1.0",
+      "instruction": "",
+      "signal_ids": [
+        "s21"
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "AI가 만든 코드를 믿기 전에: Lean 정형 검증의 역할",
+      "instruction": "",
+      "signal_ids": [
+        "s32",
+        "s43"
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "AI 코딩 에이전트가 CUDA 장벽까지 낮출 수 있을까",
+      "instruction": "",
+      "signal_ids": [
+        "s11"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "task_id": "t1",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "watch",
+      "reason": "오픈AI 코덱스가 아이폰·아이패드 앱을 스마트폰에서 제작하고 실시간으로 테스트할 수 있게 됐다는 개발 도구 업데이트다. 일반 독자에게는 ‘맥 없이 앱을 만든다’는 변화가 흥미롭지만, 현재 확인된 출처가 한 곳뿐이므로 실제 지원 범위와 제한은 더 확인해야 한다.",
+      "evidence": [
+        {
+          "signal_id": "s38",
+          "quote": "오픈AI가 '코덱스'에 아이폰과 아이패드용 앱을 제작하고 실시간으로 테스트할 수 있는 기능을 추가했다."
+        },
+        {
+          "signal_id": "s38",
+          "quote": "별도의 개발용 맥이나 애플의 개발 도구인 X"
+        }
+      ],
+      "not_found": [
+        "두 번째 독립 출처의 확인",
+        "지원되는 iOS 버전, 앱 배포 방식, 기능상의 제한",
+        "실제로 스마트폰만으로 앱 제작부터 테스트까지 가능한 구체적인 절차"
+      ],
+      "found": [],
+      "trace": {
+        "instruction": "단일 에이전트 전체 실행의 도구 기록",
+        "tool_calls": [
+          {
+            "tool": "read_signals",
+            "input": "s11, s12, s13, s14, s17, s19"
+          },
+          {
+            "tool": "read_signals",
+            "input": "s21, s24, s29, s32, s35, s38"
+          },
+          {
+            "tool": "read_signals",
+            "input": "s43, s46, s49, s57, s62, s73"
+          },
+          {
+            "tool": "search_signals",
+            "input": "오픈AI 코덱스 아이폰 아이패드 앱 제작 테스트 맥 없이"
+          },
+          {
+            "tool": "search_signals",
+            "input": "AI 코딩 에이전트 소프트웨어 개발 생명주기 엔지니어링 조직"
+          },
+          {
+            "tool": "search_signals",
+            "input": "AI가 앱 소프트웨어 복제 개발자 바이브 코딩 신뢰성"
+          },
+          {
+            "tool": "search_signals",
+            "input": "RAG Confluence Markdown AI Search 엔터프라이즈 지식"
+          },
+          {
+            "tool": "search_signals",
+            "input": "Lightpanda 1.0 AI agents headless browser"
+          },
+          {
+            "tool": "read_signals",
+            "input": "s38, s17, s21, s43, s32, s35"
+          },
+          {
+            "tool": "read_signals",
+            "input": "s57, s13, s11, s19, s29, s62"
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "started_at": "",
+        "ended_at": "",
+        "error": ""
+      }
+    },
+    {
+      "task_id": "t2",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "watch",
+      "reason": "Confluence 문서를 Markdown 기반 지식 corpus로 바꾼 뒤 검색과 RAG에 활용하는 구체적인 파이프라인을 소개한 글이다. 개발 블로그 글감으로는 문서 변환·링크 재작성·증분 동기화·청킹을 설명하기 좋지만, 현재는 InfoQ 한 곳의 기술 소개만 확인됐다.",
+      "evidence": [
+        {
+          "signal_id": "s17",
+          "quote": "This article presents a pipeline that turns enterprise Confluence content into an interlinked Markdown corpus for human search and retrieval-augmented generation."
+        },
+        {
+          "signal_id": "s17",
+          "quote": "It details graph-aware crawling, ADF conversion, link rewriting, and incremental synchronization, followed by SQLite-based chunking"
+        }
+      ],
+      "not_found": [
+        "실제 구축 코드와 전체 아키텍처",
+        "검색 정확도나 RAG 응답 품질의 개선 수치",
+        "Confluence 권한과 개인정보를 동기화할 때의 처리 방법",
+        "두 번째 독립 출처의 확인"
+      ],
+      "found": [],
+      "trace": {
+        "instruction": "",
+        "tool_calls": [],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "started_at": "",
+        "ended_at": "",
+        "error": ""
+      }
+    },
+    {
+      "task_id": "t3",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "watch",
+      "reason": "Zig로 작성한 Lightpanda 1.0이 AI 에이전트와 대규모 자동화를 겨냥한 헤드리스 브라우저 엔진으로 정식 버전에 도달했다는 소식이다. Puppeteer·Playwright·Selenium 호환성과 메모리 절감은 개발자에게 유용한 주제지만, 성능 수치는 공급자 벤치마크에 기반하고 프로토콜 지원이 불완전하다는 점을 함께 다뤄야 한다.",
+      "evidence": [
+        {
+          "signal_id": "s21",
+          "quote": "Lightpanda 1.0, a headless browser engine written in Zig, ends two years of beta."
+        },
+        {
+          "signal_id": "s21",
+          "quote": "Vendor benchmarks show faster crawls and lower memory use than headless Chrome, but protocol support is incomplete"
+        }
+      ],
+      "not_found": [
+        "Chrome 대비 실제 독립 벤치마크 결과",
+        "지원되지 않는 브라우저 프로토콜과 API의 목록",
+        "AI 에이전트 자동화에서의 안정성·보안성 검증",
+        "두 번째 독립 출처의 확인"
+      ],
+      "found": [],
+      "trace": {
+        "instruction": "",
+        "tool_calls": [],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "started_at": "",
+        "ended_at": "",
+        "error": ""
+      }
+    },
+    {
+      "task_id": "t4",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "cover",
+      "reason": "Claude가 생성한 수학 증명을 Lean으로 검증하고, 그 과정의 코드를 다른 AI의 학습 데이터로 활용했다는 사건은 AI타임스와 InfoQ에서 서로 다른 출처로 확인된다. 개발 블로그에서는 ‘AI가 만든 코드를 어떻게 기계적으로 검증할 것인가’와 정형 검증의 역할을 일반 독자에게 설명할 수 있다.",
+      "evidence": [
+        {
+          "signal_id": "s32",
+          "quote": "'클로드'가 리만 가설을 증명하는 과정에서 생성한 방대한 수학 코드를 활용해 다른 AI의 수학 능력을 크게 향상하는 데 성공했다."
+        },
+        {
+          "signal_id": "s43",
+          "quote": "Levent Alpöge reports using Anthropic's Claude to produce a Lean-verified proof of the Riemann Hypothesis and its generalised form, and released only the machine-checkable formalisation."
+        }
+      ],
+      "not_found": [
+        "리만 가설의 증명이 수학계에서 독립적으로 검증됐는지 여부",
+        "공개된 Lean 형식화 코드의 저장소와 재현 절차",
+        "학습 데이터셋이 다른 AI의 성능을 높인 구체적인 실험 조건",
+        "정형 검증된 코드가 일반 소프트웨어 개발에 적용될 때의 비용"
+      ],
+      "found": [],
+      "trace": {
+        "instruction": "",
+        "tool_calls": [],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "started_at": "",
+        "ended_at": "",
+        "error": ""
+      }
+    },
+    {
+      "task_id": "t5",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "watch",
+      "reason": "주요 AI 고객사가 엔비디아 의존도를 낮추고 있으며, AI 코딩 에이전트의 발전이 CUDA 의존도를 낮추는 데 영향을 줄 수 있다는 분석이다. AI 개발자에게는 모델 학습·추론 인프라 선택과 벤더 종속성이라는 중요한 주제지만, 현재 확인된 근거는 AI타임스가 인용한 로이터 보도 한 곳뿐이다.",
+      "evidence": [
+        {
+          "signal_id": "s11",
+          "quote": "주요 고객사들이 엔비디아에 대한 의존도를 낮추고 경쟁사 AI 칩 도입에 나서고 있다."
+        },
+        {
+          "signal_id": "s11",
+          "quote": "특히 AI 코딩 에이전트의 발전으로 엔비디아의 핵심 경쟁력인 소프트웨어 생태계 '쿠다(CUDA)'에 대한 의존도를 낮추기도 쉬워지고 있다."
+        }
+      ],
+      "not_found": [
+        "이탈을 검토하거나 실행한 구체적인 고객사와 규모",
+        "CUDA 대체 기술의 종류와 실제 호환성",
+        "AI 코딩 에이전트가 마이그레이션 비용을 얼마나 줄였는지",
+        "두 번째 독립 출처의 확인"
+      ],
+      "found": [],
+      "trace": {
+        "instruction": "",
+        "tool_calls": [],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "started_at": "",
+        "ended_at": "",
+        "error": ""
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "task_id": "t1",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "task_id": "t2",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "task_id": "t3",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "task_id": "t4",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "task_id": "t5",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    }
+  ],
+  "board": {
+    "cards": [
+      {
+        "task_id": "t1",
+        "title": "맥 없이 아이폰에서 앱을 만드는 코딩 에이전트",
+        "verdict": "watch",
+        "original_verdict": "watch",
+        "reason": "오픈AI 코덱스가 아이폰·아이패드 앱을 스마트폰에서 제작하고 실시간으로 테스트할 수 있게 됐다는 개발 도구 업데이트다. 일반 독자에게는 ‘맥 없이 앱을 만든다’는 변화가 흥미롭지만, 현재 확인된 출처가 한 곳뿐이므로 실제 지원 범위와 제한은 더 확인해야 한다.",
+        "evidence": [
+          {
+            "signal_id": "s38",
+            "quote": "오픈AI가 '코덱스'에 아이폰과 아이패드용 앱을 제작하고 실시간으로 테스트할 수 있는 기능을 추가했다.",
+            "title": "오픈AI, 아이폰에서 아이폰 앱 제작·테스트...맥 없이 가능",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=218955",
+            "source": "AI타임스",
+            "domain": "aitimes.com",
+            "published_at": "2026-12-29T08:28:10+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s38",
+            "quote": "별도의 개발용 맥이나 애플의 개발 도구인 X",
+            "title": "오픈AI, 아이폰에서 아이폰 앱 제작·테스트...맥 없이 가능",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=218955",
+            "source": "AI타임스",
+            "domain": "aitimes.com",
+            "published_at": "2026-12-29T08:28:10+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "두 번째 독립 출처의 확인",
+          "지원되는 iOS 버전, 앱 배포 방식, 기능상의 제한",
+          "실제로 스마트폰만으로 앱 제작부터 테스트까지 가능한 구체적인 절차"
+        ],
+        "warnings": []
+      },
+      {
+        "task_id": "t2",
+        "title": "Confluence를 RAG용 지식 기반으로 바꾸는 법",
+        "verdict": "watch",
+        "original_verdict": "watch",
+        "reason": "Confluence 문서를 Markdown 기반 지식 corpus로 바꾼 뒤 검색과 RAG에 활용하는 구체적인 파이프라인을 소개한 글이다. 개발 블로그 글감으로는 문서 변환·링크 재작성·증분 동기화·청킹을 설명하기 좋지만, 현재는 InfoQ 한 곳의 기술 소개만 확인됐다.",
+        "evidence": [
+          {
+            "signal_id": "s17",
+            "quote": "This article presents a pipeline that turns enterprise Confluence content into an interlinked Markdown corpus for human search and retrieval-augmented generation.",
+            "title": "Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search",
+            "url": "https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/",
+            "source": "InfoQ",
+            "domain": "infoq.com",
+            "published_at": "2026-12-29T11:00:00+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s17",
+            "quote": "It details graph-aware crawling, ADF conversion, link rewriting, and incremental synchronization, followed by SQLite-based chunking",
+            "title": "Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search",
+            "url": "https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/",
+            "source": "InfoQ",
+            "domain": "infoq.com",
+            "published_at": "2026-12-29T11:00:00+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "실제 구축 코드와 전체 아키텍처",
+          "검색 정확도나 RAG 응답 품질의 개선 수치",
+          "Confluence 권한과 개인정보를 동기화할 때의 처리 방법",
+          "두 번째 독립 출처의 확인"
+        ],
+        "warnings": []
+      },
+      {
+        "task_id": "t3",
+        "title": "AI 에이전트를 위한 가벼운 브라우저 엔진, Lightpanda 1.0",
+        "verdict": "watch",
+        "original_verdict": "watch",
+        "reason": "Zig로 작성한 Lightpanda 1.0이 AI 에이전트와 대규모 자동화를 겨냥한 헤드리스 브라우저 엔진으로 정식 버전에 도달했다는 소식이다. Puppeteer·Playwright·Selenium 호환성과 메모리 절감은 개발자에게 유용한 주제지만, 성능 수치는 공급자 벤치마크에 기반하고 프로토콜 지원이 불완전하다는 점을 함께 다뤄야 한다.",
+        "evidence": [
+          {
+            "signal_id": "s21",
+            "quote": "Lightpanda 1.0, a headless browser engine written in Zig, ends two years of beta.",
+            "title": "Lightpanda 1.0: Zig-Based Headless Browser Targets AI Agents and Scalable Automation",
+            "url": "https://www.infoq.com/news/2026/12/lightpanda-1-zig-browser/",
+            "source": "InfoQ",
+            "domain": "infoq.com",
+            "published_at": "2026-12-29T06:03:00+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s21",
+            "quote": "Vendor benchmarks show faster crawls and lower memory use than headless Chrome, but protocol support is incomplete",
+            "title": "Lightpanda 1.0: Zig-Based Headless Browser Targets AI Agents and Scalable Automation",
+            "url": "https://www.infoq.com/news/2026/12/lightpanda-1-zig-browser/",
+            "source": "InfoQ",
+            "domain": "infoq.com",
+            "published_at": "2026-12-29T06:03:00+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "Chrome 대비 실제 독립 벤치마크 결과",
+          "지원되지 않는 브라우저 프로토콜과 API의 목록",
+          "AI 에이전트 자동화에서의 안정성·보안성 검증",
+          "두 번째 독립 출처의 확인"
+        ],
+        "warnings": []
+      },
+      {
+        "task_id": "t4",
+        "title": "AI가 만든 코드를 믿기 전에: Lean 정형 검증의 역할",
+        "verdict": "cover",
+        "original_verdict": "cover",
+        "reason": "Claude가 생성한 수학 증명을 Lean으로 검증하고, 그 과정의 코드를 다른 AI의 학습 데이터로 활용했다는 사건은 AI타임스와 InfoQ에서 서로 다른 출처로 확인된다. 개발 블로그에서는 ‘AI가 만든 코드를 어떻게 기계적으로 검증할 것인가’와 정형 검증의 역할을 일반 독자에게 설명할 수 있다.",
+        "evidence": [
+          {
+            "signal_id": "s32",
+            "quote": "'클로드'가 리만 가설을 증명하는 과정에서 생성한 방대한 수학 코드를 활용해 다른 AI의 수학 능력을 크게 향상하는 데 성공했다.",
+            "title": "리만 가설 증명 코드로 AI 학습...큐원 수학 증명 성공률 39%→70%",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=218984",
+            "source": "AI타임스",
+            "domain": "aitimes.com",
+            "published_at": "2026-12-29T09:00:00+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s43",
+            "quote": "Levent Alpöge reports using Anthropic's Claude to produce a Lean-verified proof of the Riemann Hypothesis and its generalised form, and released only the machine-checkable formalisation.",
+            "title": "Check the Unprovable: AI and the Lean Theorem Prover Are Transforming Critical Code Verification",
+            "url": "https://www.infoq.com/news/2026/12/lean-code-verification/",
+            "source": "InfoQ",
+            "domain": "infoq.com",
+            "published_at": "2026-12-28T06:06:00+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "리만 가설의 증명이 수학계에서 독립적으로 검증됐는지 여부",
+          "공개된 Lean 형식화 코드의 저장소와 재현 절차",
+          "학습 데이터셋이 다른 AI의 성능을 높인 구체적인 실험 조건",
+          "정형 검증된 코드가 일반 소프트웨어 개발에 적용될 때의 비용"
+        ],
+        "warnings": []
+      },
+      {
+        "task_id": "t5",
+        "title": "AI 코딩 에이전트가 CUDA 장벽까지 낮출 수 있을까",
+        "verdict": "watch",
+        "original_verdict": "watch",
+        "reason": "주요 AI 고객사가 엔비디아 의존도를 낮추고 있으며, AI 코딩 에이전트의 발전이 CUDA 의존도를 낮추는 데 영향을 줄 수 있다는 분석이다. AI 개발자에게는 모델 학습·추론 인프라 선택과 벤더 종속성이라는 중요한 주제지만, 현재 확인된 근거는 AI타임스가 인용한 로이터 보도 한 곳뿐이다.",
+        "evidence": [
+          {
+            "signal_id": "s11",
+            "quote": "주요 고객사들이 엔비디아에 대한 의존도를 낮추고 경쟁사 AI 칩 도입에 나서고 있다.",
+            "title": "엔비디아 독주 흔들리나...고객사 이탈 조짐·쿠다 장벽 약화",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=218995",
+            "source": "AI타임스",
+            "domain": "aitimes.com",
+            "published_at": "2026-12-30T02:11:22+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s11",
+            "quote": "특히 AI 코딩 에이전트의 발전으로 엔비디아의 핵심 경쟁력인 소프트웨어 생태계 '쿠다(CUDA)'에 대한 의존도를 낮추기도 쉬워지고 있다.",
+            "title": "엔비디아 독주 흔들리나...고객사 이탈 조짐·쿠다 장벽 약화",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=218995",
+            "source": "AI타임스",
+            "domain": "aitimes.com",
+            "published_at": "2026-12-30T02:11:22+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "이탈을 검토하거나 실행한 구체적인 고객사와 규모",
+          "CUDA 대체 기술의 종류와 실제 호환성",
+          "AI 코딩 에이전트가 마이그레이션 비용을 얼마나 줄였는지",
+          "두 번째 독립 출처의 확인"
+        ],
+        "warnings": []
+      }
+    ],
+    "order_reason": "일반 독자가 바로 이해할 수 있고 개발 블로그로 확장하기 쉬운 주제를 먼저 배치했다. 먼저 코덱스의 모바일 앱 개발과 RAG 구축처럼 실용적인 개발 사례를 두고, 이어서 AI 에이전트용 브라우저와 Lean 검증처럼 기술적 깊이가 있는 주제를 배치했으며, 마지막에 근거가 한 곳뿐인 AI 인프라 산업 분석을 두었다.",
+    "warnings": []
+  },
+  "usage": {
+    "input_tokens": 42273,
+    "output_tokens": 2839,
+    "tool_calls": 10,
+    "web_searches": 0,
+    "elapsed_s": 33.12
+  },
+  "source_errors": [],
+  "quarantined": [],
+  "error": ""
+}

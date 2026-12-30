@@ -1,0 +1,30 @@
+{
+  "id": "single-20261230T081150-e67639",
+  "mode": "single",
+  "status": "failed",
+  "stage": "done",
+  "created_at": "2026-12-30T08:11:50.121136+00:00",
+  "request": {
+    "query": "아침 뉴스레터에 넣을 이슈",
+    "field": "korea",
+    "hours": 24,
+    "audience": "일반 독자"
+  },
+  "model": "gpt-5.6-luna",
+  "snapshot_id": "snap-korea-24h-20261230T031131",
+  "signal_count": 80,
+  "tasks": [],
+  "results": [],
+  "reviews": [],
+  "board": null,
+  "usage": {
+    "input_tokens": 11041,
+    "output_tokens": 255,
+    "tool_calls": 3,
+    "web_searches": 0,
+    "elapsed_s": 22.98
+  },
+  "source_errors": [],
+  "quarantined": [],
+  "error": "실행 중 오류가 났습니다(StructuredOutputValidationError)."
+}

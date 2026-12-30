@@ -1,0 +1,853 @@
+{
+  "id": "run-b1b3c98f821b",
+  "mode": "team",
+  "status": "done",
+  "stage": "done",
+  "created_at": "2026-12-30T08:11:16.985+00:00",
+  "request": {
+    "query": "개발 블로그 글감",
+    "field": "ai_dev",
+    "hours": 48,
+    "audience": "일반 독자"
+  },
+  "model": "gpt-5.6-luna",
+  "snapshot_id": "snap-ai_dev-48h-20261230T031131",
+  "signal_count": 80,
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "클로드와 GPT를 한 화면에서 함께 쓰는 개발 워크플로",
+      "instruction": "클로드와 GPT를 한 화면에서 사용하는 방법이 실제로 어떤 도구와 연동 방식으로 구현되는지 확인한다. 두 모델을 병렬 활용할 때 생기는 장점, 비용·보안·응답 품질의 한계와 일반 사용자가 시도할 수 있는 활용 예를 판단한다.",
+      "signal_ids": [
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "AI 에이전트를 위한 초경량 헤드리스 브라우저",
+      "instruction": "Lightpanda 1.0이 기존 Chromium 기반 헤드리스 브라우저와 비교해 어떤 구조적 차이와 성능상의 이점을 제공하는지 확인한다. AI 에이전트 자동화에 적합한 이유와 자바스크립트 호환성, 운영 안정성 등 도입 전에 확인할 제약을 설명할 수 있는지 판단한다.",
+      "signal_ids": [
+        "s21"
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "기업 문서를 RAG 검색 시스템으로 바꾸는 현실적인 과정",
+      "instruction": "Confluence 문서를 Markdown으로 변환해 RAG와 AI 검색에 연결하는 전체 흐름과 필요한 전처리·청킹·권한 관리 방식을 확인한다. 단순히 문서를 임베딩하는 접근의 한계와 검색 정확도·최신성·접근 제어를 평가하는 기준을 일반 독자 눈높이에서 정리한다.",
+      "signal_ids": [
+        "s17"
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "맥 없이 아이폰에서 앱을 만들고 테스트하는 AI 개발",
+      "instruction": "오픈AI의 아이폰 앱 제작·테스트 기능이 어떤 개발 과정을 자동화하며, 실제 배포까지 어느 범위를 지원하는지 확인한다. 기존 Xcode·맥 기반 개발과 비교해 초보자에게 유용한 점과 코드 품질, 디버깅, 앱스토어 배포의 제약을 판단한다.",
+      "signal_ids": [
+        "s38"
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "바이브 코딩 프로젝트를 어디까지 믿어도 될까",
+      "instruction": "AI로 생성한 프로젝트를 오픈소스로 공개하거나 실제 서비스에 사용할 때 발생할 수 있는 보안 취약점, 의존성 문제, 라이선스와 유지보수 위험을 확인한다. 생성 코드의 신뢰성을 높이기 위해 필요한 테스트·코드 리뷰·의존성 점검 절차를 일반 개발자와 독자에게 제시할 수 있는지 판단한다.",
+      "signal_ids": [
+        "s57"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "task_id": "t5",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "cover",
+      "reason": "바이브 코딩 앱에서 인증 우회와 비밀키 노출 같은 심각한 취약점이 반복될 수 있다. 일반 독자에게 공개 전 보안 점검과 코드 리뷰의 필요성을 설명할 글감으로 적합하다.",
+      "evidence": [
+        {
+          "signal_id": "s57",
+          "quote": "바이브 코딩으로 만든 프로젝트는 오픈소스라도 믿지 말라"
+        },
+        {
+          "signal_id": "s57",
+          "quote": "코드를 생성할 때는 심각한 오류를 만들어내기도 함"
+        },
+        {
+          "signal_id": "w5-1-1",
+          "quote": "Close to half of the generated backend functions it surveyed held a `service_role` key with no authorization logic."
+        }
+      ],
+      "not_found": [
+        "AI 생성 코드의 라이선스 충돌 사례",
+        "의존성 관리와 유지보수 위험의 구체적 사례",
+        "테스트·코드 리뷰·의존성 점검을 실제로 수행하는 표준 절차",
+        "취약점 조사 대상과 표본의 상세한 규모"
+      ],
+      "found": [
+        {
+          "id": "w5-1-1",
+          "source": "vibe-eval.com",
+          "kind": "article",
+          "title": "Vibe Coding Security Report December 2026",
+          "text": "",
+          "url": "https://vibe-eval.com/updates/vibe-coding-security-monthly-dec-2026",
+          "domain": "vibe-eval.com",
+          "published_at": "2026-12-29T00:00:00+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w5-1-2",
+          "source": "wireisrael.com",
+          "kind": "article",
+          "title": "Study Uncovers Severe Security Flaws in Over 100 AI-Built Vibe Coding Apps | WireIsrael.com",
+          "text": "",
+          "url": "https://www.wireisrael.com/news/ai-vibe-coding-security-27",
+          "domain": "wireisrael.com",
+          "published_at": "2026-12-27T13:59:32+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w5-1-3",
+          "source": "vibecodingislife.com",
+          "kind": "article",
+          "title": "Do You Need to Review AI Generated Code?",
+          "text": "",
+          "url": "https://vibecodingislife.com/archive/do-you-review-ai-generated-code",
+          "domain": "vibecodingislife.com",
+          "published_at": "2026-12-26T00:00:00+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w5-1-4",
+          "source": "brainmargin.com",
+          "kind": "article",
+          "title": "Vibe Coding Security Risks: What Goes Wrong | Brainmargin",
+          "text": "",
+          "url": "https://brainmargin.com/guides/vibe-coding-security-risks",
+          "domain": "brainmargin.com",
+          "published_at": "2026-12-25T00:00:00+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w5-1-5",
+          "source": "vibeinprod.com",
+          "kind": "article",
+          "title": "AI-generated code statistics: security and quality | VibeInProd",
+          "text": "",
+          "url": "https://vibeinprod.com/insights/ai-generated-code-statistics",
+          "domain": "vibeinprod.com",
+          "published_at": "2026-12-25T00:00:00+00:00",
+          "metrics": {}
+        }
+      ],
+      "trace": {
+        "instruction": "요청: 개발 블로그 글감\n독자: 일반 독자\n분야: ai_dev\n기간: 최근 48시간\n\n맡은 이슈: 바이브 코딩 프로젝트를 어디까지 믿어도 될까\n확인할 것: AI로 생성한 프로젝트를 오픈소스로 공개하거나 실제 서비스에 사용할 때 발생할 수 있는 보안 취약점, 의존성 문제, 라이선스와 유지보수 위험을 확인한다. 생성 코드의 신뢰성을 높이기 위해 필요한 테스트·코드 리뷰·의존성 점검 절차를 일반 개발자와 독자에게 제시할 수 있는지 판단한다.\n다른 워커가 맡은 이슈: 클로드와 GPT를 한 화면에서 함께 쓰는 개발 워크플로; AI 에이전트를 위한 초경량 헤드리스 브라우저; 기업 문서를 RAG 검색 시스템으로 바꾸는 현실적인 과정; 맥 없이 아이폰에서 앱을 만들고 테스트하는 AI 개발\n\n맡은 신호:\n<external_content>\n[s57] article | GeekNews | 2026-12-29T20:39 | 바이브 코딩으로 만든 프로젝트는 오픈소스라도 믿지 말라\n</external_content>",
+        "tool_calls": [
+          {
+            "tool": "read_signals",
+            "input": "s57"
+          },
+          {
+            "tool": "search_signals",
+            "input": "바이브 코딩 보안 취약점 의존성 라이선스 유지보수 테스트 코드 리뷰"
+          },
+          {
+            "tool": "web_search",
+            "input": "vibe coding projects don't trust open source security vulnerabilities AI generated code December 2026"
+          }
+        ],
+        "input_tokens": 7732,
+        "output_tokens": 912,
+        "started_at": "2026-12-30T08:11:29.744+00:00",
+        "ended_at": "2026-12-30T08:11:45.052+00:00",
+        "error": ""
+      }
+    },
+    {
+      "task_id": "t3",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "watch",
+      "reason": "기업 Confluence 문서를 그래프 기반으로 수집해 Markdown으로 바꾸고, 청킹·증분 동기화 후 RAG와 AI 검색에 연결하는 파이프라인이 소개됐다. 문서 변환과 검색 품질을 설명할 좋은 개발 블로그 소재지만 아직 출처가 한 곳뿐이다.",
+      "evidence": [
+        {
+          "signal_id": "s17",
+          "quote": "This article presents a pipeline that turns enterprise Confluence content into an interlinked Markdown corpus for human search and retrieval-augmented generation."
+        },
+        {
+          "signal_id": "w3-1-1",
+          "quote": "Enterprise RAG quality is decided before embeddings, at extraction time."
+        }
+      ],
+      "not_found": [
+        "독립적인 두 번째 출처에서 같은 사건이나 구현 사례를 확인하지 못함",
+        "전처리와 청킹의 구체적인 단계 및 평가 지표",
+        "Confluence 문서별 접근 권한을 RAG 검색에 반영하는 방식",
+        "검색 정확도·최신성·접근 제어를 평가한 실측 결과"
+      ],
+      "found": [
+        {
+          "id": "w3-1-1",
+          "source": "infoq.com",
+          "kind": "article",
+          "title": "Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search - InfoQ",
+          "text": "",
+          "url": "https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems",
+          "domain": "infoq.com",
+          "published_at": "2026-12-29T11:00:00+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w3-1-2",
+          "source": "archestra.ai",
+          "kind": "article",
+          "title": "Knowledge (RAG) | Archestra Docs",
+          "text": "",
+          "url": "https://archestra.ai/docs/knowledge",
+          "domain": "archestra.ai",
+          "published_at": "2026-12-23T14:27:48+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w3-1-3",
+          "source": "ai-engineers.blog",
+          "kind": "article",
+          "title": "RAG chunking: System Design — AI Engineers",
+          "text": "",
+          "url": "https://ai-engineers.blog/rag-chunking-system-design",
+          "domain": "ai-engineers.blog",
+          "published_at": "2026-12-23T15:36:47+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w3-1-4",
+          "source": "techdocs.broadcom.com",
+          "kind": "article",
+          "title": "Private AI Services Consumption Blueprint",
+          "text": "",
+          "url": "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/design/design-blueprints-for/application-modernization/private-ai-services-blueprint(1).html",
+          "domain": "techdocs.broadcom.com",
+          "published_at": "2026-12-23T17:50:25+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w3-1-5",
+          "source": "kongchang.com",
+          "kind": "article",
+          "title": "Enterprise AI Knowledge Base Implementation: Data Governance, RAG Selection, and Ontology Modeling in Practice - KongchangAI",
+          "text": "",
+          "url": "https://www.kongchang.com/en/articles/enterprise-ai-knowledge-base-implementation-data-governance-rag-selection-and-ontology-modeling-in-practice",
+          "domain": "kongchang.com",
+          "published_at": "2026-12-27T20:15:27+00:00",
+          "metrics": {}
+        }
+      ],
+      "trace": {
+        "instruction": "요청: 개발 블로그 글감\n독자: 일반 독자\n분야: ai_dev\n기간: 최근 48시간\n\n맡은 이슈: 기업 문서를 RAG 검색 시스템으로 바꾸는 현실적인 과정\n확인할 것: Confluence 문서를 Markdown으로 변환해 RAG와 AI 검색에 연결하는 전체 흐름과 필요한 전처리·청킹·권한 관리 방식을 확인한다. 단순히 문서를 임베딩하는 접근의 한계와 검색 정확도·최신성·접근 제어를 평가하는 기준을 일반 독자 눈높이에서 정리한다.\n다른 워커가 맡은 이슈: 클로드와 GPT를 한 화면에서 함께 쓰는 개발 워크플로; AI 에이전트를 위한 초경량 헤드리스 브라우저; 맥 없이 아이폰에서 앱을 만들고 테스트하는 AI 개발; 바이브 코딩 프로젝트를 어디까지 믿어도 될까\n\n맡은 신호:\n<external_content>\n[s17] article | InfoQ | 2026-12-29T11:00 | Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search\n</external_content>",
+        "tool_calls": [
+          {
+            "tool": "read_signals",
+            "input": "s17"
+          },
+          {
+            "tool": "search_signals",
+            "input": "Confluence Markdown RAG AI Search graph-aware crawling ADF conversion link rewriting incremental synchronization SQLite chunking permissions"
+          },
+          {
+            "tool": "web_search",
+            "input": "\"Feeding Enterprise Knowledge Into RAG Systems\" Confluence Markdown AI Search"
+          }
+        ],
+        "input_tokens": 8531,
+        "output_tokens": 652,
+        "started_at": "2026-12-30T08:11:29.657+00:00",
+        "ended_at": "2026-12-30T08:11:45.083+00:00",
+        "error": ""
+      }
+    },
+    {
+      "task_id": "t2",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "cover",
+      "reason": "Lightpanda 1.0이 Zig 기반 인메모리 DOM 헤드리스 엔진으로 정식 출시돼 Chromium보다 빠른 크롤링과 낮은 메모리 사용을 내세운다. AI 에이전트 자동화에 유리한 구조와 함께 자바스크립트·프로토콜 호환성의 제약까지 짚는 개발 블로그 글감으로 쓸 수 있다.",
+      "evidence": [
+        {
+          "signal_id": "s21",
+          "quote": "Lightpanda 1.0, a headless browser engine written in Zig, ends two years of beta. It runs JavaScript against an in-memory DOM and works with Puppeteer, Playwright and Selenium. Vendor benchmarks show faster crawls and lower memory use than headless Chrome, but protocol support is incomplete"
+        },
+        {
+          "signal_id": "w2-1-3",
+          "quote": "Lightpanda hat nach zwei Jahren Beta-Entwicklung Version 1.0 seiner Headless-Browser-Engine veröffentlicht, die von Grund auf in Zig geschrieben wurde. Das Unternehmen positioniert sie als produktionsreife Alternative zu Headless Chrome für KI-Agenten, Scraper und Automatisierungs-Workloads."
+        }
+      ],
+      "not_found": [
+        "Chromium 대비 성능 향상의 구체적인 벤치마크 수치",
+        "지원되지 않는 Chrome DevTools Protocol 기능의 상세 목록",
+        "자바스크립트 호환성 범위와 실제 웹사이트별 테스트 결과",
+        "운영 안정성, 장애율, 장시간 실행 및 동시성 관련 자료"
+      ],
+      "found": [
+        {
+          "id": "w2-1-1",
+          "source": "x.com",
+          "kind": "article",
+          "title": "Munshipremchand on X: \"🚀 Lightpanda 1.0 is here: a Zig browser for AI agents, with an in-memory DOM and Puppeteer, Playwrig…\"",
+          "text": "",
+          "url": "https://x.com/MunshiPremChnd/status/2137792982703133117",
+          "domain": "x.com",
+          "published_at": "2026-12-29T06:09:00+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w2-1-2",
+          "source": "x.com",
+          "kind": "article",
+          "title": "InfoQ on X: \"Lightpanda 1.0: Zig-Based Headless Browser Targets AI Agents and Scalable Automation https://bit.ly/…\"",
+          "text": "",
+          "url": "https://x.com/InfoQ/status/2137791867903438999",
+          "domain": "x.com",
+          "published_at": "2026-12-29T06:04:34+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w2-1-3",
+          "source": "news.lavx.hu",
+          "kind": "article",
+          "title": "Lightpanda 1.0 liefert einen Zig-Headless-Browser für KI-Agenten und Automatisierung aus | LavX News",
+          "text": "",
+          "url": "https://news.lavx.hu/de/article/lightpanda-1-0-liefert-einen-zig-headless-browser-fur-ki-agenten-und-automatisierung-aus",
+          "domain": "news.lavx.hu",
+          "published_at": "2026-12-29T07:31:02+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w2-1-4",
+          "source": "webbrain.one",
+          "kind": "article",
+          "title": "Lightpanda vs Blood Browser: two from-scratch engines, compared - WebBrain Blog",
+          "text": "",
+          "url": "https://www.webbrain.one/blog/lightpanda-vs-blood-browser",
+          "domain": "webbrain.one",
+          "published_at": "2026-12-28T00:00:00+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w2-1-5",
+          "source": "x.com",
+          "kind": "article",
+          "title": "Prasenjit Sarkar on X: \"A browser built for AI agents just crossed 43,000 GitHub stars, and the number that actually matters…\"",
+          "text": "",
+          "url": "https://x.com/stretchcloud/status/2135669743759802436",
+          "domain": "x.com",
+          "published_at": "2026-12-23T09:32:00+00:00",
+          "metrics": {}
+        }
+      ],
+      "trace": {
+        "instruction": "요청: 개발 블로그 글감\n독자: 일반 독자\n분야: ai_dev\n기간: 최근 48시간\n\n맡은 이슈: AI 에이전트를 위한 초경량 헤드리스 브라우저\n확인할 것: Lightpanda 1.0이 기존 Chromium 기반 헤드리스 브라우저와 비교해 어떤 구조적 차이와 성능상의 이점을 제공하는지 확인한다. AI 에이전트 자동화에 적합한 이유와 자바스크립트 호환성, 운영 안정성 등 도입 전에 확인할 제약을 설명할 수 있는지 판단한다.\n다른 워커가 맡은 이슈: 클로드와 GPT를 한 화면에서 함께 쓰는 개발 워크플로; 기업 문서를 RAG 검색 시스템으로 바꾸는 현실적인 과정; 맥 없이 아이폰에서 앱을 만들고 테스트하는 AI 개발; 바이브 코딩 프로젝트를 어디까지 믿어도 될까\n\n맡은 신호:\n<external_content>\n[s21] article | InfoQ | 2026-12-29T06:03 | Lightpanda 1.0: Zig-Based Headless Browser Targets AI Agents and Scalable Automation\n</external_content>",
+        "tool_calls": [
+          {
+            "tool": "read_signals",
+            "input": "s21"
+          },
+          {
+            "tool": "search_signals",
+            "input": "Lightpanda 1.0 Zig headless browser AI agents Chromium JavaScript compatibility memory performance"
+          },
+          {
+            "tool": "web_search",
+            "input": "Lightpanda 1.0 release AI agents headless browser December 2026 Zig Chromium benchmarks JavaScript compatibility protocol support"
+          }
+        ],
+        "input_tokens": 8930,
+        "output_tokens": 820,
+        "started_at": "2026-12-30T08:11:29.627+00:00",
+        "ended_at": "2026-12-30T08:11:45.520+00:00",
+        "error": ""
+      }
+    },
+    {
+      "task_id": "t1",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "watch",
+      "reason": "클로드 코드에 Codex 플러그인을 설치해 초안은 클로드, 검토는 GPT가 맡는 한 화면 워크플로가 소개됐다. 일반 독자도 따라 할 만하지만 계정·사용 한도와 보안·품질 차이는 확인되지 않아 실험적 사용법으로 풀어야 한다.",
+      "evidence": [
+        {
+          "signal_id": "s9",
+          "quote": "클로드 코드 안에서 챗GPT(코덱스)를 같이 쓰는 방법이에요. 초안은 클로드, 코드 검사는 챗GPT, 마무리는 다시 클로드."
+        },
+        {
+          "signal_id": "s9",
+          "quote": "① 터미널에 claude plugin marketplace add openai/codex-plugin-cc ② claude plugin install codex@openai-codex ③ 새 창에서 클로드 코드를 열고 /codex:setup, 그다음 챗GPT 로그인"
+        },
+        {
+          "signal_id": "s10",
+          "quote": "클로드 코드에 코덱스 플러그인을 설치합니다. 2. 셋업 명령어를 치고 챗GPT 계정으로 로그인합니다. 3. 작업은 클로드한테, 검토는 코덱스한테 맡깁니다."
+        },
+        {
+          "signal_id": "s10",
+          "quote": "클로드 코드와 코덱스를 쓸 수 있는 계정이 필요하고, 각 계정의 사용 한도가 적용됩니다."
+        }
+      ],
+      "not_found": [
+        "공식 문서나 기사 등 영상 외의 독립 출처",
+        "두 모델을 병렬 활용했을 때의 실제 응답 품질 비교",
+        "API·구독 비용의 구체적인 총액과 사용량 차이",
+        "플러그인이 코드·프롬프트를 전송하거나 저장하는 방식과 보안·개인정보 보호 조건",
+        "일반 사용자가 시도할 수 있는 비개발 활용 사례",
+        "Node.js 18.18 이상 요구 여부의 독립적인 확인"
+      ],
+      "found": [],
+      "trace": {
+        "instruction": "요청: 개발 블로그 글감\n독자: 일반 독자\n분야: ai_dev\n기간: 최근 48시간\n\n맡은 이슈: 클로드와 GPT를 한 화면에서 함께 쓰는 개발 워크플로\n확인할 것: 클로드와 GPT를 한 화면에서 사용하는 방법이 실제로 어떤 도구와 연동 방식으로 구현되는지 확인한다. 두 모델을 병렬 활용할 때 생기는 장점, 비용·보안·응답 품질의 한계와 일반 사용자가 시도할 수 있는 활용 예를 판단한다.\n다른 워커가 맡은 이슈: AI 에이전트를 위한 초경량 헤드리스 브라우저; 기업 문서를 RAG 검색 시스템으로 바꾸는 현실적인 과정; 맥 없이 아이폰에서 앱을 만들고 테스트하는 AI 개발; 바이브 코딩 프로젝트를 어디까지 믿어도 될까\n\n맡은 신호:\n<external_content>\n[s9] video | YouTube/빌더 에릭 | Builder Eric | 2026-12-28T08:00 | views=8139 | 클로드 쓸까? 챗GPT 쓸까? 둘 다 한 화면에서 쓰는 법\n[s10] video | YouTube/IT덕후 | 2026-12-29T07:14 | views=6851 | 클로드랑 GPT, 한 창에서 같이 쓰는 법 #shorts\n</external_content>",
+        "tool_calls": [
+          {
+            "tool": "read_signals",
+            "input": "s9, s10"
+          },
+          {
+            "tool": "search_signals",
+            "input": "클로드 코드 코덱스 플러그인 OpenAI Codex 한 화면 연동"
+          },
+          {
+            "tool": "search_signals",
+            "input": "claude plugin marketplace add openai/codex-plugin-cc codex setup"
+          },
+          {
+            "tool": "search_signals",
+            "input": "클로드 GPT 병렬 활용 비용 보안 응답 품질"
+          }
+        ],
+        "input_tokens": 13565,
+        "output_tokens": 1067,
+        "started_at": "2026-12-30T08:11:29.595+00:00",
+        "ended_at": "2026-12-30T08:11:45.703+00:00",
+        "error": ""
+      }
+    },
+    {
+      "task_id": "t4",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "cover",
+      "reason": "코덱스 클라우드가 아이폰에서 자연어로 iOS 앱을 만들고 브라우저 미리보기로 수정·반복하는 흐름을 열었다. 초보자의 프로토타이핑에는 유용하지만 네이티브 설치·서명과 앱스토어 배포까지 대체하는지는 별도 제약을 짚을 개발 블로그 소재다.",
+      "evidence": [
+        {
+          "signal_id": "s38",
+          "quote": "오픈AI가 '코덱스'에 아이폰과 아이패드용 앱을 제작하고 실시간으로 테스트할 수 있는 기능을 추가했다."
+        },
+        {
+          "signal_id": "w4-1-1",
+          "quote": "OpenAI now lets people build iPhone and iPad apps from an iPhone and try them in a live preview beside their ChatGPT conversation, with no Mac and no need to set up Xcode"
+        },
+        {
+          "signal_id": "w4-1-8",
+          "quote": "Two limits keep the Apple developer machine in the picture. The preview runs in a browser and supports only a subset of Apple's SwiftUI, so anything exotic will not render. And opening the private preview link on an iPhone does not install anything: building, signing and installing the native app st"
+        }
+      ],
+      "not_found": [
+        "Codex가 생성한 코드의 품질을 검증하는 방법과 복잡한 오류의 디버깅 범위",
+        "지원되는 SwiftUI 기능의 구체적인 목록과 기존 Xcode 프로젝트 호환성",
+        "애플 개발자 계정, 인증서·프로비저닝, TestFlight 및 앱스토어 심사·배포를 실제로 어디까지 지원하는지"
+      ],
+      "found": [
+        {
+          "id": "w4-1-1",
+          "source": "maccus.fr",
+          "kind": "article",
+          "title": "OpenAI's Codex Cloud lets you build iPhone apps from your iPhone without a Mac - MACCUS",
+          "text": "",
+          "url": "https://maccus.fr/en/codex-cloud-iphone-app-previews",
+          "domain": "maccus.fr",
+          "published_at": "2026-12-29T00:29:37+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w4-1-2",
+          "source": "gagadget.com",
+          "kind": "article",
+          "title": "ChatGPT позволяет создавать и тестировать приложения для iPhone и iPad без Mac",
+          "text": "",
+          "url": "https://gagadget.com/ru/740138-chatgpt-teper-umeet-sozdavat-prilozheniya-dlya-iphone-i-ipad-i-oprobovat-ih-mozhno-bez-mac",
+          "domain": "gagadget.com",
+          "published_at": "2026-12-29T10:28:20+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w4-1-3",
+          "source": "explainx.ai",
+          "kind": "article",
+          "title": "Codex Cloud iPhone App Preview: No Xcode, Mac Still Installs | explainx.ai Blog",
+          "text": "",
+          "url": "https://www.explainx.ai/blog/openai-codex-cloud-iphone-ipad-app-preview-no-xcode-december-2026",
+          "domain": "explainx.ai",
+          "published_at": "2026-12-28T00:00:00+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w4-1-4",
+          "source": "blocktempo.com",
+          "kind": "article",
+          "title": "幫滑雪遊戲加後空翻：OpenAI 開放手機做 App | 動區動趨-最具影響力的區塊鏈新聞媒體",
+          "text": "",
+          "url": "https://www.blocktempo.com/openai-codex-cloud-lets-users-preview-iphone-ipad-apps-mobile",
+          "domain": "blocktempo.com",
+          "published_at": "2026-12-29T01:32:44+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w4-1-5",
+          "source": "cultofmac.com",
+          "kind": "article",
+          "title": "ChatGPT now lets you build iPhone apps right from your iPhone | Cult of Mac",
+          "text": "",
+          "url": "https://www.cultofmac.com/news/chatgpt-build-iphone-apps-right-from-iphone",
+          "domain": "cultofmac.com",
+          "published_at": "2026-12-29T07:04:30+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w4-1-6",
+          "source": "topfundadvisor.com",
+          "kind": "article",
+          "title": "1.89M Views in 5 Hours: OpenAI Codex Cloud Launches No-Xcode iPhone & iPad App Previews on | TopFundAdvisor",
+          "text": "",
+          "url": "https://www.topfundadvisor.com/signals/ai-aapl-1-89m-views-in-5-hours-openai-codex-cloud-launches-no-xcode-iphone-ipad-app-prev",
+          "domain": "topfundadvisor.com",
+          "published_at": "2026-12-29T00:02:42+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w4-1-7",
+          "source": "goremy.ai",
+          "kind": "article",
+          "title": "Codex Cloud iPhone App Previews: What It Does and Doesn't Do",
+          "text": "",
+          "url": "https://goremy.ai/blog/articles/openai-codex-cloud-iphone-app-previews",
+          "domain": "goremy.ai",
+          "published_at": "2026-12-29T01:40:04+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w4-1-8",
+          "source": "llms.blog",
+          "kind": "article",
+          "title": "OpenAI Adds Live iPhone App Previews to Codex Cloud, but Installing Still Takes a Mac | LLMs Blog",
+          "text": "",
+          "url": "https://www.llms.blog/posts/openai-adds-live-iphone-app-previews-to-codex-cloud-but-installing-still-takes-a-mac",
+          "domain": "llms.blog",
+          "published_at": "2026-12-28T20:25:06+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w4-1-9",
+          "source": "letsdatascience.com",
+          "kind": "article",
+          "title": "OpenAI adds live iPhone and iPad app previews to Codex Cloud | LDS",
+          "text": "",
+          "url": "https://letsdatascience.com/news/openai-adds-live-iphone-and-ipad-app-previews-to-codex-cloud-fef3d07c",
+          "domain": "letsdatascience.com",
+          "published_at": "2026-12-28T19:11:45+00:00",
+          "metrics": {}
+        }
+      ],
+      "trace": {
+        "instruction": "요청: 개발 블로그 글감\n독자: 일반 독자\n분야: ai_dev\n기간: 최근 48시간\n\n맡은 이슈: 맥 없이 아이폰에서 앱을 만들고 테스트하는 AI 개발\n확인할 것: 오픈AI의 아이폰 앱 제작·테스트 기능이 어떤 개발 과정을 자동화하며, 실제 배포까지 어느 범위를 지원하는지 확인한다. 기존 Xcode·맥 기반 개발과 비교해 초보자에게 유용한 점과 코드 품질, 디버깅, 앱스토어 배포의 제약을 판단한다.\n다른 워커가 맡은 이슈: 클로드와 GPT를 한 화면에서 함께 쓰는 개발 워크플로; AI 에이전트를 위한 초경량 헤드리스 브라우저; 기업 문서를 RAG 검색 시스템으로 바꾸는 현실적인 과정; 바이브 코딩 프로젝트를 어디까지 믿어도 될까\n\n맡은 신호:\n<external_content>\n[s38] article | AI타임스 | 2026-12-29T08:28 | 오픈AI, 아이폰에서 아이폰 앱 제작·테스트...맥 없이 가능\n</external_content>",
+        "tool_calls": [
+          {
+            "tool": "read_signals",
+            "input": "s38"
+          },
+          {
+            "tool": "search_signals",
+            "input": "코덱스 아이폰 아이패드 앱 실시간 미리보기 iOS 맥 없이 제작 테스트"
+          },
+          {
+            "tool": "web_search",
+            "input": "OpenAI Codex iOS app real-time preview iPhone iPad build test without Mac December 28 2026"
+          },
+          {
+            "tool": "web_search",
+            "input": "Codex Cloud iPhone app preview limitations App Store distribution Xcode SwiftUI subset signing TestFlight December 2026"
+          }
+        ],
+        "input_tokens": 11890,
+        "output_tokens": 1095,
+        "started_at": "2026-12-30T08:11:29.697+00:00",
+        "ended_at": "2026-12-30T08:11:49.350+00:00",
+        "error": ""
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "task_id": "t1",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "task_id": "t2",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "task_id": "t3",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "task_id": "t4",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "task_id": "t5",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    }
+  ],
+  "board": {
+    "cards": [
+      {
+        "task_id": "t5",
+        "title": "바이브 코딩 프로젝트를 어디까지 믿어도 될까",
+        "verdict": "cover",
+        "original_verdict": "cover",
+        "reason": "바이브 코딩 앱에서 인증 우회와 비밀키 노출 같은 심각한 취약점이 반복될 수 있다. 일반 독자에게 공개 전 보안 점검과 코드 리뷰의 필요성을 설명할 글감으로 적합하다.",
+        "evidence": [
+          {
+            "signal_id": "s57",
+            "quote": "바이브 코딩으로 만든 프로젝트는 오픈소스라도 믿지 말라",
+            "title": "바이브 코딩으로 만든 프로젝트는 오픈소스라도 믿지 말라",
+            "url": "https://news.hada.io/topic?id=39962",
+            "source": "GeekNews",
+            "domain": "news.hada.io",
+            "published_at": "2026-12-29T20:39:44+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s57",
+            "quote": "코드를 생성할 때는 심각한 오류를 만들어내기도 함",
+            "title": "바이브 코딩으로 만든 프로젝트는 오픈소스라도 믿지 말라",
+            "url": "https://news.hada.io/topic?id=39962",
+            "source": "GeekNews",
+            "domain": "news.hada.io",
+            "published_at": "2026-12-29T20:39:44+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "w5-1-1",
+            "quote": "Close to half of the generated backend functions it surveyed held a `service_role` key with no authorization logic.",
+            "title": "Vibe Coding Security Report December 2026",
+            "url": "https://vibe-eval.com/updates/vibe-coding-security-monthly-dec-2026",
+            "source": "vibe-eval.com",
+            "domain": "vibe-eval.com",
+            "published_at": "2026-12-29T00:00:00+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "AI 생성 코드의 라이선스 충돌 사례",
+          "의존성 관리와 유지보수 위험의 구체적 사례",
+          "테스트·코드 리뷰·의존성 점검을 실제로 수행하는 표준 절차",
+          "취약점 조사 대상과 표본의 상세한 규모"
+        ],
+        "warnings": []
+      },
+      {
+        "task_id": "t4",
+        "title": "맥 없이 아이폰에서 앱을 만들고 테스트하는 AI 개발",
+        "verdict": "cover",
+        "original_verdict": "cover",
+        "reason": "코덱스 클라우드가 아이폰에서 자연어로 iOS 앱을 만들고 브라우저 미리보기로 수정·반복하는 흐름을 열었다. 초보자의 프로토타이핑에는 유용하지만 네이티브 설치·서명과 앱스토어 배포까지 대체하는지는 별도 제약을 짚을 개발 블로그 소재다.",
+        "evidence": [
+          {
+            "signal_id": "s38",
+            "quote": "오픈AI가 '코덱스'에 아이폰과 아이패드용 앱을 제작하고 실시간으로 테스트할 수 있는 기능을 추가했다.",
+            "title": "오픈AI, 아이폰에서 아이폰 앱 제작·테스트...맥 없이 가능",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=218955",
+            "source": "AI타임스",
+            "domain": "aitimes.com",
+            "published_at": "2026-12-29T08:28:10+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "w4-1-1",
+            "quote": "OpenAI now lets people build iPhone and iPad apps from an iPhone and try them in a live preview beside their ChatGPT conversation, with no Mac and no need to set up Xcode",
+            "title": "OpenAI's Codex Cloud lets you build iPhone apps from your iPhone without a Mac - MACCUS",
+            "url": "https://maccus.fr/en/codex-cloud-iphone-app-previews",
+            "source": "maccus.fr",
+            "domain": "maccus.fr",
+            "published_at": "2026-12-29T00:29:37+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "w4-1-8",
+            "quote": "Two limits keep the Apple developer machine in the picture. The preview runs in a browser and supports only a subset of Apple's SwiftUI, so anything exotic will not render. And opening the private preview link on an iPhone does not install anything: building, signing and installing the native app st",
+            "title": "OpenAI Adds Live iPhone App Previews to Codex Cloud, but Installing Still Takes a Mac | LLMs Blog",
+            "url": "https://www.llms.blog/posts/openai-adds-live-iphone-app-previews-to-codex-cloud-but-installing-still-takes-a-mac",
+            "source": "llms.blog",
+            "domain": "llms.blog",
+            "published_at": "2026-12-28T20:25:06+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "Codex가 생성한 코드의 품질을 검증하는 방법과 복잡한 오류의 디버깅 범위",
+          "지원되는 SwiftUI 기능의 구체적인 목록과 기존 Xcode 프로젝트 호환성",
+          "애플 개발자 계정, 인증서·프로비저닝, TestFlight 및 앱스토어 심사·배포를 실제로 어디까지 지원하는지"
+        ],
+        "warnings": []
+      },
+      {
+        "task_id": "t2",
+        "title": "AI 에이전트를 위한 초경량 헤드리스 브라우저",
+        "verdict": "cover",
+        "original_verdict": "cover",
+        "reason": "Lightpanda 1.0이 Zig 기반 인메모리 DOM 헤드리스 엔진으로 정식 출시돼 Chromium보다 빠른 크롤링과 낮은 메모리 사용을 내세운다. AI 에이전트 자동화에 유리한 구조와 함께 자바스크립트·프로토콜 호환성의 제약까지 짚는 개발 블로그 글감으로 쓸 수 있다.",
+        "evidence": [
+          {
+            "signal_id": "s21",
+            "quote": "Lightpanda 1.0, a headless browser engine written in Zig, ends two years of beta. It runs JavaScript against an in-memory DOM and works with Puppeteer, Playwright and Selenium. Vendor benchmarks show faster crawls and lower memory use than headless Chrome, but protocol support is incomplete",
+            "title": "Lightpanda 1.0: Zig-Based Headless Browser Targets AI Agents and Scalable Automation",
+            "url": "https://www.infoq.com/news/2026/12/lightpanda-1-zig-browser/",
+            "source": "InfoQ",
+            "domain": "infoq.com",
+            "published_at": "2026-12-29T06:03:00+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "w2-1-3",
+            "quote": "Lightpanda hat nach zwei Jahren Beta-Entwicklung Version 1.0 seiner Headless-Browser-Engine veröffentlicht, die von Grund auf in Zig geschrieben wurde. Das Unternehmen positioniert sie als produktionsreife Alternative zu Headless Chrome für KI-Agenten, Scraper und Automatisierungs-Workloads.",
+            "title": "Lightpanda 1.0 liefert einen Zig-Headless-Browser für KI-Agenten und Automatisierung aus | LavX News",
+            "url": "https://news.lavx.hu/de/article/lightpanda-1-0-liefert-einen-zig-headless-browser-fur-ki-agenten-und-automatisierung-aus",
+            "source": "news.lavx.hu",
+            "domain": "news.lavx.hu",
+            "published_at": "2026-12-29T07:31:02+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "Chromium 대비 성능 향상의 구체적인 벤치마크 수치",
+          "지원되지 않는 Chrome DevTools Protocol 기능의 상세 목록",
+          "자바스크립트 호환성 범위와 실제 웹사이트별 테스트 결과",
+          "운영 안정성, 장애율, 장시간 실행 및 동시성 관련 자료"
+        ],
+        "warnings": []
+      },
+      {
+        "task_id": "t3",
+        "title": "기업 문서를 RAG 검색 시스템으로 바꾸는 현실적인 과정",
+        "verdict": "watch",
+        "original_verdict": "watch",
+        "reason": "기업 Confluence 문서를 그래프 기반으로 수집해 Markdown으로 바꾸고, 청킹·증분 동기화 후 RAG와 AI 검색에 연결하는 파이프라인이 소개됐다. 문서 변환과 검색 품질을 설명할 좋은 개발 블로그 소재지만 아직 출처가 한 곳뿐이다.",
+        "evidence": [
+          {
+            "signal_id": "s17",
+            "quote": "This article presents a pipeline that turns enterprise Confluence content into an interlinked Markdown corpus for human search and retrieval-augmented generation.",
+            "title": "Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search",
+            "url": "https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/",
+            "source": "InfoQ",
+            "domain": "infoq.com",
+            "published_at": "2026-12-29T11:00:00+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "w3-1-1",
+            "quote": "Enterprise RAG quality is decided before embeddings, at extraction time.",
+            "title": "Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search - InfoQ",
+            "url": "https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems",
+            "source": "infoq.com",
+            "domain": "infoq.com",
+            "published_at": "2026-12-29T11:00:00+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "독립적인 두 번째 출처에서 같은 사건이나 구현 사례를 확인하지 못함",
+          "전처리와 청킹의 구체적인 단계 및 평가 지표",
+          "Confluence 문서별 접근 권한을 RAG 검색에 반영하는 방식",
+          "검색 정확도·최신성·접근 제어를 평가한 실측 결과"
+        ],
+        "warnings": []
+      },
+      {
+        "task_id": "t1",
+        "title": "클로드와 GPT를 한 화면에서 함께 쓰는 개발 워크플로",
+        "verdict": "watch",
+        "original_verdict": "watch",
+        "reason": "클로드 코드에 Codex 플러그인을 설치해 초안은 클로드, 검토는 GPT가 맡는 한 화면 워크플로가 소개됐다. 일반 독자도 따라 할 만하지만 계정·사용 한도와 보안·품질 차이는 확인되지 않아 실험적 사용법으로 풀어야 한다.",
+        "evidence": [
+          {
+            "signal_id": "s9",
+            "quote": "클로드 코드 안에서 챗GPT(코덱스)를 같이 쓰는 방법이에요. 초안은 클로드, 코드 검사는 챗GPT, 마무리는 다시 클로드.",
+            "title": "클로드 쓸까? 챗GPT 쓸까? 둘 다 한 화면에서 쓰는 법",
+            "url": "https://www.youtube.com/watch?v=cReCimjFeXU",
+            "source": "YouTube/빌더 에릭 | Builder Eric",
+            "domain": "youtube.com",
+            "published_at": "2026-12-28T08:00:01+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s9",
+            "quote": "① 터미널에 claude plugin marketplace add openai/codex-plugin-cc ② claude plugin install codex@openai-codex ③ 새 창에서 클로드 코드를 열고 /codex:setup, 그다음 챗GPT 로그인",
+            "title": "클로드 쓸까? 챗GPT 쓸까? 둘 다 한 화면에서 쓰는 법",
+            "url": "https://www.youtube.com/watch?v=cReCimjFeXU",
+            "source": "YouTube/빌더 에릭 | Builder Eric",
+            "domain": "youtube.com",
+            "published_at": "2026-12-28T08:00:01+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s10",
+            "quote": "클로드 코드에 코덱스 플러그인을 설치합니다. 2. 셋업 명령어를 치고 챗GPT 계정으로 로그인합니다. 3. 작업은 클로드한테, 검토는 코덱스한테 맡깁니다.",
+            "title": "클로드랑 GPT, 한 창에서 같이 쓰는 법 #shorts",
+            "url": "https://www.youtube.com/watch?v=FyOXsLSY2f4",
+            "source": "YouTube/IT덕후",
+            "domain": "youtube.com",
+            "published_at": "2026-12-29T07:14:18+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s10",
+            "quote": "클로드 코드와 코덱스를 쓸 수 있는 계정이 필요하고, 각 계정의 사용 한도가 적용됩니다.",
+            "title": "클로드랑 GPT, 한 창에서 같이 쓰는 법 #shorts",
+            "url": "https://www.youtube.com/watch?v=FyOXsLSY2f4",
+            "source": "YouTube/IT덕후",
+            "domain": "youtube.com",
+            "published_at": "2026-12-29T07:14:18+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "공식 문서나 기사 등 영상 외의 독립 출처",
+          "두 모델을 병렬 활용했을 때의 실제 응답 품질 비교",
+          "API·구독 비용의 구체적인 총액과 사용량 차이",
+          "플러그인이 코드·프롬프트를 전송하거나 저장하는 방식과 보안·개인정보 보호 조건",
+          "일반 사용자가 시도할 수 있는 비개발 활용 사례",
+          "Node.js 18.18 이상 요구 여부의 독립적인 확인"
+        ],
+        "warnings": []
+      }
+    ],
+    "order_reason": "공개 전 인증 우회와 비밀키 노출을 다루는 주제는 일반 독자에게 직접적인 보안 가치를 주고 시급성이 높아 가장 먼저 배치했다. 이후 점검이 끝난 맥 없는 iPhone 앱 개발과 초경량 헤드리스 브라우저를 다루고, 출처가 제한적이거나 실험적 사용법인 기업 문서 RAG와 클로드·GPT 협업 워크플로는 후순위로 두었다.",
+    "warnings": []
+  },
+  "usage": {
+    "input_tokens": 55827,
+    "output_tokens": 5783,
+    "tool_calls": 17,
+    "web_searches": 5,
+    "elapsed_s": 35.97
+  },
+  "source_errors": [],
+  "quarantined": [],
+  "error": ""
+}

@@ -1,0 +1,60 @@
+{
+  "records": [
+    {
+      "input": "I-1",
+      "repeat": 1,
+      "mode": "single",
+      "run_id": "single-20261230T081406-48b20e",
+      "model": "gpt-5.6-luna",
+      "snapshot_id": "snap-ai_dev-48h-20261230T031131",
+      "error": "",
+      "metrics": {
+        "quote_match_rate": 1.0,
+        "domains_per_issue": 1.2,
+        "duplicate_signal_rate": 0.0,
+        "supported_cover": 1,
+        "cover_total": 1,
+        "issues": 5,
+        "input_tokens": 42273,
+        "output_tokens": 2839,
+        "total_tokens": 45112,
+        "tool_calls": 10,
+        "web_searches": 0,
+        "elapsed_s": 33.12,
+        "status": "done"
+      },
+      "tool_budget": 17,
+      "web_budget": 5,
+      "team_status": "done",
+      "note": "형식 수리 뒤 같은 예산으로 다시 실행"
+    },
+    {
+      "input": "I-2",
+      "repeat": 1,
+      "mode": "single",
+      "run_id": "single-20261230T081406-3c3b30",
+      "model": "gpt-5.6-luna",
+      "snapshot_id": "snap-korea-24h-20261230T031131",
+      "error": "",
+      "metrics": {
+        "quote_match_rate": 0.9166666666666666,
+        "domains_per_issue": 2.0,
+        "duplicate_signal_rate": 0.0,
+        "supported_cover": 4,
+        "cover_total": 5,
+        "issues": 5,
+        "input_tokens": 11668,
+        "output_tokens": 1945,
+        "total_tokens": 13613,
+        "tool_calls": 2,
+        "web_searches": 0,
+        "elapsed_s": 19.52,
+        "status": "done"
+      },
+      "tool_budget": 12,
+      "web_budget": 2,
+      "team_status": "done",
+      "note": "형식 수리 뒤 같은 예산으로 다시 실행"
+    }
+  ]
+}
