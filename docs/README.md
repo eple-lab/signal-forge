@@ -18,4 +18,4 @@
 | [열린 질문](open-questions.md) | 아직 정하지 않은 것 | eple |
 | [작업 일지](worklog.md) | 한 일, 시행착오, 사용한 요청 | 모두 |
 
-프로젝트 전체를 한 편으로 읽으려면 [REPORT.md](../REPORT.md)를 본다. 비교 결과는 아직 채우는 중이다.
+프로젝트 전체를 한 편으로 읽으려면 [REPORT.md](../REPORT.md)를 본다.
