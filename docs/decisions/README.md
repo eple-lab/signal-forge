@@ -13,6 +13,7 @@
 | [0009](0009-youtube-as-interest-signal.md) | 유튜브를 관심 신호로 다시 넣는다 | eple 결정 |
 | [0010](0010-no-source-text-in-repo.md) | 공개 저장소에 매체 원문을 두지 않는다 | eple 결정 |
 | [0011](0011-local-free-quota.md) | 로컬 키는 무료 한도 안에서만 쓴다 | eple 결정 |
-| [0012](0012-reader-first-worker.md) | 워커가 이유를 독자 중심으로 쓰게 한다 | 2차 비교의 판단 대기 |
+| [0012](0012-reader-first-worker.md) | 워커가 이유를 독자 중심으로 쓰게 한다 | Claude 제안, 적용 |
+| [0013](0013-promotion-left-to-model.md) | 홍보성 이슈를 코드로 막지 않는다 | eple 결정 |
 
 0004는 0002에서 모은 신호를 고정해 쓴다. 결정이 바뀌면 지우지 않고 새 기록을 더한다.
