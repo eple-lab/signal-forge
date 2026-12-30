@@ -12,4 +12,4 @@
 | Q-2 모델과 키 | OpenAI. 로컬은 `.env`, 데모는 사용자 키, [0005](decisions/0005-user-key-in-demo.md) |
 | Q-3 배포 | Render, [0003](decisions/0003-render-deployment.md) |
 | Q-4 RSS | 8곳 채택, [PoC 02](poc/02-rss-sources.md) |
-| Q-5 유튜브 | 쓰지 않음, [0006](decisions/0006-rss-only.md) |
+| Q-5 유튜브 | 관심 신호로 사용, [0009](decisions/0009-youtube-as-interest-signal.md) |

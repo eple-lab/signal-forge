@@ -8,7 +8,7 @@
       "audience": "일반 독자"
     },
     "why": "대표 사용 상황",
-    "snapshot": "snap-ai_dev-48h-20261230T025810.json",
+    "snapshot": "snap-ai_dev-48h-20261230T031131.json",
     "human_split": [],
     "human_split_note": "스냅샷을 고정한 뒤, 결과를 보기 전에 적는다"
   },
@@ -21,7 +21,7 @@
       "audience": "일반 독자"
     },
     "why": "주제가 넓고 서로 다르다",
-    "snapshot": "snap-korea-24h-20261230T025810.json",
+    "snapshot": "snap-korea-24h-20261230T031131.json",
     "human_split": [],
     "human_split_note": "스냅샷을 고정한 뒤, 결과를 보기 전에 적는다"
   },
@@ -34,7 +34,7 @@
       "audience": "일반 독자"
     },
     "why": "나눌 필요가 적어 단일 에이전트가 유리할 수 있다",
-    "snapshot": "snap-ai_dev-24h-20261230T025810.json",
+    "snapshot": "snap-ai_dev-24h-20261230T031131.json",
     "human_split": [],
     "human_split_note": "스냅샷을 고정한 뒤, 결과를 보기 전에 적는다"
   }

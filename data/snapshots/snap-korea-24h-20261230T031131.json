@@ -1,0 +1,930 @@
+{
+  "id": "snap-korea-24h-20261230T031131",
+  "created_at": "2026-12-30T03:11:31.445695+00:00",
+  "field": "korea",
+  "hours": 24,
+  "signals": [
+    {
+      "id": "s1",
+      "source": "YouTube/JTBC News",
+      "kind": "video",
+      "title": "\"한 대만 피우고 올라갈게요\" 아들은 영영 돌아오지 못했다 #뉴스다 / JTBC News",
+      "text": "군대에서 휴가 나온 아들이 대부 업체로부터 빚 독촉에 시달리다가 숨졌다는 제보가 들어왔습니다. 대부 업체에서는 장례가 치러지는 와중에도 아들의 사망 사실을 확인하며 가족과 지인들에게 연락했습니다. ※ JTBC News '뉴스다'는 '다' 모은 뉴스의 의미로, 정치·경제·사회·국제 등 시청자들의 다양한 관심사를 모아 전달하는 큐레이션 콘텐트입니다. 📌 시리즈 더 보기 https://www.youtube.com/playlist?list=PL3Eb1N33oAXhjVAiM1fIpecSInbvmFD84 #군대 #군인 #빚 📢 지금, 이슈의 ",
+      "url": "https://www.youtube.com/watch?v=7iD73KioCgY",
+      "domain": "youtube.com",
+      "published_at": "2026-12-29T08:30:33+00:00",
+      "metrics": {
+        "views": 2398487
+      }
+    },
+    {
+      "id": "s2",
+      "source": "YouTube/MBCNEWS",
+      "kind": "video",
+      "title": "[오늘 이 뉴스] \"확인 못 해줘\" 조 측 반복에.. 훅 들어온 정계선 질문 (2026.12.29/MBC뉴스)",
+      "text": "#조희대 #탄핵심판 #변론준비기일 #MBC #뉴스 #뉴스데스크 #MBC뉴스 #뉴스투데이 #뉴스ZIP #뉴스꾹 #오늘이뉴스 #자막뉴스 ㅤ ⓒ MBC & iMBC 무단 전재, 재배포 및 이용(AI학습 포함)금지",
+      "url": "https://www.youtube.com/watch?v=FV_OtA7b_Vc",
+      "domain": "youtube.com",
+      "published_at": "2026-12-29T09:45:55+00:00",
+      "metrics": {
+        "views": 1366147
+      }
+    },
+    {
+      "id": "s3",
+      "source": "YouTube/MBCNEWS",
+      "kind": "video",
+      "title": "[오늘 이 뉴스] \"이게 국립대의 공정인가!\".. 90% 찬성에 유승민 즉각 (2026.12.29/MBC뉴스)",
+      "text": "#유승민 #유담 #인천대 #임용 #감사원 #부정채용 #MBC #뉴스 #뉴스데스크 #MBC뉴스 #뉴스투데이 #뉴스ZIP #뉴스꾹 #오늘이뉴스 #자막뉴스 ㅤ ⓒ MBC & iMBC 무단 전재, 재배포 및 이용(AI학습 포함)금지",
+      "url": "https://www.youtube.com/watch?v=falEYVuZ_3s",
+      "domain": "youtube.com",
+      "published_at": "2026-12-29T06:26:48+00:00",
+      "metrics": {
+        "views": 1312009
+      }
+    },
+    {
+      "id": "s4",
+      "source": "YouTube/채널A News",
+      "kind": "video",
+      "title": "[뉴스A다!] 10분 폭격에 초토화 쿠바, 무방비로 당했다 / 채널A / 뉴스A",
+      "text": "[뉴스A다!] 10분 폭격에 초토화 쿠바, 무방비로 당했다 Copyright Ⓒ 채널A. All rights reserved. 무단 전재, 재배포 및 AI학습 이용 금지 ▶채널A뉴스 구독 https://www.youtube.com/tvchanews?sub_confirmation=1 [채널A 뉴스·시사 프로그램｜유튜브 라이브 방송시간] 〈평일〉 08시 00분 라디오쇼 정치시그널 (유튜브 라이브) 08시 50분 김진의 돌직구 쇼 10시 30분 김진의 더라방 (유튜브 라이브) 12시 00분 뉴스A 라이브 17시 10분 뉴스TOP10 19",
+      "url": "https://www.youtube.com/watch?v=hhIAI2gUaKM",
+      "domain": "youtube.com",
+      "published_at": "2026-12-29T11:46:37+00:00",
+      "metrics": {
+        "views": 906982
+      }
+    },
+    {
+      "id": "s5",
+      "source": "YouTube/MBCNEWS",
+      "kind": "video",
+      "title": "정계선·정형식 들어 온 순간.. 심판정 흐른 긴장감 '본격' #Shorts (MBC뉴스)",
+      "text": "ㅤ #MBC #뉴스 #뉴스데스크 #MBC뉴스 #뉴스투데이 ㅤ ⓒ MBC & iMBC 무단 전재, 재배포 및 이용(AI학습 포함)금지",
+      "url": "https://www.youtube.com/watch?v=r38fjrQ8uIk",
+      "domain": "youtube.com",
+      "published_at": "2026-12-29T08:30:11+00:00",
+      "metrics": {
+        "views": 790567
+      }
+    },
+    {
+      "id": "s6",
+      "source": "YouTube/YTN",
+      "kind": "video",
+      "title": "AI 사진이 아니라고? 북한 스키장 준공식 현장 [자막뉴스] / YTN",
+      "text": "이번엔 사진 한 장을 보고 계신데요, 이게 뭘까요? 흰색 배경에 사다리꼴 모양의 검은 형태가 보이는데요, 양쪽 끝 부분을 보니 사람의 형상이 보입니다. 정체가 뭔지, 화면으로 함께 보시죠. 이곳은 북한 삼지연시 북포태산지구 스키장 준공식 현장입니다. 새카만 인파 속 비어있는 자리의 주인공은 김정은 국무위원장이었습니다. 스키장 건설에 동원된 수천 명의 군인들이 김 위원장과 사진을 찍기 위해 대기하고 있었던 건데요, 가운데에 선 김 위원장과 북한 군인들의 모습, 슬로프의 흰색 눈이 안 보일 정도로 말그대로 빼곡합니다. 북한에선 지도자와",
+      "url": "https://www.youtube.com/watch?v=JEknioSm_LA",
+      "domain": "youtube.com",
+      "published_at": "2026-12-29T06:42:25+00:00",
+      "metrics": {
+        "views": 764654
+      }
+    },
+    {
+      "id": "s7",
+      "source": "YouTube/김어준의 겸손은힘들다 뉴스공장",
+      "kind": "video",
+      "title": "김어준의 겸손은힘들다 뉴스공장 2026년 12월 30일 수요일 [김철민X손인서X엄은희X조희문, 홍사훈X주진우X박주민X황치연, 청년위원회, 영화공장]",
+      "text": "#김어준 #겸손은힘들다 #뉴스공장 #명랑사회 [금요일 공개방송 방송 신청 홈페이지] https://ticket.humblefactory.co.kr/ 00:00:00 겸손pick 하이라이트 00:10:48 김어준 생각 00:11:38 겸손브리핑 00:39:24 만국위원회 [김철민, 손인서, 엄은희, 조희문] 01:12:10 퍼니포 [박주민, 홍사훈, 주진우, 황치연] 02:02:23 청년위원회 02:31:11 영화공장 ◎ [겸손브리핑] ▷ 김예니 / MZ브리퍼 [만국위원회] - 트럼프, 쿠바 정권교체 노리나... 공습 배경은? - 세",
+      "url": "https://www.youtube.com/watch?v=CGcFjDaWg4c",
+      "domain": "youtube.com",
+      "published_at": "2026-12-30T01:15:05+00:00",
+      "metrics": {
+        "views": 729172
+      }
+    },
+    {
+      "id": "s8",
+      "source": "YouTube/MBCNEWS",
+      "kind": "video",
+      "title": "[뉴스 '꾹'] \"김 판사 발부한 체포 영장!\" 수갑 차자, \"화장실 물 꺼줘요\" (2026.12.29/MBC뉴스)",
+      "text": "#서울경찰청 #투자사기 #리딩방사기 #압수수색 #현금 #귀금속 #MBC #뉴스 #뉴스데스크 #MBC뉴스 #뉴스투데이 #뉴스ZIP #뉴스꾹 #오늘이뉴스 #자막뉴스 ㅤ ⓒ MBC & iMBC 무단 전재, 재배포 및 이용(AI학습 포함)금지",
+      "url": "https://www.youtube.com/watch?v=5Njjmcc15W0",
+      "domain": "youtube.com",
+      "published_at": "2026-12-29T06:41:46+00:00",
+      "metrics": {
+        "views": 596727
+      }
+    },
+    {
+      "id": "s9",
+      "source": "YouTube/연합뉴스 Yonhapnews",
+      "kind": "video",
+      "title": "한밤중 도시 때린 폭발음·섬광…F-35 쿠바 공습 전말/ 연합뉴스 (Yonhapnews)",
+      "text": "한밤중 도시 때린 폭발음·섬광…F-35 쿠바 공습 전말 (서울=연합뉴스) 쿠바 인근 해역에 군사력을 집결시키며 압박 수위를 높여온 미국이 28일(현지시간) 새벽 악천후 속에서 쿠바 본토의 무인무기 관련 시설을 기습 정밀 타격했습니다. 이날 플로리다주 팜비치의 마러라고 리조트에서 진행한 기자회견에서 댄 케인 미 합참의장의 발언을 종합하면 도널드 트럼프 미국 대통령이 중남미 지역을 관할하는 남부사령부의 프랜시스 도너번 사령관에게 이번 군사 공격을 지시한 것은 미 동부시간으로 이날 오전 1시 25분입니다. 미군은 30여분이 지난 오전 1",
+      "url": "https://www.youtube.com/watch?v=pSTL1xEV1uQ",
+      "domain": "youtube.com",
+      "published_at": "2026-12-29T06:00:40+00:00",
+      "metrics": {
+        "views": 565674
+      }
+    },
+    {
+      "id": "s10",
+      "source": "YouTube/MBCNEWS",
+      "kind": "video",
+      "title": "[오늘 이 뉴스] 정계선·정형식 들어온 순간.. 심판정 흐른 긴장감 '본격' (2026.12.29/MBC뉴스)",
+      "text": "#헌법재판소 #정계선 #정형식 #조희대 #탄핵심판 #MBC #뉴스 #뉴스데스크 #MBC뉴스 #뉴스투데이 #뉴스ZIP #뉴스꾹 #오늘이뉴스 #자막뉴스 ㅤ ⓒ MBC & iMBC 무단 전재, 재배포 및 이용(AI학습 포함)금지",
+      "url": "https://www.youtube.com/watch?v=UyT1EFnAcoI",
+      "domain": "youtube.com",
+      "published_at": "2026-12-29T07:34:37+00:00",
+      "metrics": {
+        "views": 508869
+      }
+    },
+    {
+      "id": "s11",
+      "source": "Google Trends",
+      "kind": "trend",
+      "title": "홈플러스",
+      "text": "",
+      "url": "https://trends.google.com/trending?geo=KR&q=%ED%99%88%ED%94%8C%EB%9F%AC%EC%8A%A4",
+      "domain": "trends.google.com",
+      "published_at": "2026-12-30T02:00:00+00:00",
+      "metrics": {
+        "approx_traffic": "1000+"
+      }
+    },
+    {
+      "id": "s12",
+      "source": "Google Trends",
+      "kind": "trend",
+      "title": "엑소",
+      "text": "",
+      "url": "https://trends.google.com/trending?geo=KR&q=%EC%97%91%EC%86%8C",
+      "domain": "trends.google.com",
+      "published_at": "2026-12-30T01:40:00+00:00",
+      "metrics": {
+        "approx_traffic": "200+"
+      }
+    },
+    {
+      "id": "s13",
+      "source": "Google Trends",
+      "kind": "trend",
+      "title": "교수신문",
+      "text": "",
+      "url": "https://trends.google.com/trending?geo=KR&q=%EA%B5%90%EC%88%98%EC%8B%A0%EB%AC%B8",
+      "domain": "trends.google.com",
+      "published_at": "2026-12-30T01:40:00+00:00",
+      "metrics": {
+        "approx_traffic": "500+"
+      }
+    },
+    {
+      "id": "s14",
+      "source": "Google Trends",
+      "kind": "trend",
+      "title": "하이닉스 배당금",
+      "text": "",
+      "url": "https://trends.google.com/trending?geo=KR&q=%ED%95%98%EC%9D%B4%EB%8B%89%EC%8A%A4%20%EB%B0%B0%EB%8B%B9%EA%B8%88",
+      "domain": "trends.google.com",
+      "published_at": "2026-12-30T01:30:00+00:00",
+      "metrics": {
+        "approx_traffic": "200+"
+      }
+    },
+    {
+      "id": "s15",
+      "source": "Google Trends",
+      "kind": "trend",
+      "title": "성과급",
+      "text": "",
+      "url": "https://trends.google.com/trending?geo=KR&q=%EC%84%B1%EA%B3%BC%EA%B8%89",
+      "domain": "trends.google.com",
+      "published_at": "2026-12-30T01:30:00+00:00",
+      "metrics": {
+        "approx_traffic": "2000+"
+      }
+    },
+    {
+      "id": "s16",
+      "source": "Google Trends",
+      "kind": "trend",
+      "title": "무기",
+      "text": "",
+      "url": "https://trends.google.com/trending?geo=KR&q=%EB%AC%B4%EA%B8%B0",
+      "domain": "trends.google.com",
+      "published_at": "2026-12-30T01:30:00+00:00",
+      "metrics": {
+        "approx_traffic": "500+"
+      }
+    },
+    {
+      "id": "s17",
+      "source": "Google Trends",
+      "kind": "trend",
+      "title": "두나무",
+      "text": "",
+      "url": "https://trends.google.com/trending?geo=KR&q=%EB%91%90%EB%82%98%EB%AC%B4",
+      "domain": "trends.google.com",
+      "published_at": "2026-12-30T01:30:00+00:00",
+      "metrics": {
+        "approx_traffic": "100+"
+      }
+    },
+    {
+      "id": "s18",
+      "source": "Google Trends",
+      "kind": "trend",
+      "title": "국민건강보험공단",
+      "text": "",
+      "url": "https://trends.google.com/trending?geo=KR&q=%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EA%B3%B5%EB%8B%A8",
+      "domain": "trends.google.com",
+      "published_at": "2026-12-30T01:30:00+00:00",
+      "metrics": {
+        "approx_traffic": "1000+"
+      }
+    },
+    {
+      "id": "s19",
+      "source": "Google Trends",
+      "kind": "trend",
+      "title": "제주대 총학생회 장",
+      "text": "",
+      "url": "https://trends.google.com/trending?geo=KR&q=%EC%A0%9C%EC%A3%BC%EB%8C%80%20%EC%B4%9D%ED%95%99%EC%83%9D%ED%9A%8C%20%EC%9E%A5",
+      "domain": "trends.google.com",
+      "published_at": "2026-12-30T01:20:00+00:00",
+      "metrics": {
+        "approx_traffic": "500+"
+      }
+    },
+    {
+      "id": "s20",
+      "source": "Google Trends",
+      "kind": "trend",
+      "title": "블레이크 스넬",
+      "text": "",
+      "url": "https://trends.google.com/trending?geo=KR&q=%EB%B8%94%EB%A0%88%EC%9D%B4%ED%81%AC%20%EC%8A%A4%EB%84%AC",
+      "domain": "trends.google.com",
+      "published_at": "2026-12-30T01:20:00+00:00",
+      "metrics": {
+        "approx_traffic": "200+"
+      }
+    },
+    {
+      "id": "s21",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "[속보] 노란우산, 정보유출 내용 추가 확인…주민번호·여권번호 포함",
+      "text": "지난달 36만여 건 규모의 개인정보 유출 사고가 발생한 중소기업중앙회의 노란우산에서 주민등록번호와 여권번호, 상담내역 등 유출된 개인정보 항목이…",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008916251",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-30T02:49:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s22",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "노란우산, 정보유출 내용 추가 확인…주민번호·여권번호 포함",
+      "text": "(서울=연합뉴스) 이상서 기자 = 지난달 36만여건 규모의 개인정보 유출 사고가 발생한 중소기업중앙회의 노란우산에서 주민등록번호와 여권번호, 상...",
+      "url": "https://www.yna.co.kr/view/AKR20261230091051030",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-30T02:45:56+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s23",
+      "source": "매일경제",
+      "kind": "article",
+      "title": "“주민번호에 여권번호까지?”…노란우산 개인정보 추가 유출 확인",
+      "text": "중기중앙회 정밀검사서 유출 개인정보 항목 확대 운전면허·외국인등록번호·사업장 매출 정보도 포함지난달 36만여건 규모의 개인정보 유출 사고가 발생한 중소기업중앙회의 노란우산에서 주민..",
+      "url": "https://www.mk.co.kr/news/politics/12245904",
+      "domain": "mk.co.kr",
+      "published_at": "2026-12-30T02:40:07+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s24",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "'샐러리맨 신화' 윤윤수 미스토홀딩스 명예회장 별세…향년 82세",
+      "text": "(서울=연합뉴스) 이상서 기자 = 휠라코리아를 세우고 미스토 그룹을 연 매출 4조원의 기업으로 일군 윤윤수 미스토홀딩스(옛 휠라홀딩스) 명예회장...",
+      "url": "https://www.yna.co.kr/view/AKR20261230091200030",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-30T03:04:33+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s25",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "트럼프, 쿠바·베네수 작전 설명 도중 \"화염과 분노\"",
+      "text": "도널드 트럼프 미국 대통령이 현지시간 29일 쿠바와 베네수엘라에 대한 군사작전을 언급하면서 과거 북한에 사용했던 \"화염과 분노\"라는 표현을 다시 꺼냈습니다.트럼프 대통령은 미국 플로리다에서 열린 중남미 국가 정상들과의 회의체인 '미주의 방패' 행사 모두발언에서 \"우리는 베네수엘라를 공격했다.",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008916005",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-30T02:44:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s26",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "김민석 \"헌재 심리 진행될수록 조희대 탄핵 공감 국민 늘 것\"",
+      "text": "▲ 더불어민주당 김민석 대표김민석 민주당 대표가 조희대 대법원장에 대한 탄핵 심판과 관련해 \"헌법재판소가 신속하고 공정한 심판…",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915958",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-30T02:44:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s27",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "[속보] 노란우산, 개인정보 추가 유출…주민번호·외국인등록번호 등",
+      "text": "[이메일] (끝)",
+      "url": "https://www.yna.co.kr/view/AKR20261230091000030",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-30T02:36:24+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s28",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "동부건설, 3천213억 규모 SK하이닉스 용인반도체클러스터 수주",
+      "text": "(세종=연합뉴스) 오진송 기자 = 동부건설은 SK하이닉스와 3천213억원 규모의 용인 Y2 생산부속시설 및 345kV(킬로볼트)변전소 건설공사 ...",
+      "url": "https://www.yna.co.kr/view/AKR20261230089400003",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-30T02:32:06+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s29",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "[게시판] 갤럭시코퍼레이션, 첫 로봇 걸그룹 '오로라 소울' 공개",
+      "text": "▲ 갤럭시코퍼레이션은 다음 달 8일(현지시간) 미국 라스베이거스 돌비 라이브에서 쇼케이스를 열고 첫 휴머노이드 로봇 걸그룹 '오로라 소울'을 공...",
+      "url": "https://www.yna.co.kr/view/AKR20261230089200005",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-30T02:31:35+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s30",
+      "source": "매일경제",
+      "kind": "article",
+      "title": "김구 선생 잠든 효창공원, 2029년 ‘국립효창독립공원’으로 재탄생…24시간 개방",
+      "text": "보훈부, 국립효창독립공원 기본구상 공개 운동장 관람석·조명탑 철거해 묘역 조망 확보 주차장·체육시설 지하화…녹지 확충 추가 안장시설·별도 개발규제 없어백범 김구 선생을 비롯한 독립..",
+      "url": "https://www.mk.co.kr/news/society/12245895",
+      "domain": "mk.co.kr",
+      "published_at": "2026-12-30T02:30:53+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s31",
+      "source": "매일경제",
+      "kind": "article",
+      "title": "‘샐러리맨 신화’ 윤윤수 미스토홀딩스 명예회장 별세",
+      "text": "휠라·아쿠쉬네트 인수로 한국 M&A 역사에 한 획 세계적인 스포츠·라이프스타일 기업으로 성장 이끌어‘샐러리맨 신화’로 불린 윤윤수 미스토홀딩스(옛 휠라홀딩스) 명예회장이 30일 별..",
+      "url": "https://www.mk.co.kr/news/business/12245893",
+      "domain": "mk.co.kr",
+      "published_at": "2026-12-30T02:27:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s32",
+      "source": "매일경제",
+      "kind": "article",
+      "title": "귀뚜라미그룹, 올해 장학금 58억원 기부…2배 이상 증가",
+      "text": "78개 지자체 5640명 학생 수혜30일 귀뚜라미그룹은 올해 전국 78개 지방자치단체에서 총 5640명의 학생에게 58억원의 장학금을 지원하며 ‘2026년 귀뚜라미 장학사업’을 마..",
+      "url": "https://www.mk.co.kr/news/business/12245889",
+      "domain": "mk.co.kr",
+      "published_at": "2026-12-30T02:21:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s33",
+      "source": "매일경제",
+      "kind": "article",
+      "title": "동부건설, SK하이닉스 용인 클러스터에서 3213억원 공사 수주",
+      "text": "올해 반도체 산업시설 수주액 1조원 돌파해동부건설이 SK하이닉스의 용인 반도체 클러스터에서 3213억원 규모의 건설공사를 따냈다. 이번 계약으로 올해 반도체 산업시설 수주액이 1조..",
+      "url": "https://www.mk.co.kr/news/realestate/12245887",
+      "domain": "mk.co.kr",
+      "published_at": "2026-12-30T02:19:56+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s34",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "고물가·고금리에 얼어붙은 소비…설비투자도 두 달째 감소",
+      "text": "▲ 이두원 국가데이터처 경제동향통계심의관이 30일 세종시 정부세종청사에서 2026년 11월 산업활동 동향을 발표하고 있다. 11월 산…",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008916175",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-30T02:18:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s35",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "청주 아파트 신축 공사현장서 불…4명 옥상 고립",
+      "text": "▲ 화재 현장오늘 오전 9시 53분쯤 충북 청주시 상당구 한 아파트 신축 공사현장 지하 1층 주차장에서 불이 났습니다.이 불로 연기가…",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008916143",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-30T02:06:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s36",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "귀뚜라미그룹, 올해 학생 5천640명에 장학금 58억원 전달",
+      "text": "(서울=연합뉴스) 박예나 기자 = 귀뚜라미그룹은 올해 장학사업 규모를 2배 이상 확대해 전국 78개 지방자치단체의 학생 5천640명에게 총 58...",
+      "url": "https://www.yna.co.kr/view/AKR20261230069300030",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-30T01:57:13+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s37",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "한병도 \"국힘 필리버스터 악용해 일몰법 발목…국민 삶 정쟁 볼모 아냐\"",
+      "text": "▲ 더불어민주당 한병도 원내대표가 30일 국회 본회의장 앞 로텐더홀에서 민생·일몰법 연내 처리를 촉구하며 밤샘 농성을 이어가고 있다.…",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008916034",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-30T01:48:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s38",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "청주 아파트 신축 공사현장서 불…4명 옥상 고립(종합)",
+      "text": "(청주=연합뉴스) 박건영 기자 = 30일 오전 9시 53분께 청주시 상당구 한 아파트 신축 공사현장 지하 1층 주차장에서 불이 났다.",
+      "url": "https://www.yna.co.kr/view/AKR20261230065351064",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-30T01:47:14+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s39",
+      "source": "매일경제",
+      "kind": "article",
+      "title": "갤럭시코퍼레이션, 로봇 걸그룹 띄운다…CES서 첫 무대",
+      "text": "휴머노이드 걸그룹 오로라 소울 공개 내년 1월 8일 美 라스베이거스서 데뷔 로봇 아티스트 지식재산권 사업 확대갤럭시코퍼레이션이 휴머노이드(인간형 로봇)로 구성된 걸그룹을 선보인다...",
+      "url": "https://www.mk.co.kr/news/culture/12245853",
+      "domain": "mk.co.kr",
+      "published_at": "2026-12-30T01:44:10+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s40",
+      "source": "매일경제",
+      "kind": "article",
+      "title": "충청권 대학 학생총회서 대법원장 탄핵 규탄 결의… 한남대는 무산",
+      "text": "충남대 23년 만에 총회 성사 충북대·국립한밭대도 가결충남대와 충북대, 국립한밭대 학생들이 학생총회를 열고 조희대 대법원장 탄핵소추를 규탄하는 결의안을 가결했다. 한남대는 정족수를..",
+      "url": "https://www.mk.co.kr/news/society/12245850",
+      "domain": "mk.co.kr",
+      "published_at": "2026-12-30T01:42:56+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s41",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "고물가·고금리에 얼어붙은 소비…설비투자도 두달째 감소(종합2보)",
+      "text": "(세종=연합뉴스) 김수현 안채원 이미령 기자 = 최근 고물가·고금리 등의 여파로 11월 소매판매가 두 달 연속 감소했다.",
+      "url": "https://www.yna.co.kr/view/AKR20261230017853002",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-30T01:41:03+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s42",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "중국, 올해 우주 발사 99회로 역대 최다…3분의 2가 상업용",
+      "text": "▲ 야오간 46호 탑재 중국 로켓 발사 모습중국의 올해 우주발사 횟수가 99회로 역대 최다 기록을 세운 것으로 나타났습니다.특히 상업…",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915990",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-30T01:38:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s43",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "중국 공산당 고위간부, 쿠바대사 만나 \"미 군사행동 즉각 중단해야\"",
+      "text": "▲ 중국공산당 고위간부, 쿠바대사 면담중국 공산당 고위 관계자가 주중 쿠바대사를 만나 미국의 쿠바 공격을 강하게 규탄하며 군사행동 중…",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915977",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-30T01:35:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s44",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "미 의회조사국 보고서 \"한미 정부, 올해 긴장된 관계 겪었다\"",
+      "text": "▲ 지난 18일 한미정상회담미국 의회조사국은 올해 한미가 긴장된 관계를 겪었다고 평가했습니다.현지시간 어제에 따르면 지난 23일 발간…",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915982",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-30T01:34:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s45",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "가족에게 \"생포 되느니 죽여달라\"…쿠바 실세의 지시",
+      "text": "쿠바는 미국이 추가 공격을 한다면 결사 항전하겠다는 의지를 드러내고 있습니다. 쿠바의 막후 최고 권력자인 라울 카스트로 전 의장은 미군에 생포될…",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915456",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-30T01:34:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s46",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "한병도 \"국힘 필버 악용해 일몰법 발목…국민삶 정쟁 볼모 아냐\"",
+      "text": "(서울=연합뉴스) 김남권 안정훈 기자 = 더불어민주당 한병도 원내대표는 30일 조희대 대법원장 탄핵 심판 국면에서 처리가 지연되는 일몰 연장 법...",
+      "url": "https://www.yna.co.kr/view/AKR20261230063700001",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-30T01:30:41+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s47",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "트럼프, 쿠바·베네수 작전 설명 도중 \"화염과 분노\" 언급",
+      "text": "(워싱턴=연합뉴스) 홍정규 특파원 = 도널드 트럼프 미국 대통령이 29일(현지시간) 쿠바와 베네수엘라에 대한 군사작전을 언급하면서 과거 북한에 ...",
+      "url": "https://www.yna.co.kr/view/AKR20261230062500071",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-30T01:28:10+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s48",
+      "source": "매일경제",
+      "kind": "article",
+      "title": "‘대법원장 탄핵 관련 변론준비기일 및 추가 확인",
+      "text": "노종면 국회 탄핵소추단 대변인이 30일 국회에서 ‘대법원장 탄핵 관련 변론준비기일 및 추가 확인 사실’ 기자간담회를 갖고 있다. 2026.12.30.김재훈기자",
+      "url": "https://www.mk.co.kr/news/politics/12245837",
+      "domain": "mk.co.kr",
+      "published_at": "2026-12-30T01:23:51+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s49",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "中, 올해 우주발사 99회로 역대 최다…3분의 2가 상업용",
+      "text": "(베이징=연합뉴스) 한종구 특파원 = 중국의 올해 우주발사 횟수가 99회로 역대 최다 기록을 세운 것으로 나타났다.",
+      "url": "https://www.yna.co.kr/view/AKR20261230053900083",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-30T01:02:33+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s50",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "김민석 \"헌재 심리 진행될수록 曺탄핵 공감 국민 더 많아질 것\"",
+      "text": "(서울=연합뉴스) 김남권 안정훈 기자 = 더불어민주당 김민석 대표는 30일 조희대 대법원장에 대한 탄핵 심판과 관련해 \"헌법재판소가 신속하고 공...",
+      "url": "https://www.yna.co.kr/view/AKR20261230053300001",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-30T01:01:35+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s51",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "中공산당 고위간부, 쿠바대사 만나 \"美군사행동 즉각 중단해야\"",
+      "text": "(베이징=연합뉴스) 한종구 특파원 = 중국공산당 고위 관계자가 주중 쿠바대사를 만나 미국의 쿠바 공격을 강하게 규탄하며 군사행동 중단을 촉구했다...",
+      "url": "https://www.yna.co.kr/view/AKR20261230033400083",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-30T00:04:33+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s52",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "美의회조사국 보고서 \"한미 정부, 올해 긴장된 관계 겪었다\"",
+      "text": "(워싱턴=연합뉴스) 백나리 특파원 = 미국 의회조사국(CRS)은 올해 한미가 긴장된 관계를 겪었다고 평가했다.",
+      "url": "https://www.yna.co.kr/view/AKR20261230026200071",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-29T23:55:38+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s53",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "효창공원, 국립효창독립공원으로 재조성…2029년 준공 목표",
+      "text": "(서울=연합뉴스) 홍규빈 기자 = 국가보훈부는 서울 용산구 효창공원을 2029년까지 국가가 직접 관리하는 '국립효창독립공원'으로 재조성하는 내용...",
+      "url": "https://www.yna.co.kr/view/AKR20261230028200504",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-29T23:39:42+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s54",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "이 대통령, 한준호에 \"가짜뉴스 챙겨달라\"",
+      "text": "이재명 대통령이 국무회의에서 한준호 행정안전부 장관에게 처음으로 공개적인 업무 지시를 내렸습니다. 가짜뉴스 대응을 챙기라는 거였는데, 국민의힘은 거짓말 의혹이 불거진 한 장관에게 가짜뉴스 단속을 맡기느냐고 비꼬았습니다.하정연 기자입니다.",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915453",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-29T22:30:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s55",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "[속보] 김정은 \"한국 무조건 배척…국경선 공사 마치면 충돌 위험 낮아져\"",
+      "text": "김정은 \"한국 무조건 배척...국경선 공사 마치면 충돌 위험 낮아져\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915503",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-29T21:58:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s56",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "[속보] 김정은, 쿠바 공격에 \"미, 금지선 또 넘어…야수성 보여줘\"",
+      "text": "▲ 김정은 북한 국무위원장김정은, 쿠바 공격에 \"미, 금지선 또 넘어...야수성 보여줘\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915497",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-29T21:56:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s57",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "[속보] 김정은 \"韓 무조건 배척…국경선 공사 마치면 충돌위험 낮아져\"",
+      "text": "(",
+      "url": "https://www.yna.co.kr/view/AKR20261230011500504",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-29T21:29:35+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s58",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "[속보] 김정은, 쿠바공격에 \"美, 금지선 또 넘어…야수성 보여줘\"",
+      "text": "(",
+      "url": "https://www.yna.co.kr/view/AKR20261230010800504",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-29T21:23:14+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s59",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "중러, 안보리서 미 강력 규탄…\"신식민주의·정글의 법칙\"",
+      "text": "▲ 유엔 본부에서 열린 안전보장이사회 회의에 참석하기 위해 회원국들이 모여 있다미국의 쿠바 군사 공격 이후 국제적 파장을 논의하기 위…",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915424",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-29T19:20:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s60",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "국내 입지 좁아진 트럼프…레임덕 무시하고 대외폭주 우려",
+      "text": "▲ 도널드 트럼프 미국 대통령중간선거 참패로 정치적 입지가 좁아진 도널드 트럼프 미국 대통령이 쿠바 군사공격을 계기로 외교·안보 분야…",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915423",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-29T19:19:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s61",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "[美 쿠바 공격] 라울 카스트로 \"생포되느니 죽여달라\" 가족에 지시",
+      "text": "(멕시코시티=연합뉴스) 송광호 특파원 = 라울 카스트로(95) 전 쿠바 국가평의회 의장이 미군이 쿠바를 침공해 자신을 생포하려 할 경우 차라리 ...",
+      "url": "https://www.yna.co.kr/view/AKR20261230004900087",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-29T19:04:07+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s62",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "[美 쿠바 공격] \"피맛 본 트럼프\"…레임덕 무시하고 대외폭주 우려",
+      "text": "(워싱턴=연합뉴스) 이유미 특파원 = 중간선거 참패로 정치적 입지가 좁아진 도널드 트럼프 미국 대통령이 쿠바 군사공격을 계기로 외교·안보 분야에...",
+      "url": "https://www.yna.co.kr/view/AKR20261230003900071",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-29T18:55:28+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s63",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "[美 쿠바 공격] 중러, 안보리서 美 강력규탄…\"신식민주의·정글의 법칙\"",
+      "text": "(뉴욕=연합뉴스) 김연숙 특파원 = 미국의 쿠바 군사 공격 이후 국제적 파장을 논의하기 위한 유엔 안전보장이사회(안보리) 긴급회의가 29일(현지...",
+      "url": "https://www.yna.co.kr/view/AKR20261230004000072",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-29T17:55:54+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s64",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "미 민주 \"공격 정당화 증거 없다\"…군사작전 예산 차단 검토",
+      "text": "▲ 미국 연방의회 의사당다음 달 3일 미국 의회 상·하원 다수당 지위를 되찾는 민주당이 도널드 트럼프 행정부의 대쿠바 군사작전을 제한…",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915362",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-29T16:15:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s65",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "영국도 선그어…버넘 \"미국 행동 지지할 수 없다\"",
+      "text": "▲ 앤디 버넘 영국 총리앤디 버넘 영국 총리는 현지시각 29일 미국의 쿠바 공습을 정당화할 증거를 확인하지 못했기 때문에 자국은 미국…",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915361",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-29T16:14:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s66",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "유럽 극우도 갈렸다…르펜은 규탄, 스페인 복스는 지지",
+      "text": "▲ 프랑스 대선 유력 후보인 극우 성향 국민연합의 마린 르펜미국의 쿠바 공격에 국제사회가 우려를 나타내고 있는 가운데 유럽 주요국 극…",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915359",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-29T16:12:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s67",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "날개 단 활공폭탄 핀셋 타격한 듯…\"32발에 28억 원어치\"",
+      "text": "▲ 28일 미군의 공습을 받은 쿠바 아바나항도널드 트럼프 미국 대통령이 감행한 대쿠바 타격과 관련해 미군이 이번 작전에 대당 9천만원…",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915358",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-29T16:10:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s68",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "[美 쿠바 공격] 영국도 선그어…버넘 \"미국 행동 지지할 수 없다\"",
+      "text": "(파리=연합뉴스) 김정은 특파원 = 앤디 버넘 영국 총리는 29일(현지시간) 미국의 쿠바 공습을 정당화할 증거를 확인하지 못했기 때문에 자국은 ...",
+      "url": "https://www.yna.co.kr/view/AKR20261230000500081",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-29T15:22:09+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s69",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "[美 쿠바 공격] 美민주 \"공격정당화 증거없다\"…군사작전 예산차단 검토",
+      "text": "(워싱턴=연합뉴스) 이유미 특파원 = 다음 달 3일 미국 의회 상·하원 다수당 지위를 되찾는 민주당이 도널드 트럼프 행정부의 대쿠바 군사작전을 ...",
+      "url": "https://www.yna.co.kr/view/AKR20261229184400071",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-29T15:19:34+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s70",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "정청래, 김민석 징계 기각 작심 비판…\"면죄부 준 것\"",
+      "text": "▲ 정청래 의원더불어민주당 정청래 전 대표는 오늘 당 윤리심판원이 김민석 대표의 '신천지 당원 집단 가입 의혹' 관련 …",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915304",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-29T14:09:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s71",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "울산대·UNIST 학생총회서 '대법원장 탄핵소추 규탄' 입장 결의",
+      "text": "(울산=연합뉴스) 김용태 기자 = 울산 주요 대학인 울산대학교와 울산과학기술원(UNIST) 학생들이 29일 나란히 학생총회를 열고 조희대 대법원...",
+      "url": "https://www.yna.co.kr/view/AKR20261229182600057",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-29T14:07:13+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s72",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "정청래, 김민석 징계 기각에 \"면죄부 준 것…당 통합에도 지장\"",
+      "text": "(서울=연합뉴스) 박재하 기자 = 더불어민주당 정청래 전 대표는 29일 당 윤리심판원이 김민석 대표의 '신천지 당원 집단 가입 의혹' 관련 징계...",
+      "url": "https://www.yna.co.kr/view/AKR20261229181000001",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-29T13:16:44+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s73",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "[美 쿠바 공격] 날개 단 활공폭탄 핀셋 타격한 듯…32발에 28억원어치",
+      "text": "(서울=연합뉴스) 오수진 기자 = 도널드 트럼프 미국 대통령이 감행한 대쿠바 타격과 관련해 미군이 이번 작전에 대당 9천만원짜리 소구경 정밀유도...",
+      "url": "https://www.yna.co.kr/view/AKR20261229179500009",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-29T12:30:07+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s74",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "계명대 학생총회서 대법원장 탄핵소추 규탄 결의안 가결",
+      "text": "(대구=연합뉴스) 김선형 기자 = 계명대 재학생들이 29일 국회의 조희대 대법원장 탄핵소추를 규탄하는 결의안을 채택했다.",
+      "url": "https://www.yna.co.kr/view/AKR20261229179700053",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-29T12:11:36+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s75",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "[美 쿠바 공격] 유럽 극우도 갈렸다…르펜은 규탄, 스페인 복스는 지지",
+      "text": "(파리=연합뉴스) 김정은 특파원 = 미국의 쿠바 공격에 국제사회가 우려를 나타내고 있는 가운데 유럽 주요국 극우 진영에서는 엇갈린 반응이 나왔다...",
+      "url": "https://www.yna.co.kr/view/AKR20261229177400081",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-29T11:03:23+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s76",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "국회 찾아 기자회견장 선 고교생들…\"대법원장 탄핵 반대\"",
+      "text": "▲ '고등학교 학생회 연합회' 소속 학생들이 29일 오후 국회 소통관에서 기자회견을 열었다.대학생들을 중심으로 조희대 …",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915220",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-29T10:35:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s77",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "민주 전대TF, '선출직 청년 최고위원' 신설 제안…\"이번 보선부터\"",
+      "text": "▲ 더불어민주당 전당대회 준비위원회 간사 이연희 의원더불어민주당 전국당원대회개선TF가 오늘 선출직 최고위원 5명 가운데 1명을 청년 …",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915212",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-29T10:17:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s78",
+      "source": "연합뉴스",
+      "kind": "article",
+      "title": "국회 찾은 고등학생들 \"대법원장 탄핵 반대…정치보복 중단하라\"",
+      "text": "(서울=연합뉴스) 노재현 기자 = '고등학교 학생회 연합회' 소속 고등학생들이 29일 서울 여의도 국회 소통관에서 열린 기자회견에서 \"조희대 대...",
+      "url": "https://www.yna.co.kr/view/AKR20261229173600530",
+      "domain": "yna.co.kr",
+      "published_at": "2026-12-29T10:14:21+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s79",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "정점식 \"민주당, 법사위 소집하라…조희대 탄핵 취소안 올리면 필버 철회\"",
+      "text": "▲ 국민의힘 정점식 원내대표가 29일 국회에서 열린 원내대책회의에서 발언하고 있다.국민의힘 정점식 원내대표는 오늘 민주당을 향해 국회 법제사법위원회를 소집해 자당이 당론 발의한 '조희대 대법원장 탄핵소추 취소 결의안'을 즉각 본회의에 상정하라고 요구했습니다.정 원내대표는 이날 민주당 한병도 원내대표가 국민의힘이 여권의 대법원장 탄핵 추진에 반발해 본회의에서 필리버스터(무제한 토론을 통한 합법적 의사진행 방해)를 진행하는 것을 규탄하는 성명을 내자 국회 본청에서 긴급 브리핑을 열어 이같이 맞대응했습니다.정 원내대표는 \"민주당이 일몰",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915202",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-29T09:59:00+00:00",
+      "metrics": {}
+    },
+    {
+      "id": "s80",
+      "source": "SBS 뉴스",
+      "kind": "article",
+      "title": "국힘 필버에 범여도 비협조…일몰법 5건 연내 처리 불발 가능성",
+      "text": "▲ 국민의힘이 29일 국회 본회의에서 지방세기본법 일부개정법률안에 대한 무제한 토론을 시작하자 더불어민주당 의원들이 퇴장하고 있다.청…",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915201",
+      "domain": "news.sbs.co.kr",
+      "published_at": "2026-12-29T09:57:00+00:00",
+      "metrics": {}
+    }
+  ],
+  "source_errors": [],
+  "quarantined": []
+}
