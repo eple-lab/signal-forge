@@ -1,0 +1,16 @@
+# 비밀값
+.env
+.env.*
+!.env.example
+
+# 기획 원본 (저장소에 올리지 않음)
+draft/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 실행 중 생기는 임시 결과
+output/tmp/
