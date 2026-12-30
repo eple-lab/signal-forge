@@ -181,6 +181,6 @@ def test_load_inputs_and_estimate(tmp_path):
         cmp.load_inputs(inputs, tmp_path)
     inputs.write_text(json.dumps([{**item, "snapshot": "snap"}]), encoding="utf-8")
     text = cmp.estimate(cmp.load_inputs(inputs, tmp_path), 2)
-    assert "신호 4개" in text and "= 4회" in text
+    assert "신호 5개" in text and "= 4회" in text
     with pytest.raises(cmp.CompareError):
         cmp.load_inputs(inputs, tmp_path, ["I-9"])

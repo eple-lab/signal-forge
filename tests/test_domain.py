@@ -40,6 +40,7 @@ def test_request_defaults():
     (res([Q1, Q3]), ["few_sources"]),  # 신호는 둘이지만 같은 출처
     (res([Q1], "watch"), []),
     (res([Q1, Evidence(signal_id="s4", quote="검색 급상승")]), ["few_sources"]),  # 트렌드는 안 셈
+    (res([Evidence(signal_id="s5", quote="it's a \"new\" fix - now")], "watch"), []),  # 따옴표 모양만 다름
     (res([]), ["no_evidence"]),
     (res([Q1, Evidence(signal_id="s2", quote="지어낸 문장")]), ["quote_not_found", "few_sources"]),
     (res([Evidence(signal_id="s99", quote="없음")], "drop"), ["quote_not_found"]),

@@ -38,6 +38,7 @@ class Settings:
     worker_model: str
     demo_daily_runs: int
     tavily_api_key: str = ""
+    youtube_api_key: str = ""
 
 
 def get_settings() -> Settings:
@@ -51,5 +52,6 @@ def get_settings() -> Settings:
         coordinator_model=os.getenv("COORDINATOR_MODEL") or "gpt-5.6-luna",
         worker_model=os.getenv("WORKER_MODEL") or "gpt-5.6-luna",
         demo_daily_runs=daily,
+        youtube_api_key=(os.getenv("YOUTUBE_API_KEY") or "").strip(),
         tavily_api_key=(os.getenv("TAVILY_API_KEY") or "").strip(),
     )

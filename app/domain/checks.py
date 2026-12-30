@@ -1,8 +1,8 @@
 """워커 결과를 LLM 없이 점검하고 보드 카드로 옮긴다.
 
 하는 일
-1. 근거 문장이 맡은 신호의 원문에 그대로 있는지 본다(공백 차이만 무시).
-2. "다룬다" 판정에는 서로 다른 출처가 둘 이상 있는지 본다. 검색 트렌드는 출처로 세지 않는다.
+1. 근거 문장이 맡은 신호의 원문에 그대로 있는지 본다(공백과 따옴표·줄표 모양 차이만 무시).
+2. "다룬다" 판정에는 서로 다른 출처가 둘 이상 있는지 본다. 검색 트렌드와 영상은 관심 신호라 출처로 세지 않는다.
 3. 끝까지 통과하지 못한 "다룬다"는 "지켜본다"로 낮추고 이유를 남긴다.
 4. 주소는 신호에서 가져온다. LLM이 쓴 주소는 쓰지 않는다.
 
@@ -10,6 +10,7 @@
 
 이력
 2026-12-30  eple  처음 작성 — 근거 점검과 카드 조립
+2026-12-30  eple  따옴표 모양만 다른 인용을 틀렸다고 하던 오탐 수정, 영상은 출처로 세지 않음
 """
 from app.config import MIN_SOURCES
 from app.domain.models import Card, CardEvidence, Evidence, Review, Signal, Task, WorkerResult
@@ -27,8 +28,12 @@ def signal_map(signals: list[Signal], results: list[WorkerResult]) -> dict[str, 
     return {s.id: s for s in [*signals, *(f for r in results for f in r.found)]}
 
 
+INTEREST_KINDS = {"trend", "video"}
+_SHAPES = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"', "–": "-", "—": "-"})
+
+
 def squash(text: str) -> str:
-    return " ".join(text.split())
+    return " ".join(text.translate(_SHAPES).split())
 
 
 def quote_ok(evidence: Evidence, signals: dict[str, Signal]) -> bool:
@@ -42,7 +47,7 @@ def quote_ok(evidence: Evidence, signals: dict[str, Signal]) -> bool:
 def source_domains(evidence: list[Evidence], signals: dict[str, Signal]) -> set[str]:
     """원문이 확인된 근거의 출처만 센다."""
     return {signals[e.signal_id].domain for e in evidence
-            if quote_ok(e, signals) and signals[e.signal_id].kind != "trend"}
+            if quote_ok(e, signals) and signals[e.signal_id].kind not in INTEREST_KINDS}
 
 
 def review_result(result: WorkerResult, signals: dict[str, Signal]) -> Review:

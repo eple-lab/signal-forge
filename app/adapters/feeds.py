@@ -24,7 +24,7 @@ from urllib.parse import parse_qsl, quote, urlencode, urljoin, urlsplit, urlunsp
 import httpx
 from defusedxml import ElementTree as DET
 
-from app.config import MAX_SIGNALS, SIGNAL_TEXT_CHARS
+from app.config import MAX_SIGNALS, SIGNAL_TEXT_CHARS, get_settings
 from app.domain.models import Request, Signal, Snapshot
 
 log = logging.getLogger(__name__)
@@ -37,6 +37,7 @@ MAX_ITEMS_PER_FEED = 200
 MAX_REDIRECTS = 3
 TITLE_CHARS = 200
 MAX_TRENDS = 10
+MAX_VIDEOS = 10
 SIMILARITY = 0.3
 
 
@@ -165,6 +166,9 @@ class _Splitter(HTMLParser):
         self._hide("html-comment", data + " ")
 
 
+_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")  # 공개 저장소에 연락처가 남지 않게 가린다
+
+
 def _squash(text: str) -> str:
     return " ".join(re.sub(r"[\u200b-\u200f\u2060\ufeff\u00ad]", "", text).split())
 
@@ -183,7 +187,7 @@ def clean_html(raw: str) -> tuple[str, list[tuple[str, str]]]:
         hidden += [(m, _squash("".join(parts))) for m, parts in parser.hidden.items()]
         if not re.search(r"<(!--|/?[a-zA-Z][^<>]*>)", text):
             break
-    return _squash(html.unescape(text)), hidden
+    return _EMAIL.sub("[이메일]", _squash(html.unescape(text))), hidden
 
 
 def screen(raws: list[str]) -> tuple[list[str], tuple[str, str] | None]:
@@ -373,9 +377,11 @@ def dedupe(signals: list[Signal]) -> list[Signal]:
 
 
 def select(signals: list[Signal], limit: int = MAX_SIGNALS) -> list[Signal]:
+    """영상과 트렌드 자리를 먼저 떼고, 나머지는 여러 출처가 다룬 기사부터 채운다."""
     ordered = sorted(signals, key=lambda s: (s.published_at, s.url), reverse=True)
     trends = [s for s in ordered if s.kind == "trend"][:MAX_TRENDS]
-    others = [s for s in ordered if s.kind != "trend"]
+    videos = sorted((s for s in ordered if s.kind == "video"), key=lambda s: -int(s.metrics.get("views", 0)))[:MAX_VIDEOS]
+    others = [s for s in ordered if s.kind not in ("trend", "video")]
     grams = [_grams(s.title) for s in others]
     domains: list[set[str]] = [set() for _ in others]
     for i, a in enumerate(others):
@@ -390,11 +396,9 @@ def select(signals: list[Signal], limit: int = MAX_SIGNALS) -> list[Signal]:
     for i, s in enumerate(others):
         if not domains[i]:
             queues.setdefault(s.source, []).append(s)
-    if trends:
-        queues["Google Trends"] = trends
     lines = [queues[name] for name in sorted(queues)]
     rest = [line[n] for n in range(max(map(len, lines), default=0)) for line in lines if n < len(line)]
-    return [s.model_copy(update={"id": f"s{n}"}) for n, s in enumerate((shared + rest)[:limit], 1)]
+    return [s.model_copy(update={"id": f"s{n}"}) for n, s in enumerate(videos + trends + (shared + rest)[:limit - len(videos) - len(trends)], 1)]
 
 
 def collect(request: Request, now: datetime | None = None, client: httpx.Client | None = None) -> Snapshot:
@@ -407,6 +411,10 @@ def collect(request: Request, now: datetime | None = None, client: httpx.Client 
     try:
         jobs = [(s.label, pool.submit(_collect_one, s, client, request, now, deadline))
                 for s in SOURCES[request.field]]
+        youtube_key = get_settings().youtube_api_key
+        if youtube_key:
+            from app.adapters import youtube  # youtube가 이 파일의 함수를 쓰므로 여기서 불러온다
+            jobs.append(("YouTube", pool.submit(youtube.search, request, youtube_key, client, now)))
         done, _ = wait([f for _, f in jobs], timeout=TOTAL_TIMEOUT_S)
         for label, future in jobs:  # 목록 순서대로 합쳐야 결과가 늘 같다
             if future not in done:
