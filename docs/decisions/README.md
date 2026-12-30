@@ -8,5 +8,6 @@
 | [0004](0004-frozen-snapshot.md) | 비교할 때 수집 결과를 고정한다 | Claude 제안, eple 승인 |
 | [0005](0005-user-key-in-demo.md) | 공개 데모는 사용자의 API 키를 받는다 | eple 결정 |
 | [0006](0006-rss-only.md) | 유튜브 없이 RSS만 쓴다 | eple 결정 |
+| [0007](0007-tavily-worker-tool.md) | 워커에 Tavily 웹 검색을 준다 | eple 결정 |
 
 0004는 0002에서 모은 신호를 고정해 쓴다. 결정이 바뀌면 지우지 않고 새 기록을 더한다.

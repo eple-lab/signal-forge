@@ -26,6 +26,7 @@ flowchart TB
 | 이름 | 용도 | 필수 |
 | --- | --- | --- |
 | `OPENAI_API_KEY` | 로컬 실행용 | **배포 서버에는 넣지 않는다** |
+| `TAVILY_API_KEY` | 로컬 웹 검색 | 선택. 배포 서버에는 넣지 않는다 |
 | `COORDINATOR_MODEL`, `WORKER_MODEL` | 모델 선택 | 기본 `gpt-5.6-luna` |
 | `DEMO_DAILY_RUNS` | 서버 키로 돌릴 때의 하루 한도 | 기본 10 |
 
