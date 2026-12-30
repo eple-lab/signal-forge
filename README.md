@@ -2,7 +2,7 @@
 
 > 흩어진 뉴스 신호에서, 근거를 확인한 이슈만 골라내는 에이전트 팀
 
-**현재 상태: 설계 단계.** 아직 실행할 수 있는 코드와 데모 주소가 없습니다. 구현이 진행되면 이 문서도 함께 고칩니다.
+**현재 상태: 로컬에서 동작합니다.** 공개 데모 주소와 비교 결과는 아직 없습니다.
 
 ## 무엇을 하나요?
 분야, 기간, 요청을 넣으면 지금 나온 신호를 이슈별로 나눠 확인하고 **다룬다 / 지켜본다 / 버린다**로 판정한 우선순위 보드를 만듭니다.
@@ -27,15 +27,16 @@ flowchart TB
 - **공정한 비교:** 같은 신호, 모델, 도구, 호출 예산으로 단일 에이전트와 비교합니다.
 - **외부 글은 자료일 뿐:** 피드에 숨은 지시문을 따르지 않도록 프롬프트와 코드로 막습니다.
 
-## 계획한 기술
+## 기술
 Python 3.12, LangGraph, FastAPI, HTML, Render
 
 ## 진행 상황
 - [x] 과제 요구사항 대조
 - [x] PRD와 설계 문서 1판
-- [ ] 신호 수집
+- [x] 신호 수집
 - [x] LangGraph 에이전트 팀
-- [ ] 데모 화면과 배포
+- [x] 데모 화면
+- [ ] 공개 배포
 - [ ] 단일 에이전트 비교
 - [ ] 결과 보고서 `REPORT.md`
 
@@ -50,4 +51,19 @@ Python 3.12, LangGraph, FastAPI, HTML, Render
 | 전체 목록 | [문서 목차](docs/README.md) |
 
 ## 실행 방법
-코드가 실제로 동작하는 것을 확인한 뒤 적습니다.
+Python 3.12가 필요합니다. PowerShell 기준입니다.
+
+```powershell
+uv venv --python 3.12
+uv pip install -r requirements-dev.txt
+Copy-Item .env.example .env
+.venv\Scripts\python.exe -m uvicorn app.web.server:app --port 8000
+```
+
+`.env`에 `OPENAI_API_KEY`를 넣고 `http://127.0.0.1:8000`을 엽니다. `TAVILY_API_KEY`는 선택입니다. 키가 없어도 저장된 실행은 볼 수 있습니다.
+
+테스트는 모델과 네트워크를 부르지 않습니다.
+
+```powershell
+.venv\Scripts\python.exe -m pytest -q
+```
