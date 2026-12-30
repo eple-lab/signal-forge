@@ -18,6 +18,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
+from app.adapters import quota
 from app.adapters.feeds import normalize_url, quarantine_record, screen
 from app.config import SIGNAL_TEXT_CHARS
 from app.domain.models import Signal
@@ -53,6 +54,8 @@ def _time(value) -> str:
 
 def search_web(query: str, api_key: str, hours: int, client: httpx.Client | None = None):
     """(신호 목록, 격리 기록)을 돌려준다. 번호는 부르는 쪽에서 붙인다."""
+    if not quota.take("tavily", api_key):
+        raise SearchError("이번 달 무료 한도에 닿았습니다")
     body = {"query": query, "topic": "news", "days": max(1, math.ceil(hours / 24)), "max_results": MAX_RESULTS,
             "search_depth": "basic", "exclude_domains": EXCLUDED}
     try:

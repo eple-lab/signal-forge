@@ -16,6 +16,7 @@ from datetime import datetime, timedelta
 
 import httpx
 
+from app.adapters import quota
 from app.adapters.feeds import FetchError, clean_html, in_window, normalize_url, parse_time, quarantine_record, screen
 from app.config import SIGNAL_TEXT_CHARS
 from app.domain.models import Request, Signal
@@ -39,6 +40,8 @@ def _get(client: httpx.Client, path: str, key: str, params: dict) -> list[dict]:
 
 def search(request: Request, api_key: str, client: httpx.Client, now: datetime):
     """(신호 목록, 격리 기록). 신호는 조회수가 많은 순서다."""
+    if not quota.take("youtube", api_key):
+        raise FetchError("오늘 무료 한도에 닿음")
     since = (now - timedelta(hours=request.hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
     found = _get(client, "search", api_key, {
         "part": "id", "type": "video", "order": "viewCount", "publishedAfter": since, "regionCode": "KR",

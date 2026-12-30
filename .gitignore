@@ -17,3 +17,6 @@ output/tmp/
 
 # 매체 원문이 든 스냅샷 (공개하지 않음, docs/decisions/0010)
 data/local-snapshots/
+
+# 로컬 무료 한도 사용 횟수
+data/local-usage.db*
