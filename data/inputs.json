@@ -1,25 +1,40 @@
 [
   {
     "id": "I-1",
-    "request": {"query": "개발 블로그 글감", "field": "ai_dev", "hours": 48, "audience": "일반 독자"},
+    "request": {
+      "query": "개발 블로그 글감",
+      "field": "ai_dev",
+      "hours": 48,
+      "audience": "일반 독자"
+    },
     "why": "대표 사용 상황",
-    "snapshot": "",
+    "snapshot": "snap-ai_dev-48h-20261230T025810.json",
     "human_split": [],
     "human_split_note": "스냅샷을 고정한 뒤, 결과를 보기 전에 적는다"
   },
   {
     "id": "I-2",
-    "request": {"query": "아침 뉴스레터에 넣을 이슈", "field": "korea", "hours": 24, "audience": "일반 독자"},
+    "request": {
+      "query": "아침 뉴스레터에 넣을 이슈",
+      "field": "korea",
+      "hours": 24,
+      "audience": "일반 독자"
+    },
     "why": "주제가 넓고 서로 다르다",
-    "snapshot": "",
+    "snapshot": "snap-korea-24h-20261230T025810.json",
     "human_split": [],
     "human_split_note": "스냅샷을 고정한 뒤, 결과를 보기 전에 적는다"
   },
   {
     "id": "I-3",
-    "request": {"query": "가장 중요한 이슈 하나만", "field": "ai_dev", "hours": 24, "audience": "일반 독자"},
+    "request": {
+      "query": "가장 중요한 이슈 하나만",
+      "field": "ai_dev",
+      "hours": 24,
+      "audience": "일반 독자"
+    },
     "why": "나눌 필요가 적어 단일 에이전트가 유리할 수 있다",
-    "snapshot": "",
+    "snapshot": "snap-ai_dev-24h-20261230T025810.json",
     "human_split": [],
     "human_split_note": "스냅샷을 고정한 뒤, 결과를 보기 전에 적는다"
   }
