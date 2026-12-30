@@ -22,6 +22,11 @@ CHECK_TEXT = {
 }
 
 
+def signal_map(signals: list[Signal], results: list[WorkerResult]) -> dict[str, Signal]:
+    """수집한 신호와 워커가 웹 검색으로 더 찾은 신호를 번호로 찾게 합친다."""
+    return {s.id: s for s in [*signals, *(f for r in results for f in r.found)]}
+
+
 def squash(text: str) -> str:
     return " ".join(text.split())
 

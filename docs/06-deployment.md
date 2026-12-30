@@ -7,7 +7,7 @@
 flowchart TB
     B["브라우저"] --> R["Render: FastAPI와 정적 화면"]
     R --> L["모델 API"]
-    R --> F["RSS와 유튜브 API"]
+    R --> F["RSS"]
     R --> E["저장소에 든 저장된 실행"]
 ```
 
@@ -25,17 +25,16 @@ flowchart TB
 ## 환경변수
 | 이름 | 용도 | 필수 |
 | --- | --- | --- |
-| `OPENAI_API_KEY` | 모델 호출. 제공사는 아직 확정 전 | 실제 실행에 필요 |
-| `COORDINATOR_MODEL`, `WORKER_MODEL` | 모델 선택 | 필수 |
-| `YOUTUBE_API_KEY` | 유튜브 신호 | 선택 |
-| `DEMO_DAILY_RUNS` | 하루 실행 한도 | 기본 10 |
+| `OPENAI_API_KEY` | 로컬 실행용 | **배포 서버에는 넣지 않는다** |
+| `COORDINATOR_MODEL`, `WORKER_MODEL` | 모델 선택 | 기본 `gpt-5.6-luna` |
+| `DEMO_DAILY_RUNS` | 서버 키로 돌릴 때의 하루 한도 | 기본 10 |
 
-키가 없으면 저장된 실행만 볼 수 있다.
+공개 데모에서는 사용자가 화면에 자기 키를 넣는다. 키가 없으면 저장된 실행을 본다([결정 0005](decisions/0005-user-key-in-demo.md)).
 
 ## 순서
 1. 로컬에서 테스트와 실제 실행 한 번을 통과한다.
 2. 보안 점검 후 커밋하고, eple의 확인을 받아 GitHub에 올린다.
-3. eple이 Render에서 저장소를 연결하고 키를 직접 입력한다.
+3. eple이 Render에서 저장소를 연결한다. 키는 넣지 않는다.
 4. `/healthz`, 저장된 실행, 실제 실행 순으로 확인한다.
 5. 공개 주소를 README와 `REPORT.md`에 적는다.
 

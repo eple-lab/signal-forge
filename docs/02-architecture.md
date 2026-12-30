@@ -69,8 +69,8 @@ signal-forge/
 ├── app/
 │   ├── config.py       # 환경변수와 상한
 │   ├── domain/         # 데이터 형식, 점검 규칙
-│   ├── adapters/       # RSS, 유튜브, LLM 연결
-│   ├── agents/         # graph, worker, baseline, tools, prompts
+│   ├── adapters/       # RSS 수집, 스냅샷
+│   ├── agents/         # graph, baseline, tools, prompts, llm
 │   └── web/            # FastAPI와 정적 화면
 ├── eval/compare.py     # 비교 실행과 지표
 ├── data/               # inputs.json, 스냅샷

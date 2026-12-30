@@ -20,6 +20,7 @@ load_dotenv(ROOT / ".env")
 
 MAX_ISSUES = 5
 WORKER_TOOL_CALLS = 4
+WORKER_WEB_SEARCHES = 2
 MAX_REDELEGATIONS = 1
 MAX_TEAM_TOOL_CALLS = MAX_ISSUES * WORKER_TOOL_CALLS * (1 + MAX_REDELEGATIONS)
 WORKER_TIMEOUT_S = 90
@@ -35,8 +36,8 @@ class Settings:
     openai_api_key: str
     coordinator_model: str
     worker_model: str
-    youtube_api_key: str
     demo_daily_runs: int
+    tavily_api_key: str = ""
 
 
 def get_settings() -> Settings:
@@ -49,6 +50,6 @@ def get_settings() -> Settings:
         openai_api_key=(os.getenv("OPENAI_API_KEY") or "").strip(),
         coordinator_model=os.getenv("COORDINATOR_MODEL") or "gpt-5.6-luna",
         worker_model=os.getenv("WORKER_MODEL") or "gpt-5.6-luna",
-        youtube_api_key=(os.getenv("YOUTUBE_API_KEY") or "").strip(),
         demo_daily_runs=daily,
+        tavily_api_key=(os.getenv("TAVILY_API_KEY") or "").strip(),
     )

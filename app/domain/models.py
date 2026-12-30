@@ -121,6 +121,7 @@ class WorkerResult(BaseModel):
     reason: str = ""
     evidence: list[Evidence] = Field(default_factory=list)
     not_found: list[str] = Field(default_factory=list)
+    found: list[Signal] = Field(default_factory=list)  # 웹 검색으로 더 찾은 신호
     trace: Trace = Field(default_factory=Trace)
 
 
