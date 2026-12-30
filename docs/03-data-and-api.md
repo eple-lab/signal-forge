@@ -33,7 +33,8 @@
 | 위치 | 내용 | 저장소 |
 | --- | --- | --- |
 | `data/inputs.json` | 비교 입력과 사람이 나눠 본 분업 | 올림 |
-| `data/snapshots/*.json` | 비교용으로 고정한 신호 | 제목·짧은 요약·주소만 올림 |
+| `data/snapshots/*.json` | 고정한 신호. 본문 칸은 우리가 새로 쓴 요약 | 올림 |
+| `data/local-snapshots/*.json` | 같은 신호의 매체 원문. 비교는 이것으로 잰다 | 올리지 않음 |
 | `output/runs/*.json` | 실행 결과와 로그 | 데모와 비교에 쓴 것만 올림 |
 | `output/compare.json` | 지표 | 올림 |
 
