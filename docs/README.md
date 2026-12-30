@@ -14,6 +14,7 @@
 | [07 작업 계획](07-work-plan.md) | 시간, 담당, 파일 소유 | 개발자 |
 | [결정 기록](decisions/README.md) | 무엇을 왜 골랐는지 | 모두 |
 | [PoC 01 유튜브 API](poc/01-youtube-api-facts.md) | draft와 공식 문서가 달랐던 점 | 개발자, 평가자 |
+| [PoC 02 RSS 소스](poc/02-rss-sources.md) | 채택·제외한 소스와 근거 | 개발자, 평가자 |
 | [열린 질문](open-questions.md) | 아직 정하지 않은 것 | eple |
 | [작업 일지](worklog.md) | 한 일, 시행착오, 사용한 요청 | 모두 |
 
