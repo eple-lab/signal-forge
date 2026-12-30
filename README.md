@@ -43,6 +43,7 @@ Python 3.12, LangGraph, FastAPI, HTML, Render
 ## 문서
 | 궁금한 것 | 문서 |
 | --- | --- |
+| 전체를 한 번에 | [보고서](REPORT.md) (작성 중) |
 | 무엇을 왜 만드나 | [PRD](docs/01-prd.md) |
 | 일을 어떻게 나누나 | [아키텍처](docs/02-architecture.md) |
 | 성능을 어떻게 재나 | [평가 계획](docs/04-evaluation-plan.md) |
