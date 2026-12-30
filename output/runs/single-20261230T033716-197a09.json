@@ -1,0 +1,188 @@
+{
+  "id": "single-20261230T033716-197a09",
+  "mode": "single",
+  "status": "done",
+  "stage": "done",
+  "created_at": "2026-12-30T03:37:16.868858+00:00",
+  "request": {
+    "query": "가장 중요한 이슈 하나만",
+    "field": "ai_dev",
+    "hours": 24,
+    "audience": "일반 독자"
+  },
+  "model": "gpt-5.6-luna",
+  "snapshot_id": "snap-ai_dev-24h-20261230T031131",
+  "signal_count": 68,
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "구글 제미나이 모델 코드 해킹 유출",
+      "instruction": "",
+      "signal_ids": [
+        "s19"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "task_id": "t1",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "watch",
+      "reason": "구글의 고급 생성형 AI 모델 코드가 외부 공격으로 유출됐다는 내용은 AI 개발자와 일반 독자 모두에게 중요한 보안 이슈다. 다만 현재 확인된 출처가 AI타임스 한 곳뿐이고, 모델 가중치까지 탈취됐는지는 확인되지 않아 추가 교차 확인이 필요하다.",
+      "evidence": [
+        {
+          "signal_id": "s19",
+          "quote": "구글이 해커의 공격으로 최고급 AI 모델인 '제미나이 4 카본'과 고속 처리 모델인 '하이드로젠'의 코드를 탈취당했다."
+        },
+        {
+          "signal_id": "s19",
+          "quote": "주요 AI 개발사의 모델 코드가 해킹으로 유출된 첫 공개 사례로 평가되는 가운데, AI의 핵심 자산인 모델 가중치까지 유출됐는지는 확인되지 않았다."
+        }
+      ],
+      "not_found": [
+        "구글 외 독립적인 출처에서 코드 유출 사실을 확인하지 못함",
+        "유출된 코드의 범위와 실제 악용 여부를 확인하지 못함",
+        "제미나이 모델 가중치가 탈취됐는지 확인하지 못함"
+      ],
+      "found": [
+        {
+          "id": "w-1",
+          "source": "tavily.com",
+          "kind": "article",
+          "title": "Google",
+          "text": "",
+          "url": "https://tavily.com/knowledge/company/G3cVIaB2LvXb",
+          "domain": "tavily.com",
+          "published_at": "",
+          "metrics": {}
+        },
+        {
+          "id": "w-2",
+          "source": "youtube.com",
+          "kind": "article",
+          "title": "I Tried Mind Tricks on ChatGPT, Claude and Gemini (It Worked)",
+          "text": "",
+          "url": "https://www.youtube.com/watch?v=A_5ivIb5OsE",
+          "domain": "youtube.com",
+          "published_at": "2026-12-30T00:00:00+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w-3",
+          "source": "journals.humankinetics.com",
+          "kind": "article",
+          "title": "If Memes Could Dance: A Case Study of Rachael Gunn and the 2024 Olympics Breakdancing Scandal in: International Journal of Sport Communication Volume 19 Issue 1 (2026)",
+          "text": "",
+          "url": "https://journals.humankinetics.com/abstract/journals/ijsc/aop/article-10.1123-ijsc.2025-0186/article-10.1123-ijsc.2025-0186.xml",
+          "domain": "journals.humankinetics.com",
+          "published_at": "2026-12-30T00:00:00+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w-4",
+          "source": "astrograph.com",
+          "kind": "article",
+          "title": "Chart for Last Quarter Moon on December 30, 2026 | TimePassages",
+          "text": "",
+          "url": "https://astrograph.com/horoscopes/configurations/2026/December/30",
+          "domain": "astrograph.com",
+          "published_at": "2026-12-30T00:00:00+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w-5",
+          "source": "szyyt.com",
+          "kind": "article",
+          "title": "全部演出深圳音乐厅官方网站",
+          "text": "",
+          "url": "https://szyyt.com/performance/1/2026-12-30/2026-12-30/0/1/key%5E",
+          "domain": "szyyt.com",
+          "published_at": "2026-12-30T00:00:00+00:00",
+          "metrics": {}
+        }
+      ],
+      "trace": {
+        "instruction": "단일 에이전트 전체 실행의 도구 기록",
+        "tool_calls": [
+          {
+            "tool": "search_signals",
+            "input": "구글 제미나이 코드 유출 해킹 가중치 탈취"
+          },
+          {
+            "tool": "search_signals",
+            "input": "Gemini 4 Carbon Hydrogen 코드 유출"
+          },
+          {
+            "tool": "web_search",
+            "input": "Google Gemini 4 Carbon Hydrogen code stolen hack December 29 2026"
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "started_at": "",
+        "ended_at": "",
+        "error": ""
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "task_id": "t1",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    }
+  ],
+  "board": {
+    "cards": [
+      {
+        "task_id": "t1",
+        "title": "구글 제미나이 모델 코드 해킹 유출",
+        "verdict": "watch",
+        "original_verdict": "watch",
+        "reason": "구글의 고급 생성형 AI 모델 코드가 외부 공격으로 유출됐다는 내용은 AI 개발자와 일반 독자 모두에게 중요한 보안 이슈다. 다만 현재 확인된 출처가 AI타임스 한 곳뿐이고, 모델 가중치까지 탈취됐는지는 확인되지 않아 추가 교차 확인이 필요하다.",
+        "evidence": [
+          {
+            "signal_id": "s19",
+            "quote": "구글이 해커의 공격으로 최고급 AI 모델인 '제미나이 4 카본'과 고속 처리 모델인 '하이드로젠'의 코드를 탈취당했다.",
+            "title": "구글, 해킹으로 제미나이 2종 코드 유출...'가중치' 탈취 여부 미공개",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=218989",
+            "source": "AI타임스",
+            "domain": "aitimes.com",
+            "published_at": "2026-12-29T21:52:10+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s19",
+            "quote": "주요 AI 개발사의 모델 코드가 해킹으로 유출된 첫 공개 사례로 평가되는 가운데, AI의 핵심 자산인 모델 가중치까지 유출됐는지는 확인되지 않았다.",
+            "title": "구글, 해킹으로 제미나이 2종 코드 유출...'가중치' 탈취 여부 미공개",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=218989",
+            "source": "AI타임스",
+            "domain": "aitimes.com",
+            "published_at": "2026-12-29T21:52:10+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "구글 외 독립적인 출처에서 코드 유출 사실을 확인하지 못함",
+          "유출된 코드의 범위와 실제 악용 여부를 확인하지 못함",
+          "제미나이 모델 가중치가 탈취됐는지 확인하지 못함"
+        ],
+        "warnings": []
+      }
+    ],
+    "order_reason": "최근 24시간 내 AI 개발 생태계의 보안과 모델 자산 보호에 직접 영향을 주는 사건이며, 단순 신제품 소식보다 파급력이 크다. 다만 독립 출처가 부족해 가장 중요한 이슈로 우선 제시하되 watch로 판단했다.",
+    "warnings": []
+  },
+  "usage": {
+    "input_tokens": 20720,
+    "output_tokens": 661,
+    "tool_calls": 3,
+    "web_searches": 1,
+    "elapsed_s": 14.89
+  },
+  "source_errors": [],
+  "quarantined": [],
+  "error": ""
+}

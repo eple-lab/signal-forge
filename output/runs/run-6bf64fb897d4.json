@@ -1,0 +1,778 @@
+{
+  "id": "run-6bf64fb897d4",
+  "mode": "team",
+  "status": "done",
+  "stage": "done",
+  "created_at": "2026-12-30T03:36:29.189+00:00",
+  "request": {
+    "query": "개발 블로그 글감",
+    "field": "ai_dev",
+    "hours": 48,
+    "audience": "일반 독자"
+  },
+  "model": "gpt-5.6-luna",
+  "snapshot_id": "snap-ai_dev-48h-20261230T031131",
+  "signal_count": 80,
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "AI가 만든 소프트웨어를 어떻게 믿을 것인가",
+      "instruction": "AI가 수년 걸린 앱을 빠르게 복제하거나 비슷한 브라우저 게임을 양산하는 사례와, 바이브 코딩 프로젝트의 신뢰성 문제를 확인한다. 일반 독자가 이해할 수 있도록 생산성 향상과 코드 품질·보안·차별화의 위험을 균형 있게 설명하고, 개발자가 적용할 검증 체크리스트를 제안한다.",
+      "signal_ids": [
+        "s24",
+        "s35",
+        "s57"
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "기업용 RAG의 출발점은 문서 정리다",
+      "instruction": "Confluence 같은 기업 지식이 Markdown을 거쳐 AI 검색과 RAG 시스템에 들어가는 과정을 확인한다. 검색 정확도를 높이기 위해 문서 구조화, 최신성 관리, 권한 처리, 출처 표시를 어떻게 설계해야 하는지 일반 독자도 따라갈 수 있게 정리한다.",
+      "signal_ids": [
+        "s17"
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "AI 에이전트용 브라우저의 조건",
+      "instruction": "AI 에이전트와 대규모 자동화를 겨냥한 Lightpanda 1.0의 설계 방향과 기존 브라우저 자동화 방식의 차이를 확인한다. 헤드리스 브라우저가 왜 필요한지, 속도·호환성·보안 측면에서 어떤 상황에 유용하고 어떤 한계가 있는지 판단한다.",
+      "signal_ids": [
+        "s21"
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "AI가 코드를 증명하게 만들기: Lean과 수학 증명",
+      "instruction": "Lean 정리 증명기와 AI를 결합해 중요 코드의 검증을 강화하는 흐름, 그리고 AI 학습으로 수학 증명 성공률을 높인 사례를 확인한다. AI가 제시한 증명과 실제로 형식 검증을 통과한 결과의 차이를 설명하고, 소프트웨어 개발에서 이 기술이 유용한 영역과 아직 어려운 영역을 구분한다.",
+      "signal_ids": [
+        "s32",
+        "s43"
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "스마트폰만으로 앱을 만들고 테스트하는 시대",
+      "instruction": "오픈AI가 아이폰에서 앱 제작과 테스트를 지원하려는 사례의 기능과 제약을 확인한다. 개발 환경의 진입장벽을 낮추는 장점과 함께 배포, 디버깅, 개인정보, 실제 기기 호환성 문제까지 살펴보며 일반 사용자가 기대할 수 있는 변화를 설명한다.",
+      "signal_ids": [
+        "s38"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "task_id": "t1",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "cover",
+      "reason": "AI가 기존 소프트웨어를 빠르게 복제하거나 비슷한 브라우저 게임을 양산하는 사례가 서로 다른 출처에서 확인되어, 생산성 향상과 차별화 약화 문제를 다룰 수 있다. 또한 바이브 코딩 프로젝트는 코드가 공개되어도 실제 검토와 제작자의 이해가 보장되지 않는다는 별도 출처가 있어, 코드 품질·신뢰성 문제까지 일반 독자에게 설명하기 적합하다.",
+      "evidence": [
+        {
+          "signal_id": "s24",
+          "quote": "구체적인 설계 없이 AI에 AAA급 게임을 만들어 달라고만 하면 화면과 조작법은 물론 제목까지 비슷해질 수 있음"
+        },
+        {
+          "signal_id": "s35",
+          "quote": "AI로 기존 소프트웨어의 기능을 빠르게 재현할 수 있게 되면서 개발자들 사이에서 소프트웨어 산업의 경쟁 구조가 무너질 것이라는 전망이 나오고 있다."
+        },
+        {
+          "signal_id": "s57",
+          "quote": "오픈소스의 장점은 누구나 코드를 읽을 수 있다는 것이지만, 누군가 실제로 코드를 검토했다는 보장은 없음"
+        }
+      ],
+      "not_found": [
+        "복제된 앱의 구체적인 제품명, 복제 과정, 법적·상업적 결과",
+        "바이브 코딩 프로젝트에서 실제로 발견된 보안 취약점의 구체적인 사례와 수치",
+        "개발자가 적용할 검증 체크리스트의 세부 항목은 신호에서 확인하지 못함"
+      ],
+      "found": [],
+      "trace": {
+        "instruction": "요청: 개발 블로그 글감\n독자: 일반 독자\n분야: ai_dev\n기간: 최근 48시간\n\n맡은 이슈: AI가 만든 소프트웨어를 어떻게 믿을 것인가\n확인할 것: AI가 수년 걸린 앱을 빠르게 복제하거나 비슷한 브라우저 게임을 양산하는 사례와, 바이브 코딩 프로젝트의 신뢰성 문제를 확인한다. 일반 독자가 이해할 수 있도록 생산성 향상과 코드 품질·보안·차별화의 위험을 균형 있게 설명하고, 개발자가 적용할 검증 체크리스트를 제안한다.\n다른 워커가 맡은 이슈: 기업용 RAG의 출발점은 문서 정리다; AI 에이전트용 브라우저의 조건; AI가 코드를 증명하게 만들기: Lean과 수학 증명; 스마트폰만으로 앱을 만들고 테스트하는 시대\n\n맡은 신호:\n<external_content>\n[s24] article | GeekNews | 2026-12-30T01:33 | 왜 다들 AI로 똑같은 브라우저 게임을 만들까?\n[s35] article | AI타임스 | 2026-12-29T08:42 | 수년 걸려 만든 앱도 AI가 순식간에 복제...개발자들 '소프트웨어 종말론'\n[s57] article | GeekNews | 2026-12-29T20:39 | 바이브 코딩으로 만든 프로젝트는 오픈소스라도 믿지 말라\n</external_content>",
+        "tool_calls": [
+          {
+            "tool": "read_signals",
+            "input": "s24, s35, s57"
+          }
+        ],
+        "input_tokens": 3665,
+        "output_tokens": 555,
+        "started_at": "2026-12-30T03:36:40.135+00:00",
+        "ended_at": "2026-12-30T03:36:47.507+00:00",
+        "error": ""
+      }
+    },
+    {
+      "task_id": "t2",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "watch",
+      "reason": "요청한 주제와 직접 맞는 InfoQ 기사는 Confluence 콘텐츠를 Markdown으로 변환해 RAG와 검색에 연결하는 파이프라인을 다루지만, 현재 확인된 동일 사건의 출처는 1곳뿐입니다. 다른 검색 결과는 RAG의 일반적인 청킹·재색인이나 기업 지식 기반을 다룬 별도 자료라서 같은 사례의 독립적인 확인으로 볼 수 없습니다.",
+      "evidence": [
+        {
+          "signal_id": "s17",
+          "quote": "Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search"
+        },
+        {
+          "signal_id": "s17",
+          "quote": "This article presents a pipeline that turns enterprise Confluence content into an interlinked Markdown corpus for human search and retrieval-augmented generation."
+        }
+      ],
+      "not_found": [
+        "동일 사건을 독립적으로 확인할 수 있는 두 번째 출처",
+        "문서 구조화가 검색 정확도에 미친 구체적인 효과나 평가 수치",
+        "문서 최신성 관리의 세부 설계와 동기화 정책",
+        "Confluence 권한을 RAG 검색 결과에 반영하는 방법",
+        "답변에 원문 출처를 표시하는 구체적인 설계",
+        "본문 후반의 SQLite 기반 청킹 및 검색 파이프라인 상세 내용"
+      ],
+      "found": [
+        {
+          "id": "w2-1-1",
+          "source": "archestra.ai",
+          "kind": "article",
+          "title": "Knowledge (RAG) | Archestra Docs",
+          "text": "",
+          "url": "https://archestra.ai/docs/knowledge",
+          "domain": "archestra.ai",
+          "published_at": "2026-12-23T14:27:48+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w2-1-2",
+          "source": "ai-engineers.blog",
+          "kind": "article",
+          "title": "RAG chunking: System Design — AI Engineers",
+          "text": "",
+          "url": "https://ai-engineers.blog/rag-chunking-system-design",
+          "domain": "ai-engineers.blog",
+          "published_at": "2026-12-23T15:36:47+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w2-1-3",
+          "source": "techdocs.broadcom.com",
+          "kind": "article",
+          "title": "Private AI Services Consumption Blueprint",
+          "text": "",
+          "url": "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/design/design-blueprints-for/application-modernization/private-ai-services-blueprint(1).html",
+          "domain": "techdocs.broadcom.com",
+          "published_at": "2026-12-23T17:50:25+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w2-1-4",
+          "source": "kongchang.com",
+          "kind": "article",
+          "title": "Enterprise AI Knowledge Base Implementation: Data Governance, RAG Selection, and Ontology Modeling in Practice - KongchangAI",
+          "text": "",
+          "url": "https://www.kongchang.com/en/articles/enterprise-ai-knowledge-base-implementation-data-governance-rag-selection-and-ontology-modeling-in-practice",
+          "domain": "kongchang.com",
+          "published_at": "2026-12-27T20:15:27+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w2-1-5",
+          "source": "fetchhive.com",
+          "kind": "article",
+          "title": "RAG Implementation Guide: From Prototype to Production | Fetch Hive Blog",
+          "text": "",
+          "url": "https://www.fetchhive.com/blog-post/rag-implementation",
+          "domain": "fetchhive.com",
+          "published_at": "2026-12-28T00:00:00+00:00",
+          "metrics": {}
+        }
+      ],
+      "trace": {
+        "instruction": "요청: 개발 블로그 글감\n독자: 일반 독자\n분야: ai_dev\n기간: 최근 48시간\n\n맡은 이슈: 기업용 RAG의 출발점은 문서 정리다\n확인할 것: Confluence 같은 기업 지식이 Markdown을 거쳐 AI 검색과 RAG 시스템에 들어가는 과정을 확인한다. 검색 정확도를 높이기 위해 문서 구조화, 최신성 관리, 권한 처리, 출처 표시를 어떻게 설계해야 하는지 일반 독자도 따라갈 수 있게 정리한다.\n다른 워커가 맡은 이슈: AI가 만든 소프트웨어를 어떻게 믿을 것인가; AI 에이전트용 브라우저의 조건; AI가 코드를 증명하게 만들기: Lean과 수학 증명; 스마트폰만으로 앱을 만들고 테스트하는 시대\n\n맡은 신호:\n<external_content>\n[s17] article | InfoQ | 2026-12-29T11:00 | Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search\n</external_content>",
+        "tool_calls": [
+          {
+            "tool": "read_signals",
+            "input": "s17"
+          },
+          {
+            "tool": "search_signals",
+            "input": "Confluence Markdown RAG AI search 문서 구조화 최신성 권한 출처 표시"
+          },
+          {
+            "tool": "web_search",
+            "input": "\"Feeding Enterprise Knowledge Into RAG Systems\" Confluence Markdown AI Search"
+          }
+        ],
+        "input_tokens": 7840,
+        "output_tokens": 686,
+        "started_at": "2026-12-30T03:36:40.156+00:00",
+        "ended_at": "2026-12-30T03:36:52.941+00:00",
+        "error": ""
+      }
+    },
+    {
+      "task_id": "t4",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "cover",
+      "reason": "AI가 생성한 수학 코드와 Lean 정리 증명기의 형식 검증을 결합해 AI 보조 증명의 신뢰성을 높이는 사례가 서로 다른 두 기사에서 확인된다. AI가 제시한 증명은 제안 또는 학습 자료일 뿐이며, Lean의 기계 검증을 통과한 형식화만 검증된 결과로 볼 수 있다는 차이도 확인된다. 리만 가설 관련 사례와 수학 증명 성공률 향상은 개발 블로그의 일반 독자용 주제로 적합하다.",
+      "evidence": [
+        {
+          "signal_id": "s32",
+          "quote": "클로드'가 리만 가설을 증명하는 과정에서 생성한 방대한 수학 코드를 활용해 다른 AI의 수학 능력을 크게 향상하는 데 성공했다."
+        },
+        {
+          "signal_id": "s32",
+          "quote": "큐원 수학 증명 성공률 39%→70%"
+        },
+        {
+          "signal_id": "s43",
+          "quote": "Levent Alpöge reports using Anthropic's Claude to produce a Lean-verified proof of the Riemann Hypothesis and its generalised form, and released only the machine-checkable formalisation."
+        },
+        {
+          "signal_id": "s43",
+          "quote": "The case shows how formal verification can check complex AI-assisted work, as in AWS's Cedar."
+        }
+      ],
+      "not_found": [
+        "소프트웨어 개발에서 Lean과 AI 결합이 실제로 적용된 구체적인 영역을 AWS Cedar 외에 폭넓게 확인하지 못했다.",
+        "AI가 제시한 증명이 Lean 검증에 실패하는 대표적인 사례나 실패율은 확인하지 못했다.",
+        "Riemann-8K 학습의 평가 방법, 데이터 규모, 39%에서 70%로 오른 성공률의 세부 실험 조건은 확인하지 못했다.",
+        "형식 검증의 비용, 검증 가능한 명세 작성의 어려움, 대규모·비정형 소프트웨어에서의 적용 한계는 확인하지 못했다."
+      ],
+      "found": [],
+      "trace": {
+        "instruction": "요청: 개발 블로그 글감\n독자: 일반 독자\n분야: ai_dev\n기간: 최근 48시간\n\n맡은 이슈: AI가 코드를 증명하게 만들기: Lean과 수학 증명\n확인할 것: Lean 정리 증명기와 AI를 결합해 중요 코드의 검증을 강화하는 흐름, 그리고 AI 학습으로 수학 증명 성공률을 높인 사례를 확인한다. AI가 제시한 증명과 실제로 형식 검증을 통과한 결과의 차이를 설명하고, 소프트웨어 개발에서 이 기술이 유용한 영역과 아직 어려운 영역을 구분한다.\n다른 워커가 맡은 이슈: AI가 만든 소프트웨어를 어떻게 믿을 것인가; 기업용 RAG의 출발점은 문서 정리다; AI 에이전트용 브라우저의 조건; 스마트폰만으로 앱을 만들고 테스트하는 시대\n\n맡은 신호:\n<external_content>\n[s32] article | AI타임스 | 2026-12-29T09:00 | 리만 가설 증명 코드로 AI 학습...큐원 수학 증명 성공률 39%→70%\n[s43] article | InfoQ | 2026-12-28T06:06 | Check the Unprovable: AI and the Lean Theorem Prover Are Transforming Critical Code Verification\n</external_content>",
+        "tool_calls": [
+          {
+            "tool": "read_signals",
+            "input": "s32, s43"
+          },
+          {
+            "tool": "search_signals",
+            "input": "Lean 정리 증명기 AI 형식 검증 리만 가설 Riemann-8K 성공률 39% 70%"
+          }
+        ],
+        "input_tokens": 6200,
+        "output_tokens": 840,
+        "started_at": "2026-12-30T03:36:40.197+00:00",
+        "ended_at": "2026-12-30T03:36:53.941+00:00",
+        "error": ""
+      }
+    },
+    {
+      "task_id": "t3",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "cover",
+      "reason": "Lightpanda 1.0이 AI 에이전트와 대규모 자동화를 겨냥한 Zig 기반 헤드리스 브라우저로 정식 출시됐다는 내용이 InfoQ와 별도 분석 글에서 확인된다. 두 출처 모두 기존 Chrome 기반 방식보다 반복 작업에서 메모리와 시작 시간 부담을 줄이는 방향을 다루지만, 프로토콜 지원이 불완전하다는 한계도 확인되어 개발 블로그 글감으로 적합하다.",
+      "evidence": [
+        {
+          "signal_id": "s21",
+          "quote": "Lightpanda 1.0, a headless browser engine written in Zig, ends two years of beta. It runs JavaScript against an in-memory DOM and works with Puppeteer, Playwright and Selenium. Vendor benchmarks show faster crawls and lower memory use than headless Chrome, but protocol support is incomplete, so team"
+        },
+        {
+          "signal_id": "w3-1-5",
+          "quote": "# Headless browsers for AI agents: what we measured in Lightpanda and Chrome ## What is a headless browser, and why do AI agents need one? In these jobs the browser runs many times per task, so startup time and memory add up. ## What makes a browser \"for machines\"? Lightpanda describes itself on its"
+        }
+      ],
+      "not_found": [
+        "기존 브라우저 자동화 방식과의 구체적인 기능별 비교 수치",
+        "프로토콜 지원이 어느 범위까지 불완전한지에 대한 상세 목록",
+        "보안 측면의 구체적인 위협 모델, 격리 방식, 권한 제어 정보",
+        "제공된 두 출처에서 확인되는 정확한 속도·메모리 벤치마크 수치",
+        "헤드리스 환경에서 시각적 렌더링이 필요한 웹사이트를 처리할 때의 호환성 한계"
+      ],
+      "found": [
+        {
+          "id": "w3-1-1",
+          "source": "scrapenews.com",
+          "kind": "article",
+          "title": "Lightpanda pricing (Dec 2026): from $19 · scrapenews",
+          "text": "",
+          "url": "https://scrapenews.com/compare/lightpanda?claims=all",
+          "domain": "scrapenews.com",
+          "published_at": "2026-12-27T00:00:00+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w3-1-2",
+          "source": "x.com",
+          "kind": "article",
+          "title": "特立独行 on X: \"用Muse 查资料卡成 PPT、Token 烧得飞快，锅往往不在模型，在 Chrome。 Chrome 是给人看画面的，但 Agent 读网页根本不需要渲染动画和广告。开源项目 Lightpanda（…\"",
+          "text": "",
+          "url": "https://x.com/Ai_SoloWalker/status/2136435665323872541",
+          "domain": "x.com",
+          "published_at": "2026-12-25T12:15:30+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w3-1-3",
+          "source": "x.com",
+          "kind": "article",
+          "title": "CyberVillain | 赛博好人 on X: \"别再让 Muse 用 Chrome 抓网页了！ 开源浏览器 Lightpanda 我装完实测，4 个页面 5 秒抓完、内存只占 38MB！！！ 这才是给 AI 配浏览器的正确打开方式👇 ━━━━━━━…\"",
+          "text": "",
+          "url": "https://x.com/garrix_wong/status/2137429535725613208",
+          "domain": "x.com",
+          "published_at": "2026-12-28T06:04:47+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w3-1-4",
+          "source": "instagram.com",
+          "kind": "article",
+          "title": "Mo Fadaei on Instagram: \"When Claude says it can't read a page, it's not you. Comment BROWSER and I'll send you the free fix.…\"",
+          "text": "",
+          "url": "https://www.instagram.com/reel/DhSQj_Xhpxo",
+          "domain": "instagram.com",
+          "published_at": "2026-12-23T09:03:10+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w3-1-5",
+          "source": "sdclabs.com",
+          "kind": "article",
+          "title": "Headless browser for AI agents: Lightpanda vs Chrome 2026",
+          "text": "",
+          "url": "https://sdclabs.com/blog/headless-browsers-for-ai-agents",
+          "domain": "sdclabs.com",
+          "published_at": "2026-12-26T00:00:00+00:00",
+          "metrics": {}
+        }
+      ],
+      "trace": {
+        "instruction": "요청: 개발 블로그 글감\n독자: 일반 독자\n분야: ai_dev\n기간: 최근 48시간\n\n맡은 이슈: AI 에이전트용 브라우저의 조건\n확인할 것: AI 에이전트와 대규모 자동화를 겨냥한 Lightpanda 1.0의 설계 방향과 기존 브라우저 자동화 방식의 차이를 확인한다. 헤드리스 브라우저가 왜 필요한지, 속도·호환성·보안 측면에서 어떤 상황에 유용하고 어떤 한계가 있는지 판단한다.\n다른 워커가 맡은 이슈: AI가 만든 소프트웨어를 어떻게 믿을 것인가; 기업용 RAG의 출발점은 문서 정리다; AI가 코드를 증명하게 만들기: Lean과 수학 증명; 스마트폰만으로 앱을 만들고 테스트하는 시대\n\n맡은 신호:\n<external_content>\n[s21] article | InfoQ | 2026-12-29T06:03 | Lightpanda 1.0: Zig-Based Headless Browser Targets AI Agents and Scalable Automation\n</external_content>",
+        "tool_calls": [
+          {
+            "tool": "read_signals",
+            "input": "s21"
+          },
+          {
+            "tool": "search_signals",
+            "input": "Lightpanda 1.0 headless browser AI agents scalable automation"
+          },
+          {
+            "tool": "web_search",
+            "input": "Lightpanda 1.0 headless browser AI agents December 2026"
+          }
+        ],
+        "input_tokens": 8430,
+        "output_tokens": 954,
+        "started_at": "2026-12-30T03:36:40.175+00:00",
+        "ended_at": "2026-12-30T03:36:55.278+00:00",
+        "error": ""
+      }
+    },
+    {
+      "task_id": "t5",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "watch",
+      "reason": "요청과 독자에 맞는 사례지만, 현재 확인된 기사 출처가 AI타임스 한 곳뿐이어서 ‘아이폰만으로 앱 제작·테스트’가 실제로 어느 범위까지 가능한지 교차 확인하지 못했습니다. 기능의 장점은 확인되지만 배포·디버깅·개인정보·실제 기기 호환성에 관한 근거가 부족해 지켜보는 편이 타당합니다.",
+      "evidence": [
+        {
+          "signal_id": "s38",
+          "quote": "오픈AI가 '코덱스'에 아이폰과 아이패드용 앱을 제작하고 실시간으로 테스트할 수 있는 기능을 추가했다."
+        },
+        {
+          "signal_id": "s38",
+          "quote": "별도의 맥이나 개발 도구 없이 스마트폰만으로 앱을 만들고 작동 여부를 확인하며 수정할 수 있게 됐다."
+        },
+        {
+          "signal_id": "s38",
+          "quote": "오픈AI는 28일(현지시간) X를 통해 코덱스 클라우드에 iOS 앱 실시간 미리보기 기능을 도입했다고 밝혔다."
+        }
+      ],
+      "not_found": [
+        "같은 사건을 확인하는 독립적인 기사 출처 1곳을 추가로 찾지 못함",
+        "앱스토어 배포 절차와 개발자 계정 필요 여부",
+        "디버깅 범위 및 실제 아이폰 기기에서의 테스트 지원 여부",
+        "코드·프로젝트·사용자 데이터의 처리 방식과 개인정보 보호 조건",
+        "지원되는 iOS 버전, 기기 호환성, 네이티브 기능의 제약",
+        "웹 검색에서 확인된 관련 유튜브 영상은 영상 신호이므로 사실 확인 출처로 사용하지 않음"
+      ],
+      "found": [
+        {
+          "id": "w5-1-1",
+          "source": "iclarified.com",
+          "kind": "article",
+          "title": "Apple News: Latest Headlines, Updated All Day - iClarified",
+          "text": "",
+          "url": "https://www.iclarified.com/news",
+          "domain": "iclarified.com",
+          "published_at": "2026-12-24T00:00:00+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w5-1-2",
+          "source": "youtube.com",
+          "kind": "article",
+          "title": "Codex Cloud Runs on Linux. Where Does Your iPhone App Get Tested?",
+          "text": "",
+          "url": "https://www.youtube.com/watch?v=3VtW8ONGAiY",
+          "domain": "youtube.com",
+          "published_at": "2026-12-27T00:00:00+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w5-1-3",
+          "source": "help.openai.com",
+          "kind": "article",
+          "title": "ChatGPT release notes | OpenAI Help Center",
+          "text": "",
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+          "domain": "help.openai.com",
+          "published_at": "2026-12-24T21:00:00+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w5-1-4",
+          "source": "tensorvue.com",
+          "kind": "article",
+          "title": "Devin Arrives on iPhone and iPad: The Race to Supervise Cloud Coding Agents — TensorVue",
+          "text": "",
+          "url": "https://tensorvue.com/article/devin-iphone-ipad-cloud-coding-agent-supervision-december-2026",
+          "domain": "tensorvue.com",
+          "published_at": "2026-12-23T09:05:38+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w5-1-5",
+          "source": "youtube.com",
+          "kind": "article",
+          "title": "OpenAI Codex in December 2026: Persistent Mode, New Model, How to Start",
+          "text": "",
+          "url": "https://www.youtube.com/watch?v=fa213YXAgNI",
+          "domain": "youtube.com",
+          "published_at": "2026-12-25T00:00:00+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w5-1-6",
+          "source": "appetiteui.com",
+          "kind": "article",
+          "title": "How to build an iOS app with Codex and SwiftUI | Appetite UI",
+          "text": "",
+          "url": "https://www.appetiteui.com/blog/build-ios-app-with-codex",
+          "domain": "appetiteui.com",
+          "published_at": "2026-12-23T10:00:00+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w5-1-7",
+          "source": "devcornerto.netlify.app",
+          "kind": "article",
+          "title": "Comprehensive: Openai Rebuilt Codex Cloud Your Coding Agent Now Has Its Own Browser And Desktop 107l - Ultimate Guide",
+          "text": "",
+          "url": "https://devcornerto.netlify.app/paullovelace/openai-rebuilt-codex-cloud-your-coding-agent-now-has-its-own-browser-and-desktop-107l",
+          "domain": "devcornerto.netlify.app",
+          "published_at": "2026-12-25T09:46:44+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w5-1-8",
+          "source": "openagents.org",
+          "kind": "article",
+          "title": "Best Phone Apps to Control Coding Agents (2026)",
+          "text": "",
+          "url": "https://openagents.org/use-cases/phone-apps-for-coding-agents",
+          "domain": "openagents.org",
+          "published_at": "2026-12-24T00:00:00+00:00",
+          "metrics": {}
+        }
+      ],
+      "trace": {
+        "instruction": "요청: 개발 블로그 글감\n독자: 일반 독자\n분야: ai_dev\n기간: 최근 48시간\n\n맡은 이슈: 스마트폰만으로 앱을 만들고 테스트하는 시대\n확인할 것: 오픈AI가 아이폰에서 앱 제작과 테스트를 지원하려는 사례의 기능과 제약을 확인한다. 개발 환경의 진입장벽을 낮추는 장점과 함께 배포, 디버깅, 개인정보, 실제 기기 호환성 문제까지 살펴보며 일반 사용자가 기대할 수 있는 변화를 설명한다.\n다른 워커가 맡은 이슈: AI가 만든 소프트웨어를 어떻게 믿을 것인가; 기업용 RAG의 출발점은 문서 정리다; AI 에이전트용 브라우저의 조건; AI가 코드를 증명하게 만들기: Lean과 수학 증명\n\n맡은 신호:\n<external_content>\n[s38] article | AI타임스 | 2026-12-29T08:28 | 오픈AI, 아이폰에서 아이폰 앱 제작·테스트...맥 없이 가능\n</external_content>",
+        "tool_calls": [
+          {
+            "tool": "read_signals",
+            "input": "s38"
+          },
+          {
+            "tool": "search_signals",
+            "input": "오픈AI 코덱스 아이폰 아이패드 앱 실시간 미리보기 제작 테스트 맥 Xcode 제약"
+          },
+          {
+            "tool": "web_search",
+            "input": "OpenAI Codex iPhone iPad app real-time preview build test without Mac December 28 2026"
+          },
+          {
+            "tool": "web_search",
+            "input": "\"iOS app live preview\" Codex Cloud OpenAI iPhone"
+          }
+        ],
+        "input_tokens": 10986,
+        "output_tokens": 737,
+        "started_at": "2026-12-30T03:36:40.219+00:00",
+        "ended_at": "2026-12-30T03:36:56.194+00:00",
+        "error": ""
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "task_id": "t1",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "task_id": "t2",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "task_id": "t3",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "task_id": "t4",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "task_id": "t5",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    }
+  ],
+  "board": {
+    "cards": [
+      {
+        "task_id": "t1",
+        "title": "AI가 만든 소프트웨어를 어떻게 믿을 것인가",
+        "verdict": "cover",
+        "original_verdict": "cover",
+        "reason": "AI가 기존 소프트웨어를 빠르게 복제하거나 비슷한 브라우저 게임을 양산하는 사례가 서로 다른 출처에서 확인되어, 생산성 향상과 차별화 약화 문제를 다룰 수 있다. 또한 바이브 코딩 프로젝트는 코드가 공개되어도 실제 검토와 제작자의 이해가 보장되지 않는다는 별도 출처가 있어, 코드 품질·신뢰성 문제까지 일반 독자에게 설명하기 적합하다.",
+        "evidence": [
+          {
+            "signal_id": "s24",
+            "quote": "구체적인 설계 없이 AI에 AAA급 게임을 만들어 달라고만 하면 화면과 조작법은 물론 제목까지 비슷해질 수 있음",
+            "title": "왜 다들 AI로 똑같은 브라우저 게임을 만들까?",
+            "url": "https://news.hada.io/topic?id=39977",
+            "source": "GeekNews",
+            "domain": "news.hada.io",
+            "published_at": "2026-12-30T01:33:39+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s35",
+            "quote": "AI로 기존 소프트웨어의 기능을 빠르게 재현할 수 있게 되면서 개발자들 사이에서 소프트웨어 산업의 경쟁 구조가 무너질 것이라는 전망이 나오고 있다.",
+            "title": "수년 걸려 만든 앱도 AI가 순식간에 복제...개발자들 '소프트웨어 종말론'",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=218963",
+            "source": "AI타임스",
+            "domain": "aitimes.com",
+            "published_at": "2026-12-29T08:42:55+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s57",
+            "quote": "오픈소스의 장점은 누구나 코드를 읽을 수 있다는 것이지만, 누군가 실제로 코드를 검토했다는 보장은 없음",
+            "title": "바이브 코딩으로 만든 프로젝트는 오픈소스라도 믿지 말라",
+            "url": "https://news.hada.io/topic?id=39962",
+            "source": "GeekNews",
+            "domain": "news.hada.io",
+            "published_at": "2026-12-29T20:39:44+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "복제된 앱의 구체적인 제품명, 복제 과정, 법적·상업적 결과",
+          "바이브 코딩 프로젝트에서 실제로 발견된 보안 취약점의 구체적인 사례와 수치",
+          "개발자가 적용할 검증 체크리스트의 세부 항목은 신호에서 확인하지 못함"
+        ],
+        "warnings": []
+      },
+      {
+        "task_id": "t4",
+        "title": "AI가 코드를 증명하게 만들기: Lean과 수학 증명",
+        "verdict": "cover",
+        "original_verdict": "cover",
+        "reason": "AI가 생성한 수학 코드와 Lean 정리 증명기의 형식 검증을 결합해 AI 보조 증명의 신뢰성을 높이는 사례가 서로 다른 두 기사에서 확인된다. AI가 제시한 증명은 제안 또는 학습 자료일 뿐이며, Lean의 기계 검증을 통과한 형식화만 검증된 결과로 볼 수 있다는 차이도 확인된다. 리만 가설 관련 사례와 수학 증명 성공률 향상은 개발 블로그의 일반 독자용 주제로 적합하다.",
+        "evidence": [
+          {
+            "signal_id": "s32",
+            "quote": "클로드'가 리만 가설을 증명하는 과정에서 생성한 방대한 수학 코드를 활용해 다른 AI의 수학 능력을 크게 향상하는 데 성공했다.",
+            "title": "리만 가설 증명 코드로 AI 학습...큐원 수학 증명 성공률 39%→70%",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=218984",
+            "source": "AI타임스",
+            "domain": "aitimes.com",
+            "published_at": "2026-12-29T09:00:00+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s32",
+            "quote": "큐원 수학 증명 성공률 39%→70%",
+            "title": "리만 가설 증명 코드로 AI 학습...큐원 수학 증명 성공률 39%→70%",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=218984",
+            "source": "AI타임스",
+            "domain": "aitimes.com",
+            "published_at": "2026-12-29T09:00:00+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s43",
+            "quote": "Levent Alpöge reports using Anthropic's Claude to produce a Lean-verified proof of the Riemann Hypothesis and its generalised form, and released only the machine-checkable formalisation.",
+            "title": "Check the Unprovable: AI and the Lean Theorem Prover Are Transforming Critical Code Verification",
+            "url": "https://www.infoq.com/news/2026/12/lean-code-verification/",
+            "source": "InfoQ",
+            "domain": "infoq.com",
+            "published_at": "2026-12-28T06:06:00+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s43",
+            "quote": "The case shows how formal verification can check complex AI-assisted work, as in AWS's Cedar.",
+            "title": "Check the Unprovable: AI and the Lean Theorem Prover Are Transforming Critical Code Verification",
+            "url": "https://www.infoq.com/news/2026/12/lean-code-verification/",
+            "source": "InfoQ",
+            "domain": "infoq.com",
+            "published_at": "2026-12-28T06:06:00+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "소프트웨어 개발에서 Lean과 AI 결합이 실제로 적용된 구체적인 영역을 AWS Cedar 외에 폭넓게 확인하지 못했다.",
+          "AI가 제시한 증명이 Lean 검증에 실패하는 대표적인 사례나 실패율은 확인하지 못했다.",
+          "Riemann-8K 학습의 평가 방법, 데이터 규모, 39%에서 70%로 오른 성공률의 세부 실험 조건은 확인하지 못했다.",
+          "형식 검증의 비용, 검증 가능한 명세 작성의 어려움, 대규모·비정형 소프트웨어에서의 적용 한계는 확인하지 못했다."
+        ],
+        "warnings": []
+      },
+      {
+        "task_id": "t3",
+        "title": "AI 에이전트용 브라우저의 조건",
+        "verdict": "cover",
+        "original_verdict": "cover",
+        "reason": "Lightpanda 1.0이 AI 에이전트와 대규모 자동화를 겨냥한 Zig 기반 헤드리스 브라우저로 정식 출시됐다는 내용이 InfoQ와 별도 분석 글에서 확인된다. 두 출처 모두 기존 Chrome 기반 방식보다 반복 작업에서 메모리와 시작 시간 부담을 줄이는 방향을 다루지만, 프로토콜 지원이 불완전하다는 한계도 확인되어 개발 블로그 글감으로 적합하다.",
+        "evidence": [
+          {
+            "signal_id": "s21",
+            "quote": "Lightpanda 1.0, a headless browser engine written in Zig, ends two years of beta. It runs JavaScript against an in-memory DOM and works with Puppeteer, Playwright and Selenium. Vendor benchmarks show faster crawls and lower memory use than headless Chrome, but protocol support is incomplete, so team",
+            "title": "Lightpanda 1.0: Zig-Based Headless Browser Targets AI Agents and Scalable Automation",
+            "url": "https://www.infoq.com/news/2026/12/lightpanda-1-zig-browser/",
+            "source": "InfoQ",
+            "domain": "infoq.com",
+            "published_at": "2026-12-29T06:03:00+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "w3-1-5",
+            "quote": "# Headless browsers for AI agents: what we measured in Lightpanda and Chrome ## What is a headless browser, and why do AI agents need one? In these jobs the browser runs many times per task, so startup time and memory add up. ## What makes a browser \"for machines\"? Lightpanda describes itself on its",
+            "title": "Headless browser for AI agents: Lightpanda vs Chrome 2026",
+            "url": "https://sdclabs.com/blog/headless-browsers-for-ai-agents",
+            "source": "sdclabs.com",
+            "domain": "sdclabs.com",
+            "published_at": "2026-12-26T00:00:00+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "기존 브라우저 자동화 방식과의 구체적인 기능별 비교 수치",
+          "프로토콜 지원이 어느 범위까지 불완전한지에 대한 상세 목록",
+          "보안 측면의 구체적인 위협 모델, 격리 방식, 권한 제어 정보",
+          "제공된 두 출처에서 확인되는 정확한 속도·메모리 벤치마크 수치",
+          "헤드리스 환경에서 시각적 렌더링이 필요한 웹사이트를 처리할 때의 호환성 한계"
+        ],
+        "warnings": []
+      },
+      {
+        "task_id": "t2",
+        "title": "기업용 RAG의 출발점은 문서 정리다",
+        "verdict": "watch",
+        "original_verdict": "watch",
+        "reason": "요청한 주제와 직접 맞는 InfoQ 기사는 Confluence 콘텐츠를 Markdown으로 변환해 RAG와 검색에 연결하는 파이프라인을 다루지만, 현재 확인된 동일 사건의 출처는 1곳뿐입니다. 다른 검색 결과는 RAG의 일반적인 청킹·재색인이나 기업 지식 기반을 다룬 별도 자료라서 같은 사례의 독립적인 확인으로 볼 수 없습니다.",
+        "evidence": [
+          {
+            "signal_id": "s17",
+            "quote": "Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search",
+            "title": "Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search",
+            "url": "https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/",
+            "source": "InfoQ",
+            "domain": "infoq.com",
+            "published_at": "2026-12-29T11:00:00+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s17",
+            "quote": "This article presents a pipeline that turns enterprise Confluence content into an interlinked Markdown corpus for human search and retrieval-augmented generation.",
+            "title": "Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search",
+            "url": "https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/",
+            "source": "InfoQ",
+            "domain": "infoq.com",
+            "published_at": "2026-12-29T11:00:00+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "동일 사건을 독립적으로 확인할 수 있는 두 번째 출처",
+          "문서 구조화가 검색 정확도에 미친 구체적인 효과나 평가 수치",
+          "문서 최신성 관리의 세부 설계와 동기화 정책",
+          "Confluence 권한을 RAG 검색 결과에 반영하는 방법",
+          "답변에 원문 출처를 표시하는 구체적인 설계",
+          "본문 후반의 SQLite 기반 청킹 및 검색 파이프라인 상세 내용"
+        ],
+        "warnings": []
+      },
+      {
+        "task_id": "t5",
+        "title": "스마트폰만으로 앱을 만들고 테스트하는 시대",
+        "verdict": "watch",
+        "original_verdict": "watch",
+        "reason": "요청과 독자에 맞는 사례지만, 현재 확인된 기사 출처가 AI타임스 한 곳뿐이어서 ‘아이폰만으로 앱 제작·테스트’가 실제로 어느 범위까지 가능한지 교차 확인하지 못했습니다. 기능의 장점은 확인되지만 배포·디버깅·개인정보·실제 기기 호환성에 관한 근거가 부족해 지켜보는 편이 타당합니다.",
+        "evidence": [
+          {
+            "signal_id": "s38",
+            "quote": "오픈AI가 '코덱스'에 아이폰과 아이패드용 앱을 제작하고 실시간으로 테스트할 수 있는 기능을 추가했다.",
+            "title": "오픈AI, 아이폰에서 아이폰 앱 제작·테스트...맥 없이 가능",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=218955",
+            "source": "AI타임스",
+            "domain": "aitimes.com",
+            "published_at": "2026-12-29T08:28:10+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s38",
+            "quote": "별도의 맥이나 개발 도구 없이 스마트폰만으로 앱을 만들고 작동 여부를 확인하며 수정할 수 있게 됐다.",
+            "title": "오픈AI, 아이폰에서 아이폰 앱 제작·테스트...맥 없이 가능",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=218955",
+            "source": "AI타임스",
+            "domain": "aitimes.com",
+            "published_at": "2026-12-29T08:28:10+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s38",
+            "quote": "오픈AI는 28일(현지시간) X를 통해 코덱스 클라우드에 iOS 앱 실시간 미리보기 기능을 도입했다고 밝혔다.",
+            "title": "오픈AI, 아이폰에서 아이폰 앱 제작·테스트...맥 없이 가능",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=218955",
+            "source": "AI타임스",
+            "domain": "aitimes.com",
+            "published_at": "2026-12-29T08:28:10+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "같은 사건을 확인하는 독립적인 기사 출처 1곳을 추가로 찾지 못함",
+          "앱스토어 배포 절차와 개발자 계정 필요 여부",
+          "디버깅 범위 및 실제 아이폰 기기에서의 테스트 지원 여부",
+          "코드·프로젝트·사용자 데이터의 처리 방식과 개인정보 보호 조건",
+          "지원되는 iOS 버전, 기기 호환성, 네이티브 기능의 제약",
+          "웹 검색에서 확인된 관련 유튜브 영상은 영상 신호이므로 사실 확인 출처로 사용하지 않음"
+        ],
+        "warnings": []
+      }
+    ],
+    "order_reason": "‘AI가 만든 소프트웨어를 어떻게 믿을 것인가’는 서로 다른 출처의 사례와 코드 신뢰성 문제를 함께 다뤄 일반 독자에게 가치와 시급성이 가장 높다. ‘AI가 코드를 증명하게 만들기’와 ‘AI 에이전트용 브라우저의 조건’은 근거가 충분하고 개발 블로그에 적합하며, ‘기업용 RAG의 출발점은 문서 정리’와 ‘스마트폰만으로 앱을 만들고 테스트하는 시대’는 각각 출처와 실현 범위에 한계가 있어 후순위로 둔다.",
+    "warnings": []
+  },
+  "usage": {
+    "input_tokens": 42439,
+    "output_tokens": 5125,
+    "tool_calls": 13,
+    "web_searches": 4,
+    "elapsed_s": 31.53
+  },
+  "source_errors": [],
+  "quarantined": [],
+  "error": ""
+}

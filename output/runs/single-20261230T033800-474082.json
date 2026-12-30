@@ -1,0 +1,30 @@
+{
+  "id": "single-20261230T033800-474082",
+  "mode": "single",
+  "status": "failed",
+  "stage": "done",
+  "created_at": "2026-12-30T03:38:00.965617+00:00",
+  "request": {
+    "query": "개발 블로그 글감",
+    "field": "ai_dev",
+    "hours": 48,
+    "audience": "일반 독자"
+  },
+  "model": "gpt-5.6-luna",
+  "snapshot_id": "snap-ai_dev-48h-20261230T031131",
+  "signal_count": 80,
+  "tasks": [],
+  "results": [],
+  "reviews": [],
+  "board": null,
+  "usage": {
+    "input_tokens": 13788,
+    "output_tokens": 527,
+    "tool_calls": 7,
+    "web_searches": 0,
+    "elapsed_s": 28.83
+  },
+  "source_errors": [],
+  "quarantined": [],
+  "error": "실행 중 오류가 났습니다(StructuredOutputValidationError)."
+}

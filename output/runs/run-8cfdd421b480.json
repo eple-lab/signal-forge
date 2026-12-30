@@ -1,0 +1,221 @@
+{
+  "id": "run-8cfdd421b480",
+  "mode": "team",
+  "status": "done",
+  "stage": "done",
+  "created_at": "2026-12-30T03:36:59.644+00:00",
+  "request": {
+    "query": "가장 중요한 이슈 하나만",
+    "field": "ai_dev",
+    "hours": 24,
+    "audience": "일반 독자"
+  },
+  "model": "gpt-5.6-luna",
+  "snapshot_id": "snap-ai_dev-24h-20261230T031131",
+  "signal_count": 68,
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "AI가 수년 걸린 소프트웨어를 단시간에 복제하는 현상과 개발자 영향",
+      "instruction": "AI가 장기간 개발한 게임·앱을 짧은 시간에 복제했다는 사례의 실제 범위와 재현 가능성을 확인하세요. 단순히 비슷한 결과물을 만든 것인지, 소스코드·디자인·기능을 실질적으로 복제한 것인지 구분하고 저작권·개발자 일자리·소프트웨어 산업에 미칠 영향을 일반 독자 관점에서 판단하세요.",
+      "signal_ids": [
+        "s5",
+        "s31"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "task_id": "t1",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "watch",
+      "reason": "AI가 짧은 시간에 장기간 개발된 게임·앱과 유사한 결과물을 만들었다는 사례와 업계 우려는 확인되지만, 사실을 뒷받침하는 기사 출처는 1곳뿐입니다. 특히 소스코드·디자인·기능이 실질적으로 복제됐는지, 동일한 방식으로 재현 가능한지는 확인되지 않아 저작권·일자리·산업 영향까지 일반화하기에는 이릅니다.",
+      "evidence": [
+        {
+          "signal_id": "s31",
+          "quote": "AI로 기존 소프트웨어의 기능을 빠르게 재현할 수 있게 되면서 개발자들 사이에서 소프트웨어 산업의 경쟁 구조가 무너질 것이라는 전망이 나오고 있다."
+        },
+        {
+          "signal_id": "s31",
+          "quote": "수년간 공들여 개발한 기능을 경쟁사가 단시간에 복제할 수 있게 된 만큼, 기술적 차별화만으로 경쟁력을 유지하기는 어렵다는 것이다."
+        },
+        {
+          "signal_id": "s5",
+          "quote": "누군가 8초짜리 게임 영상을 챗GPT에 넣고 비슷한 게임을 만들어 공짜로 뿌렸습니다."
+        },
+        {
+          "signal_id": "s5",
+          "quote": "베낀 게임은 트랙 3개짜리였고 지금은 내려갔습니다."
+        }
+      ],
+      "not_found": [
+        "게임 사례에서 원작의 소스코드가 복제됐는지 확인되지 않음",
+        "AI가 원작의 디자인·기능을 어느 수준까지 실질적으로 재현했는지에 대한 독립적인 검증이 없음",
+        "같은 입력과 도구로 누구나 동일한 결과를 얻을 수 있는지에 대한 재현성 검증이 없음",
+        "저작권 침해 여부, 개발자 일자리 감소 규모, 소프트웨어 산업 전반의 영향에 관한 법률·통계 자료가 없음",
+        "검색된 추가 자료는 해당 사건을 독립적으로 확인하는 출처가 아니었음"
+      ],
+      "found": [
+        {
+          "id": "w1-1-1",
+          "source": "cake.me",
+          "kind": "article",
+          "title": "SRE Jobs in Denver - Dec 2026 | Cake",
+          "text": "",
+          "url": "https://www.cake.me/jobs/SRE/in-Denver-Denver%20County-Colorado-United%20States",
+          "domain": "cake.me",
+          "published_at": "2026-12-30T00:00:00+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w1-1-2",
+          "source": "youtube.com",
+          "kind": "article",
+          "title": "AI Video Clipper App UI Design: 25 iOS Screens | React Native | Flutter | SwiftUI | Figma | Snip",
+          "text": "",
+          "url": "https://www.youtube.com/watch?v=dt9Fo84eLFQ",
+          "domain": "youtube.com",
+          "published_at": "2026-12-30T00:00:00+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w1-1-3",
+          "source": "youtube.com",
+          "kind": "article",
+          "title": "Why AI Projects Fail Even When The Systems Are Right • Andrew J. Turner • GOTO Copenhagen 2026",
+          "text": "",
+          "url": "https://www.youtube.com/watch?v=_2XsagxPhXA",
+          "domain": "youtube.com",
+          "published_at": "2026-12-30T00:00:00+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w1-1-4",
+          "source": "youtube.com",
+          "kind": "article",
+          "title": "I Tried Mind Tricks on ChatGPT, Claude and Gemini (It Worked)",
+          "text": "",
+          "url": "https://www.youtube.com/watch?v=A_5ivIb5OsE",
+          "domain": "youtube.com",
+          "published_at": "2026-12-30T00:00:00+00:00",
+          "metrics": {}
+        },
+        {
+          "id": "w1-1-5",
+          "source": "youtube.com",
+          "kind": "article",
+          "title": "Hermes Agent from Scratch on VPS: Beginner's Tutorial (Updated 2027)",
+          "text": "",
+          "url": "https://www.youtube.com/watch?v=zdpcshH7XxM",
+          "domain": "youtube.com",
+          "published_at": "2026-12-30T00:00:00+00:00",
+          "metrics": {}
+        }
+      ],
+      "trace": {
+        "instruction": "요청: 가장 중요한 이슈 하나만\n독자: 일반 독자\n분야: ai_dev\n기간: 최근 24시간\n\n맡은 이슈: AI가 수년 걸린 소프트웨어를 단시간에 복제하는 현상과 개발자 영향\n확인할 것: AI가 장기간 개발한 게임·앱을 짧은 시간에 복제했다는 사례의 실제 범위와 재현 가능성을 확인하세요. 단순히 비슷한 결과물을 만든 것인지, 소스코드·디자인·기능을 실질적으로 복제한 것인지 구분하고 저작권·개발자 일자리·소프트웨어 산업에 미칠 영향을 일반 독자 관점에서 판단하세요.\n다른 워커가 맡은 이슈: 없음\n\n맡은 신호:\n<external_content>\n[s5] video | YouTube/언제나레벨업 | 2026-12-29T10:46 | views=1974 | 5년 만든 게임을 AI가 30분 만에 베꼈다, 그런데 반전 #AI게임\n[s31] article | AI타임스 | 2026-12-29T08:42 | 수년 걸려 만든 앱도 AI가 순식간에 복제...개발자들 '소프트웨어 종말론'\n</external_content>",
+        "tool_calls": [
+          {
+            "tool": "read_signals",
+            "input": "s5, s31"
+          },
+          {
+            "tool": "search_signals",
+            "input": "5년 30분 게임 복제 AI 스티브 트로튼-스미스 앱 복제"
+          },
+          {
+            "tool": "web_search",
+            "input": "AI 8초 게임 영상 20분 11달러 5년 개발 레이싱 게임 복제"
+          }
+        ],
+        "input_tokens": 9170,
+        "output_tokens": 826,
+        "started_at": "2026-12-30T03:37:03.273+00:00",
+        "ended_at": "2026-12-30T03:37:16.848+00:00",
+        "error": ""
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "task_id": "t1",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    }
+  ],
+  "board": {
+    "cards": [
+      {
+        "task_id": "t1",
+        "title": "AI가 수년 걸린 소프트웨어를 단시간에 복제하는 현상과 개발자 영향",
+        "verdict": "watch",
+        "original_verdict": "watch",
+        "reason": "AI가 짧은 시간에 장기간 개발된 게임·앱과 유사한 결과물을 만들었다는 사례와 업계 우려는 확인되지만, 사실을 뒷받침하는 기사 출처는 1곳뿐입니다. 특히 소스코드·디자인·기능이 실질적으로 복제됐는지, 동일한 방식으로 재현 가능한지는 확인되지 않아 저작권·일자리·산업 영향까지 일반화하기에는 이릅니다.",
+        "evidence": [
+          {
+            "signal_id": "s31",
+            "quote": "AI로 기존 소프트웨어의 기능을 빠르게 재현할 수 있게 되면서 개발자들 사이에서 소프트웨어 산업의 경쟁 구조가 무너질 것이라는 전망이 나오고 있다.",
+            "title": "수년 걸려 만든 앱도 AI가 순식간에 복제...개발자들 '소프트웨어 종말론'",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=218963",
+            "source": "AI타임스",
+            "domain": "aitimes.com",
+            "published_at": "2026-12-29T08:42:55+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s31",
+            "quote": "수년간 공들여 개발한 기능을 경쟁사가 단시간에 복제할 수 있게 된 만큼, 기술적 차별화만으로 경쟁력을 유지하기는 어렵다는 것이다.",
+            "title": "수년 걸려 만든 앱도 AI가 순식간에 복제...개발자들 '소프트웨어 종말론'",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=218963",
+            "source": "AI타임스",
+            "domain": "aitimes.com",
+            "published_at": "2026-12-29T08:42:55+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s5",
+            "quote": "누군가 8초짜리 게임 영상을 챗GPT에 넣고 비슷한 게임을 만들어 공짜로 뿌렸습니다.",
+            "title": "5년 만든 게임을 AI가 30분 만에 베꼈다, 그런데 반전 #AI게임",
+            "url": "https://www.youtube.com/watch?v=42p8CCno0ho",
+            "source": "YouTube/언제나레벨업",
+            "domain": "youtube.com",
+            "published_at": "2026-12-29T10:46:50+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s5",
+            "quote": "베낀 게임은 트랙 3개짜리였고 지금은 내려갔습니다.",
+            "title": "5년 만든 게임을 AI가 30분 만에 베꼈다, 그런데 반전 #AI게임",
+            "url": "https://www.youtube.com/watch?v=42p8CCno0ho",
+            "source": "YouTube/언제나레벨업",
+            "domain": "youtube.com",
+            "published_at": "2026-12-29T10:46:50+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "게임 사례에서 원작의 소스코드가 복제됐는지 확인되지 않음",
+          "AI가 원작의 디자인·기능을 어느 수준까지 실질적으로 재현했는지에 대한 독립적인 검증이 없음",
+          "같은 입력과 도구로 누구나 동일한 결과를 얻을 수 있는지에 대한 재현성 검증이 없음",
+          "저작권 침해 여부, 개발자 일자리 감소 규모, 소프트웨어 산업 전반의 영향에 관한 법률·통계 자료가 없음",
+          "검색된 추가 자료는 해당 사건을 독립적으로 확인하는 출처가 아니었음"
+        ],
+        "warnings": []
+      }
+    ],
+    "order_reason": "판정과 확인된 출처 수로 정한 기본 순서입니다.",
+    "warnings": []
+  },
+  "usage": {
+    "input_tokens": 12872,
+    "output_tokens": 1094,
+    "tool_calls": 3,
+    "web_searches": 1,
+    "elapsed_s": 17.22
+  },
+  "source_errors": [],
+  "quarantined": [],
+  "error": ""
+}

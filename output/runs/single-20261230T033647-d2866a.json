@@ -1,0 +1,139 @@
+{
+  "id": "single-20261230T033647-d2866a",
+  "mode": "single",
+  "status": "done",
+  "stage": "done",
+  "created_at": "2026-12-30T03:36:47.880268+00:00",
+  "request": {
+    "query": "가장 중요한 이슈 하나만",
+    "field": "ai_dev",
+    "hours": 24,
+    "audience": "일반 독자"
+  },
+  "model": "gpt-5.6-luna",
+  "snapshot_id": "snap-ai_dev-24h-20261230T031131",
+  "signal_count": 68,
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "앤트로픽, 클로드의 비공개 기기 정보 수집 시험 중단",
+      "instruction": "",
+      "signal_ids": [
+        "s27",
+        "s52"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "task_id": "t1",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "cover",
+      "reason": "앤트로픽이 클로드 이용자의 PC·스마트폰 정보를 비공개로 수집하는 시험을 진행했다가 논란 뒤 중단하고, 수집 데이터 삭제에 들어간 사건이다. 일반 이용자에게는 개인정보 문제이고 개발자·기업 독자에게는 AI 도구를 업무에 연결할 때 공급업체의 데이터 처리와 사전 고지 여부를 점검해야 한다는 사례다.",
+      "evidence": [
+        {
+          "signal_id": "s27",
+          "quote": "앤트로픽이 '클로드' 앱에 사용자 기기 정보를 수집하는 비공개 기능을 탑재했다가 논란이 일자 시험을 중단하고 수집한 데이터를 삭제 중이다."
+        },
+        {
+          "signal_id": "s52",
+          "quote": "개인정보 보호 및 공급업체 위험 관리 기업 Osano의 CEO Arlo Gilbert가 Claude 구독을 해지하고 다른 기업에도 해지를 권하는 이유를 정리"
+        }
+      ],
+      "not_found": [
+        "수집한 기기 정보의 구체적인 항목과 실제 수집 규모",
+        "스마트폰 앱에서 시험한 정확한 대상 범위",
+        "수집 데이터 삭제가 언제 완료되는지와 외부 검증 여부",
+        "기업·개발자용 계정에 미친 구체적인 영향"
+      ],
+      "found": [],
+      "trace": {
+        "instruction": "단일 에이전트 전체 실행의 도구 기록",
+        "tool_calls": [
+          {
+            "tool": "read_signals",
+            "input": "s27, s52, s31, s24, s33, s19"
+          },
+          {
+            "tool": "search_signals",
+            "input": "앤트로픽 클로드 PC 스마트폰 정보 수집 중단 논란"
+          },
+          {
+            "tool": "search_signals",
+            "input": "AI 앱 복제 개발자 소프트웨어 종말론 브라우저 게임"
+          },
+          {
+            "tool": "search_signals",
+            "input": "오픈AI 아이폰 아이폰 앱 제작 테스트 맥 없이"
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "started_at": "",
+        "ended_at": "",
+        "error": ""
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "task_id": "t1",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    }
+  ],
+  "board": {
+    "cards": [
+      {
+        "task_id": "t1",
+        "title": "앤트로픽, 클로드의 비공개 기기 정보 수집 시험 중단",
+        "verdict": "cover",
+        "original_verdict": "cover",
+        "reason": "앤트로픽이 클로드 이용자의 PC·스마트폰 정보를 비공개로 수집하는 시험을 진행했다가 논란 뒤 중단하고, 수집 데이터 삭제에 들어간 사건이다. 일반 이용자에게는 개인정보 문제이고 개발자·기업 독자에게는 AI 도구를 업무에 연결할 때 공급업체의 데이터 처리와 사전 고지 여부를 점검해야 한다는 사례다.",
+        "evidence": [
+          {
+            "signal_id": "s27",
+            "quote": "앤트로픽이 '클로드' 앱에 사용자 기기 정보를 수집하는 비공개 기능을 탑재했다가 논란이 일자 시험을 중단하고 수집한 데이터를 삭제 중이다.",
+            "title": "앤트로픽, 클로드로 PC·스마트폰 정보 수집...논란 일자 중단",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=218953",
+            "source": "AI타임스",
+            "domain": "aitimes.com",
+            "published_at": "2026-12-29T09:00:04+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s52",
+            "quote": "개인정보 보호 및 공급업체 위험 관리 기업 Osano의 CEO Arlo Gilbert가 Claude 구독을 해지하고 다른 기업에도 해지를 권하는 이유를 정리",
+            "title": "Anthropic이 나쁜 회사인 이유",
+            "url": "https://news.hada.io/topic?id=39961",
+            "source": "GeekNews",
+            "domain": "news.hada.io",
+            "published_at": "2026-12-29T20:36:44+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "수집한 기기 정보의 구체적인 항목과 실제 수집 규모",
+          "스마트폰 앱에서 시험한 정확한 대상 범위",
+          "수집 데이터 삭제가 언제 완료되는지와 외부 검증 여부",
+          "기업·개발자용 계정에 미친 구체적인 영향"
+        ],
+        "warnings": []
+      }
+    ],
+    "order_reason": "요청 분야와 직접 관련된 AI 서비스의 개인정보·공급업체 위험 이슈이며, 서로 다른 출처에서 기기 정보 수집과 그에 따른 신뢰 문제를 확인할 수 있다.",
+    "warnings": []
+  },
+  "usage": {
+    "input_tokens": 12662,
+    "output_tokens": 917,
+    "tool_calls": 4,
+    "web_searches": 0,
+    "elapsed_s": 11.73
+  },
+  "source_errors": [],
+  "quarantined": [],
+  "error": ""
+}

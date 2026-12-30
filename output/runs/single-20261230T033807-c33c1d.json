@@ -1,0 +1,460 @@
+{
+  "id": "single-20261230T033807-c33c1d",
+  "mode": "single",
+  "status": "done",
+  "stage": "done",
+  "created_at": "2026-12-30T03:38:07.703184+00:00",
+  "request": {
+    "query": "아침 뉴스레터에 넣을 이슈",
+    "field": "korea",
+    "hours": 24,
+    "audience": "일반 독자"
+  },
+  "model": "gpt-5.6-luna",
+  "snapshot_id": "snap-korea-24h-20261230T031131",
+  "signal_count": 80,
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "노란우산 개인정보 유출, 주민번호·여권번호까지 추가 확인",
+      "instruction": "",
+      "signal_ids": [
+        "s21",
+        "s22",
+        "s23"
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "청주 아파트 공사현장 화재, 4명 옥상 고립",
+      "instruction": "",
+      "signal_ids": [
+        "s35",
+        "s38"
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "고물가·고금리에 소비 위축, 설비투자도 두 달째 감소",
+      "instruction": "",
+      "signal_ids": [
+        "s34",
+        "s41"
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "김정은 “한국 무조건 배척”…국경선 공사 뒤 충돌 위험 낮아진다고 주장",
+      "instruction": "",
+      "signal_ids": [
+        "s55",
+        "s57"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "task_id": "t1",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "cover",
+      "reason": "노란우산 개인정보 유출 사고에서 주민등록번호와 여권번호 등 민감정보가 추가로 확인됐다는 내용은 일반 독자에게 직접적인 피해 가능성이 있어 우선 다룰 만합니다. SBS 뉴스, 연합뉴스, 매일경제가 같은 추가 유출 사실을 보도했습니다.",
+      "evidence": [
+        {
+          "signal_id": "s21",
+          "quote": "[속보] 노란우산, 정보유출 내용 추가 확인…주민번호·여권번호 포함"
+        },
+        {
+          "signal_id": "s22",
+          "quote": "노란우산, 정보유출 내용 추가 확인…주민번호·여권번호 포함"
+        },
+        {
+          "signal_id": "s23",
+          "quote": "“주민번호에 여권번호까지?”…노란우산 개인정보 추가 유출 확인"
+        }
+      ],
+      "not_found": [
+        "유출된 이용자에게 제공되는 통지·보상·피해 구제 절차",
+        "정보 유출의 정확한 시점과 원인",
+        "현재까지 확인된 전체 피해 규모의 최종 수치"
+      ],
+      "found": [],
+      "trace": {
+        "instruction": "단일 에이전트 전체 실행의 도구 기록",
+        "tool_calls": [
+          {
+            "tool": "read_signals",
+            "input": "s21, s22, s23, s34, s35, s38"
+          },
+          {
+            "tool": "read_signals",
+            "input": "s41, s55, s57, s70, s71, s78"
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "started_at": "",
+        "ended_at": "",
+        "error": ""
+      }
+    },
+    {
+      "task_id": "t2",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "cover",
+      "reason": "청주 아파트 신축 공사현장에서 화재가 발생했고 4명이 옥상에 고립됐다는 사실이 서로 다른 두 출처에서 확인됐습니다. 인명 안전과 관련된 지역 사건으로 아침 뉴스레터에서 빠르게 전달할 가치가 있습니다.",
+      "evidence": [
+        {
+          "signal_id": "s35",
+          "quote": "청주 아파트 신축 공사현장서 불…4명 옥상 고립"
+        },
+        {
+          "signal_id": "s35",
+          "quote": "오늘 오전 9시 53분쯤 충북 청주시 상당구 한 아파트 신축 공사현장 지하 1층 주차장에서 불이 났습니다."
+        },
+        {
+          "signal_id": "s38",
+          "quote": "청주 아파트 신축 공사현장서 불…4명 옥상 고립(종합)"
+        },
+        {
+          "signal_id": "s38",
+          "quote": "30일 오전 9시 53분께 청주시 상당구 한 아파트 신축 공사현장 지하 1층 주차장에서 불이 났다."
+        }
+      ],
+      "not_found": [
+        "고립된 4명의 구조 여부와 부상자 발생 여부",
+        "화재 원인과 정확한 피해 규모",
+        "화재 진압 및 현장 통제 상황"
+      ],
+      "found": [],
+      "trace": {
+        "instruction": "",
+        "tool_calls": [],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "started_at": "",
+        "ended_at": "",
+        "error": ""
+      }
+    },
+    {
+      "task_id": "t3",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "cover",
+      "reason": "고물가와 고금리 여파로 11월 소비가 두 달 연속 감소하고 설비투자도 줄었다는 경기 동향이 두 출처에서 확인됐습니다. 가계 소비와 기업 투자에 모두 영향을 주는 내용이어서 일반 독자에게 설명할 필요가 있습니다.",
+      "evidence": [
+        {
+          "signal_id": "s34",
+          "quote": "고물가·고금리에 얼어붙은 소비…설비투자도 두 달째 감소"
+        },
+        {
+          "signal_id": "s34",
+          "quote": "11월 산업활동 동향을 발표하고 있다."
+        },
+        {
+          "signal_id": "s41",
+          "quote": "고물가·고금리에 얼어붙은 소비…설비투자도 두달째 감소(종합2보)"
+        },
+        {
+          "signal_id": "s41",
+          "quote": "최근 고물가·고금리 등의 여파로 11월 소매판매가 두 달 연속 감소했다."
+        }
+      ],
+      "not_found": [
+        "소매판매와 설비투자의 구체적인 감소율",
+        "12월 이후 경기 흐름",
+        "정부의 구체적인 대응 방안"
+      ],
+      "found": [],
+      "trace": {
+        "instruction": "",
+        "tool_calls": [],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "started_at": "",
+        "ended_at": "",
+        "error": ""
+      }
+    },
+    {
+      "task_id": "t4",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "cover",
+      "reason": "김정은 북한 국무위원장이 한국을 ‘무조건 배척’한다고 밝히고 국경선 공사 이후 충돌 위험이 낮아질 것이라고 말했다는 내용이 SBS와 연합뉴스에서 확인됐습니다. 남북관계와 한반도 긴장에 관한 발언으로 일반 독자에게 중요한 안보 이슈입니다.",
+      "evidence": [
+        {
+          "signal_id": "s55",
+          "quote": "[속보] 김정은 \"한국 무조건 배척…국경선 공사 마치면 충돌 위험 낮아져\""
+        },
+        {
+          "signal_id": "s55",
+          "quote": "김정은 \"한국 무조건 배척...국경선 공사 마치면 충돌 위험 낮아져\""
+        },
+        {
+          "signal_id": "s57",
+          "quote": "[속보] 김정은 \"韓 무조건 배척…국경선 공사 마치면 충돌위험 낮아져\""
+        }
+      ],
+      "not_found": [
+        "발언이 나온 구체적인 회의·연설의 전체 맥락",
+        "북한이 말한 국경선 공사의 범위와 완료 시점",
+        "한국 정부와 군 당국의 공식 반응"
+      ],
+      "found": [],
+      "trace": {
+        "instruction": "",
+        "tool_calls": [],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "started_at": "",
+        "ended_at": "",
+        "error": ""
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "task_id": "t1",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "task_id": "t2",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "task_id": "t3",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "task_id": "t4",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    }
+  ],
+  "board": {
+    "cards": [
+      {
+        "task_id": "t1",
+        "title": "노란우산 개인정보 유출, 주민번호·여권번호까지 추가 확인",
+        "verdict": "cover",
+        "original_verdict": "cover",
+        "reason": "노란우산 개인정보 유출 사고에서 주민등록번호와 여권번호 등 민감정보가 추가로 확인됐다는 내용은 일반 독자에게 직접적인 피해 가능성이 있어 우선 다룰 만합니다. SBS 뉴스, 연합뉴스, 매일경제가 같은 추가 유출 사실을 보도했습니다.",
+        "evidence": [
+          {
+            "signal_id": "s21",
+            "quote": "[속보] 노란우산, 정보유출 내용 추가 확인…주민번호·여권번호 포함",
+            "title": "[속보] 노란우산, 정보유출 내용 추가 확인…주민번호·여권번호 포함",
+            "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008916251",
+            "source": "SBS 뉴스",
+            "domain": "news.sbs.co.kr",
+            "published_at": "2026-12-30T02:49:00+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s22",
+            "quote": "노란우산, 정보유출 내용 추가 확인…주민번호·여권번호 포함",
+            "title": "노란우산, 정보유출 내용 추가 확인…주민번호·여권번호 포함",
+            "url": "https://www.yna.co.kr/view/AKR20261230091051030",
+            "source": "연합뉴스",
+            "domain": "yna.co.kr",
+            "published_at": "2026-12-30T02:45:56+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s23",
+            "quote": "“주민번호에 여권번호까지?”…노란우산 개인정보 추가 유출 확인",
+            "title": "“주민번호에 여권번호까지?”…노란우산 개인정보 추가 유출 확인",
+            "url": "https://www.mk.co.kr/news/politics/12245904",
+            "source": "매일경제",
+            "domain": "mk.co.kr",
+            "published_at": "2026-12-30T02:40:07+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "유출된 이용자에게 제공되는 통지·보상·피해 구제 절차",
+          "정보 유출의 정확한 시점과 원인",
+          "현재까지 확인된 전체 피해 규모의 최종 수치"
+        ],
+        "warnings": []
+      },
+      {
+        "task_id": "t2",
+        "title": "청주 아파트 공사현장 화재, 4명 옥상 고립",
+        "verdict": "cover",
+        "original_verdict": "cover",
+        "reason": "청주 아파트 신축 공사현장에서 화재가 발생했고 4명이 옥상에 고립됐다는 사실이 서로 다른 두 출처에서 확인됐습니다. 인명 안전과 관련된 지역 사건으로 아침 뉴스레터에서 빠르게 전달할 가치가 있습니다.",
+        "evidence": [
+          {
+            "signal_id": "s35",
+            "quote": "청주 아파트 신축 공사현장서 불…4명 옥상 고립",
+            "title": "청주 아파트 신축 공사현장서 불…4명 옥상 고립",
+            "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008916143",
+            "source": "SBS 뉴스",
+            "domain": "news.sbs.co.kr",
+            "published_at": "2026-12-30T02:06:00+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s35",
+            "quote": "오늘 오전 9시 53분쯤 충북 청주시 상당구 한 아파트 신축 공사현장 지하 1층 주차장에서 불이 났습니다.",
+            "title": "청주 아파트 신축 공사현장서 불…4명 옥상 고립",
+            "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008916143",
+            "source": "SBS 뉴스",
+            "domain": "news.sbs.co.kr",
+            "published_at": "2026-12-30T02:06:00+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s38",
+            "quote": "청주 아파트 신축 공사현장서 불…4명 옥상 고립(종합)",
+            "title": "청주 아파트 신축 공사현장서 불…4명 옥상 고립(종합)",
+            "url": "https://www.yna.co.kr/view/AKR20261230065351064",
+            "source": "연합뉴스",
+            "domain": "yna.co.kr",
+            "published_at": "2026-12-30T01:47:14+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s38",
+            "quote": "30일 오전 9시 53분께 청주시 상당구 한 아파트 신축 공사현장 지하 1층 주차장에서 불이 났다.",
+            "title": "청주 아파트 신축 공사현장서 불…4명 옥상 고립(종합)",
+            "url": "https://www.yna.co.kr/view/AKR20261230065351064",
+            "source": "연합뉴스",
+            "domain": "yna.co.kr",
+            "published_at": "2026-12-30T01:47:14+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "고립된 4명의 구조 여부와 부상자 발생 여부",
+          "화재 원인과 정확한 피해 규모",
+          "화재 진압 및 현장 통제 상황"
+        ],
+        "warnings": []
+      },
+      {
+        "task_id": "t3",
+        "title": "고물가·고금리에 소비 위축, 설비투자도 두 달째 감소",
+        "verdict": "cover",
+        "original_verdict": "cover",
+        "reason": "고물가와 고금리 여파로 11월 소비가 두 달 연속 감소하고 설비투자도 줄었다는 경기 동향이 두 출처에서 확인됐습니다. 가계 소비와 기업 투자에 모두 영향을 주는 내용이어서 일반 독자에게 설명할 필요가 있습니다.",
+        "evidence": [
+          {
+            "signal_id": "s34",
+            "quote": "고물가·고금리에 얼어붙은 소비…설비투자도 두 달째 감소",
+            "title": "고물가·고금리에 얼어붙은 소비…설비투자도 두 달째 감소",
+            "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008916175",
+            "source": "SBS 뉴스",
+            "domain": "news.sbs.co.kr",
+            "published_at": "2026-12-30T02:18:00+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s34",
+            "quote": "11월 산업활동 동향을 발표하고 있다.",
+            "title": "고물가·고금리에 얼어붙은 소비…설비투자도 두 달째 감소",
+            "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008916175",
+            "source": "SBS 뉴스",
+            "domain": "news.sbs.co.kr",
+            "published_at": "2026-12-30T02:18:00+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s41",
+            "quote": "고물가·고금리에 얼어붙은 소비…설비투자도 두달째 감소(종합2보)",
+            "title": "고물가·고금리에 얼어붙은 소비…설비투자도 두달째 감소(종합2보)",
+            "url": "https://www.yna.co.kr/view/AKR20261230017853002",
+            "source": "연합뉴스",
+            "domain": "yna.co.kr",
+            "published_at": "2026-12-30T01:41:03+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s41",
+            "quote": "최근 고물가·고금리 등의 여파로 11월 소매판매가 두 달 연속 감소했다.",
+            "title": "고물가·고금리에 얼어붙은 소비…설비투자도 두달째 감소(종합2보)",
+            "url": "https://www.yna.co.kr/view/AKR20261230017853002",
+            "source": "연합뉴스",
+            "domain": "yna.co.kr",
+            "published_at": "2026-12-30T01:41:03+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "소매판매와 설비투자의 구체적인 감소율",
+          "12월 이후 경기 흐름",
+          "정부의 구체적인 대응 방안"
+        ],
+        "warnings": []
+      },
+      {
+        "task_id": "t4",
+        "title": "김정은 “한국 무조건 배척”…국경선 공사 뒤 충돌 위험 낮아진다고 주장",
+        "verdict": "cover",
+        "original_verdict": "cover",
+        "reason": "김정은 북한 국무위원장이 한국을 ‘무조건 배척’한다고 밝히고 국경선 공사 이후 충돌 위험이 낮아질 것이라고 말했다는 내용이 SBS와 연합뉴스에서 확인됐습니다. 남북관계와 한반도 긴장에 관한 발언으로 일반 독자에게 중요한 안보 이슈입니다.",
+        "evidence": [
+          {
+            "signal_id": "s55",
+            "quote": "[속보] 김정은 \"한국 무조건 배척…국경선 공사 마치면 충돌 위험 낮아져\"",
+            "title": "[속보] 김정은 \"한국 무조건 배척…국경선 공사 마치면 충돌 위험 낮아져\"",
+            "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915503",
+            "source": "SBS 뉴스",
+            "domain": "news.sbs.co.kr",
+            "published_at": "2026-12-29T21:58:00+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s55",
+            "quote": "김정은 \"한국 무조건 배척...국경선 공사 마치면 충돌 위험 낮아져\"",
+            "title": "[속보] 김정은 \"한국 무조건 배척…국경선 공사 마치면 충돌 위험 낮아져\"",
+            "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915503",
+            "source": "SBS 뉴스",
+            "domain": "news.sbs.co.kr",
+            "published_at": "2026-12-29T21:58:00+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s57",
+            "quote": "[속보] 김정은 \"韓 무조건 배척…국경선 공사 마치면 충돌위험 낮아져\"",
+            "title": "[속보] 김정은 \"韓 무조건 배척…국경선 공사 마치면 충돌위험 낮아져\"",
+            "url": "https://www.yna.co.kr/view/AKR20261230011500504",
+            "source": "연합뉴스",
+            "domain": "yna.co.kr",
+            "published_at": "2026-12-29T21:29:35+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "발언이 나온 구체적인 회의·연설의 전체 맥락",
+          "북한이 말한 국경선 공사의 범위와 완료 시점",
+          "한국 정부와 군 당국의 공식 반응"
+        ],
+        "warnings": []
+      }
+    ],
+    "order_reason": "개인정보 유출과 화재처럼 독자의 안전·피해와 직결된 사건을 먼저 배치하고, 이어 가계와 기업에 영향을 주는 경기 동향, 한반도 안보 이슈 순으로 정리했습니다.",
+    "warnings": []
+  },
+  "usage": {
+    "input_tokens": 11666,
+    "output_tokens": 1852,
+    "tool_calls": 2,
+    "web_searches": 0,
+    "elapsed_s": 20.08
+  },
+  "source_errors": [],
+  "quarantined": [],
+  "error": ""
+}

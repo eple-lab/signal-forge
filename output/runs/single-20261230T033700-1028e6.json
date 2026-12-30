@@ -1,0 +1,434 @@
+{
+  "id": "single-20261230T033700-1028e6",
+  "mode": "single",
+  "status": "done",
+  "stage": "done",
+  "created_at": "2026-12-30T03:37:00.757813+00:00",
+  "request": {
+    "query": "개발 블로그 글감",
+    "field": "ai_dev",
+    "hours": 48,
+    "audience": "일반 독자"
+  },
+  "model": "gpt-5.6-luna",
+  "snapshot_id": "snap-ai_dev-48h-20261230T031131",
+  "signal_count": 80,
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "AI 서비스의 부정 이용 방지와 개인정보 수집의 경계",
+      "instruction": "",
+      "signal_ids": [
+        "s29",
+        "s59"
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "AI가 만드는 소프트웨어, 속도보다 검증이 중요해진 이유",
+      "instruction": "",
+      "signal_ids": [
+        "s35",
+        "s57"
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "맥 없이 아이폰으로 iOS 앱을 만들 수 있을까",
+      "instruction": "",
+      "signal_ids": [
+        "s38"
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Confluence 문서를 RAG에 넣을 때 필요한 데이터 파이프라인",
+      "instruction": "",
+      "signal_ids": [
+        "s17"
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "254KB 안에 들어간 음성 합성 모델",
+      "instruction": "",
+      "signal_ids": [
+        "s12"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "task_id": "t1",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "cover",
+      "reason": "클로드가 PC·스마트폰 정보를 수집하려던 시험을 중단했다는 사건이 서로 다른 도메인에서 확인된다. 일반 독자에게는 AI 서비스의 부정 이용 방지와 개인정보 수집의 경계가 어디인지 설명할 수 있고, 개발자에게는 기기 정보 수집 고지와 데이터 삭제 절차를 점검하게 하는 글감이다.",
+      "evidence": [
+        {
+          "signal_id": "s29",
+          "quote": "앤트로픽이 '클로드' 앱에 사용자 기기 정보를 수집하는 비공개 기능을 탑재했다가 논란이 일자 시험을 중단하고 수집한 데이터를 삭제 중이다."
+        },
+        {
+          "signal_id": "s59",
+          "quote": "사전 고지 없는 답변 제한과 기기 정보 수집,"
+        }
+      ],
+      "not_found": [
+        "수집된 기기 정보의 구체적인 항목과 보관 기간",
+        "삭제가 실제로 완료됐는지에 대한 독립적인 확인",
+        "스마트폰 앱에서 진행된 시험의 대상 규모"
+      ],
+      "found": [],
+      "trace": {
+        "instruction": "단일 에이전트 전체 실행의 도구 기록",
+        "tool_calls": [
+          {
+            "tool": "read_signals",
+            "input": "s12, s17, s21, s29, s35, s38"
+          },
+          {
+            "tool": "read_signals",
+            "input": "s43, s53, s57, s59, s24, s11"
+          },
+          {
+            "tool": "search_signals",
+            "input": "AI 코딩 에이전트 앱 복제 바이브 코딩 오픈소스 브라우저 게임"
+          },
+          {
+            "tool": "search_signals",
+            "input": "오픈AI 코덱스 아이폰 앱 제작 테스트 iOS"
+          },
+          {
+            "tool": "search_signals",
+            "input": "Anthropic Claude 기기 정보 수집 중단 개인정보"
+          },
+          {
+            "tool": "search_signals",
+            "input": "Lightpanda 1.0 AI agents headless browser"
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "started_at": "",
+        "ended_at": "",
+        "error": ""
+      }
+    },
+    {
+      "task_id": "t2",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "cover",
+      "reason": "AI가 기존 앱을 빠르게 복제하거나 코드를 생성하는 현상과 그에 따른 검증 문제가 AI타임스와 GeekNews에서 확인된다. 일반 독자에게는 'AI로 만든 소프트웨어를 왜 그대로 믿으면 안 되는가'를 설명하는 실용적인 개발 블로그 글이 될 수 있다.",
+      "evidence": [
+        {
+          "signal_id": "s35",
+          "quote": "AI로 기존 소프트웨어의 기능을 빠르게 재현할 수 있게 되면서 개발자들 사이에서 소프트웨어 산업의 경쟁 구조가 무너질 것이라는 전망이 나오고 있다."
+        },
+        {
+          "signal_id": "s57",
+          "quote": "코드의 오류를 잘 찾아내는 AI 도구가 정작 코드를 생성할 때는 심각한 오류를 만들어내기도 함"
+        }
+      ],
+      "not_found": [
+        "복제된 앱이 실제로 어떤 법적 분쟁이나 보안 사고를 일으켰는지",
+        "AI가 생성한 프로젝트에서 발견된 구체적인 취약점 사례",
+        "소프트웨어 복제에 대한 법적 판단과 업계의 대응"
+      ],
+      "found": [],
+      "trace": {
+        "instruction": "",
+        "tool_calls": [],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "started_at": "",
+        "ended_at": "",
+        "error": ""
+      }
+    },
+    {
+      "task_id": "t3",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "watch",
+      "reason": "오픈AI 코덱스가 맥이나 별도 개발 도구 없이 아이폰·아이패드 앱을 제작하고 실시간 테스트할 수 있게 됐다는 소식은 개발 블로그 소재로 적합하다. 다만 현재 수집된 자료는 오픈AI의 발표를 전한 한 출처뿐이므로, 실제 지원 범위와 개발 제약을 확인한 뒤 다루는 편이 좋다.",
+      "evidence": [
+        {
+          "signal_id": "s38",
+          "quote": "오픈AI가 '코덱스'에 아이폰과 아이패드용 앱을 제작하고 실시간으로 테스트할 수 있는 기능을 추가했다."
+        }
+      ],
+      "not_found": [
+        "지원되는 iOS·iPadOS 버전과 앱 유형",
+        "앱스토어 배포까지 아이폰에서 가능한지 여부",
+        "실제 개발 과정의 제한 사항과 비용",
+        "오픈AI 공식 문서 외의 독립적인 사용 후기"
+      ],
+      "found": [],
+      "trace": {
+        "instruction": "",
+        "tool_calls": [],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "started_at": "",
+        "ended_at": "",
+        "error": ""
+      }
+    },
+    {
+      "task_id": "t4",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "watch",
+      "reason": "기업의 Confluence 자료를 Markdown과 검색 인덱스로 변환해 RAG에 연결하는 구체적인 파이프라인이 제시돼 개발자 독자에게 유용한 튜토리얼형 글감이다. 그러나 현재는 한 출처의 설명만 확인됐고, 실제 정확도나 운영 성과는 검증되지 않았다.",
+      "evidence": [
+        {
+          "signal_id": "s17",
+          "quote": "This article presents a pipeline that turns enterprise Confluence content into an interlinked Markdown corpus for human search and retrieval-augmented generation."
+        }
+      ],
+      "not_found": [
+        "검색 정확도와 환각률 개선 수치",
+        "문서 권한 변경 및 삭제를 반영하는 방식의 실제 사례",
+        "처리 가능한 Confluence 문서 규모와 운영 비용",
+        "다른 RAG 구현과 비교한 성능"
+      ],
+      "found": [],
+      "trace": {
+        "instruction": "",
+        "tool_calls": [],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "started_at": "",
+        "ended_at": "",
+        "error": ""
+      }
+    },
+    {
+      "task_id": "t5",
+      "attempt": 1,
+      "status": "ok",
+      "verdict": "watch",
+      "reason": "254KB 실행 엔진을 포함한 마이크로컨트롤러용 신경망 TTS는 엣지 AI와 초소형 모델을 설명하기 좋은 구체적인 사례다. 다만 단일 출처이고 영어 짧은 문장 중심의 데모이므로, 일반 독자에게 실제 활용성을 소개하려면 음질과 지원 언어를 추가로 확인해야 한다.",
+      "evidence": [
+        {
+          "signal_id": "s12",
+          "quote": "Kanti AI가 마이크로컨트롤러용 신경망 음성 합성 모델 Kanti Tiny를 공개했으며, 크기는 실행 엔진을 포함해 254KB임"
+        }
+      ],
+      "not_found": [
+        "지원 언어와 음질 평가",
+        "상용 사용 조건과 라이선스",
+        "긴 문장이나 연속 음성 생성 성능",
+        "ESP32 외 하드웨어에서의 성능"
+      ],
+      "found": [],
+      "trace": {
+        "instruction": "",
+        "tool_calls": [],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "started_at": "",
+        "ended_at": "",
+        "error": ""
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "task_id": "t1",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "task_id": "t2",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "task_id": "t3",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "task_id": "t4",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "task_id": "t5",
+      "attempt": 1,
+      "passed": true,
+      "failed_checks": []
+    }
+  ],
+  "board": {
+    "cards": [
+      {
+        "task_id": "t1",
+        "title": "AI 서비스의 부정 이용 방지와 개인정보 수집의 경계",
+        "verdict": "cover",
+        "original_verdict": "cover",
+        "reason": "클로드가 PC·스마트폰 정보를 수집하려던 시험을 중단했다는 사건이 서로 다른 도메인에서 확인된다. 일반 독자에게는 AI 서비스의 부정 이용 방지와 개인정보 수집의 경계가 어디인지 설명할 수 있고, 개발자에게는 기기 정보 수집 고지와 데이터 삭제 절차를 점검하게 하는 글감이다.",
+        "evidence": [
+          {
+            "signal_id": "s29",
+            "quote": "앤트로픽이 '클로드' 앱에 사용자 기기 정보를 수집하는 비공개 기능을 탑재했다가 논란이 일자 시험을 중단하고 수집한 데이터를 삭제 중이다.",
+            "title": "앤트로픽, 클로드로 PC·스마트폰 정보 수집...논란 일자 중단",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=218953",
+            "source": "AI타임스",
+            "domain": "aitimes.com",
+            "published_at": "2026-12-29T09:00:04+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s59",
+            "quote": "사전 고지 없는 답변 제한과 기기 정보 수집,",
+            "title": "Anthropic이 나쁜 회사인 이유",
+            "url": "https://news.hada.io/topic?id=39961",
+            "source": "GeekNews",
+            "domain": "news.hada.io",
+            "published_at": "2026-12-29T20:36:44+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "수집된 기기 정보의 구체적인 항목과 보관 기간",
+          "삭제가 실제로 완료됐는지에 대한 독립적인 확인",
+          "스마트폰 앱에서 진행된 시험의 대상 규모"
+        ],
+        "warnings": []
+      },
+      {
+        "task_id": "t2",
+        "title": "AI가 만드는 소프트웨어, 속도보다 검증이 중요해진 이유",
+        "verdict": "cover",
+        "original_verdict": "cover",
+        "reason": "AI가 기존 앱을 빠르게 복제하거나 코드를 생성하는 현상과 그에 따른 검증 문제가 AI타임스와 GeekNews에서 확인된다. 일반 독자에게는 'AI로 만든 소프트웨어를 왜 그대로 믿으면 안 되는가'를 설명하는 실용적인 개발 블로그 글이 될 수 있다.",
+        "evidence": [
+          {
+            "signal_id": "s35",
+            "quote": "AI로 기존 소프트웨어의 기능을 빠르게 재현할 수 있게 되면서 개발자들 사이에서 소프트웨어 산업의 경쟁 구조가 무너질 것이라는 전망이 나오고 있다.",
+            "title": "수년 걸려 만든 앱도 AI가 순식간에 복제...개발자들 '소프트웨어 종말론'",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=218963",
+            "source": "AI타임스",
+            "domain": "aitimes.com",
+            "published_at": "2026-12-29T08:42:55+00:00",
+            "verified": true
+          },
+          {
+            "signal_id": "s57",
+            "quote": "코드의 오류를 잘 찾아내는 AI 도구가 정작 코드를 생성할 때는 심각한 오류를 만들어내기도 함",
+            "title": "바이브 코딩으로 만든 프로젝트는 오픈소스라도 믿지 말라",
+            "url": "https://news.hada.io/topic?id=39962",
+            "source": "GeekNews",
+            "domain": "news.hada.io",
+            "published_at": "2026-12-29T20:39:44+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "복제된 앱이 실제로 어떤 법적 분쟁이나 보안 사고를 일으켰는지",
+          "AI가 생성한 프로젝트에서 발견된 구체적인 취약점 사례",
+          "소프트웨어 복제에 대한 법적 판단과 업계의 대응"
+        ],
+        "warnings": []
+      },
+      {
+        "task_id": "t3",
+        "title": "맥 없이 아이폰으로 iOS 앱을 만들 수 있을까",
+        "verdict": "watch",
+        "original_verdict": "watch",
+        "reason": "오픈AI 코덱스가 맥이나 별도 개발 도구 없이 아이폰·아이패드 앱을 제작하고 실시간 테스트할 수 있게 됐다는 소식은 개발 블로그 소재로 적합하다. 다만 현재 수집된 자료는 오픈AI의 발표를 전한 한 출처뿐이므로, 실제 지원 범위와 개발 제약을 확인한 뒤 다루는 편이 좋다.",
+        "evidence": [
+          {
+            "signal_id": "s38",
+            "quote": "오픈AI가 '코덱스'에 아이폰과 아이패드용 앱을 제작하고 실시간으로 테스트할 수 있는 기능을 추가했다.",
+            "title": "오픈AI, 아이폰에서 아이폰 앱 제작·테스트...맥 없이 가능",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=218955",
+            "source": "AI타임스",
+            "domain": "aitimes.com",
+            "published_at": "2026-12-29T08:28:10+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "지원되는 iOS·iPadOS 버전과 앱 유형",
+          "앱스토어 배포까지 아이폰에서 가능한지 여부",
+          "실제 개발 과정의 제한 사항과 비용",
+          "오픈AI 공식 문서 외의 독립적인 사용 후기"
+        ],
+        "warnings": []
+      },
+      {
+        "task_id": "t4",
+        "title": "Confluence 문서를 RAG에 넣을 때 필요한 데이터 파이프라인",
+        "verdict": "watch",
+        "original_verdict": "watch",
+        "reason": "기업의 Confluence 자료를 Markdown과 검색 인덱스로 변환해 RAG에 연결하는 구체적인 파이프라인이 제시돼 개발자 독자에게 유용한 튜토리얼형 글감이다. 그러나 현재는 한 출처의 설명만 확인됐고, 실제 정확도나 운영 성과는 검증되지 않았다.",
+        "evidence": [
+          {
+            "signal_id": "s17",
+            "quote": "This article presents a pipeline that turns enterprise Confluence content into an interlinked Markdown corpus for human search and retrieval-augmented generation.",
+            "title": "Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search",
+            "url": "https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/",
+            "source": "InfoQ",
+            "domain": "infoq.com",
+            "published_at": "2026-12-29T11:00:00+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "검색 정확도와 환각률 개선 수치",
+          "문서 권한 변경 및 삭제를 반영하는 방식의 실제 사례",
+          "처리 가능한 Confluence 문서 규모와 운영 비용",
+          "다른 RAG 구현과 비교한 성능"
+        ],
+        "warnings": []
+      },
+      {
+        "task_id": "t5",
+        "title": "254KB 안에 들어간 음성 합성 모델",
+        "verdict": "watch",
+        "original_verdict": "watch",
+        "reason": "254KB 실행 엔진을 포함한 마이크로컨트롤러용 신경망 TTS는 엣지 AI와 초소형 모델을 설명하기 좋은 구체적인 사례다. 다만 단일 출처이고 영어 짧은 문장 중심의 데모이므로, 일반 독자에게 실제 활용성을 소개하려면 음질과 지원 언어를 추가로 확인해야 한다.",
+        "evidence": [
+          {
+            "signal_id": "s12",
+            "quote": "Kanti AI가 마이크로컨트롤러용 신경망 음성 합성 모델 Kanti Tiny를 공개했으며, 크기는 실행 엔진을 포함해 254KB임",
+            "title": "Show HN: Kanti Tiny - 엔진까지 254KB에 담은 오픈소스 신경망 TTS",
+            "url": "https://news.hada.io/topic?id=39981",
+            "source": "GeekNews",
+            "domain": "news.hada.io",
+            "published_at": "2026-12-30T02:31:55+00:00",
+            "verified": true
+          }
+        ],
+        "not_found": [
+          "지원 언어와 음질 평가",
+          "상용 사용 조건과 라이선스",
+          "긴 문장이나 연속 음성 생성 성능",
+          "ESP32 외 하드웨어에서의 성능"
+        ],
+        "warnings": []
+      }
+    ],
+    "order_reason": "먼저 개인정보와 AI 코딩 품질처럼 일반 독자에게 영향이 크고 서로 다른 출처에서 사건을 확인할 수 있는 이슈를 배치했다. 그다음 실제 개발 작업에 바로 연결되는 코덱스와 RAG를 놓고, 마지막에 흥미롭지만 추가 검증이 필요한 초소형 TTS 사례를 배치했다.",
+    "warnings": []
+  },
+  "usage": {
+    "input_tokens": 24130,
+    "output_tokens": 2598,
+    "tool_calls": 6,
+    "web_searches": 0,
+    "elapsed_s": 28.81
+  },
+  "source_errors": [],
+  "quarantined": [],
+  "error": ""
+}
