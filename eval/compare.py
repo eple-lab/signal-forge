@@ -36,7 +36,7 @@ METRICS = [
     ("quote_match_rate", "근거 일치율"), ("domains_per_issue", "이슈당 출처 수"),
     ("duplicate_signal_rate", "중복 신호 비율"), ("supported_cover", "근거 갖춘 '다룬다'"),
     ("cover_total", "전체 '다룬다'"), ("issues", "이슈 수"), ("input_tokens", "입력 토큰"),
-    ("output_tokens", "출력 토큰"), ("total_tokens", "전체 토큰"), ("tool_calls", "도구 호출"),
+    ("output_tokens", "출력 토큰"), ("total_tokens", "전체 토큰"), ("tool_calls", "도구 호출"), ("web_searches", "그중 웹 검색"),
     ("elapsed_s", "걸린 시간(초)"),
 ]
 
@@ -110,7 +110,7 @@ def compare(items: list[dict], repeats: int, out: Path, resume: bool = False) ->
 
     def one_input(item: dict) -> None:
         for repeat in range(1, repeats + 1):
-            budget, team_status = 0, ""
+            budget, web_budget, team_status = 0, 0, ""
             for mode in MODES:
                 with lock:
                     old = next((r for r in records if (r["input"], r["repeat"], r["mode"])
@@ -118,6 +118,7 @@ def compare(items: list[dict], repeats: int, out: Path, resume: bool = False) ->
                 if old:
                     if mode == "team":
                         budget, team_status = old["metrics"]["tool_calls"], old["metrics"]["status"]
+                        web_budget = old["metrics"].get("web_searches", 0)
                     continue
                 try:
                     if mode == "team":
@@ -125,17 +126,18 @@ def compare(items: list[dict], repeats: int, out: Path, resume: bool = False) ->
                         run = run_team(item["request"], item["snapshot"])
                     else:
                         from app.agents.baseline import run_single
-                        run = run_single(item["request"], item["snapshot"], budget)
+                        run = run_single(item["request"], item["snapshot"], budget, web_budget=web_budget)
                 except Exception as exc:
                     run = _crashed(mode, item, exc)
                 metrics = score(run, item["snapshot"])
                 if mode == "team":
                     budget, team_status = metrics["tool_calls"], metrics["status"]
+                    web_budget = metrics["web_searches"]
                 record = {"input": item["id"], "repeat": repeat, "mode": mode, "run_id": run.id,
                           "model": run.model, "snapshot_id": item["snapshot"].id, "error": run.error,
                           "metrics": metrics}
                 if mode == "single":
-                    record.update(tool_budget=budget, team_status=team_status)
+                    record.update(tool_budget=budget, web_budget=web_budget, team_status=team_status)
                 _write(out.parent / "runs" / f"{run.id}.json", run.model_dump_json(indent=2))
                 with lock:
                     records.append(record)

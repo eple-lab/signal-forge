@@ -146,7 +146,7 @@ def test_compare_passes_budget_records_failures_and_resumes(tmp_path, monkeypatc
         return make_run([WorkerResult(task_id="t1", evidence=[GOOD1])], tool_calls=7).model_copy(
             update={"id": f"team-{len(calls)}"})
 
-    def run_single(request, snap, tool_budget, on_update=None, model=None):
+    def run_single(request, snap, tool_budget, on_update=None, model=None, web_budget=0):
         calls.append(tool_budget)
         raise RuntimeError("x")
 

@@ -25,7 +25,7 @@ def _picked(run: Run) -> dict[str, WorkerResult]:
 
 
 def score(run: Run, snapshot: Snapshot) -> dict:
-    signals = {s.id: s for s in snapshot.signals}
+    signals = checks.signal_map(snapshot.signals, run.results)
     picked = _picked(run)
     evidence = [e for r in picked.values() for e in r.evidence]
     domains = [len(checks.source_domains(r.evidence, signals)) for r in picked.values()]
@@ -56,6 +56,7 @@ def score(run: Run, snapshot: Snapshot) -> dict:
         "output_tokens": usage.output_tokens,
         "total_tokens": usage.input_tokens + usage.output_tokens,
         "tool_calls": usage.tool_calls,
+        "web_searches": usage.web_searches,
         "elapsed_s": usage.elapsed_s,
         "status": run.status,
     }

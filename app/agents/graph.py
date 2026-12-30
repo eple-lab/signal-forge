@@ -27,12 +27,12 @@ from langgraph.types import Send
 from app.agents.llm import RunStopped, describe_error, make_model, structured, usage_of
 from app.agents.prompts import (ORDER_SYSTEM, PLAN_SYSTEM, WORKER_SYSTEM, format_request, format_signals,
                                 wrap_external)
-from app.agents.tools import make_tools
+from app.agents.tools import WebSearch, make_tools
 from app.config import (MAX_ISSUES, MAX_REDELEGATIONS, RECURSION_LIMIT, RUN_TOKEN_LIMIT, WORKER_TIMEOUT_S,
-                        WORKER_TOOL_CALLS, get_settings)
-from app.domain.checks import CHECK_TEXT, build_card, pick_best, review_result, source_domains
-from app.domain.models import (Board, OrderOut, PlanOut, Request, Review, Run, Snapshot, Task, TaskOut, Trace,
-                               WorkerOut, WorkerResult)
+                        WORKER_TOOL_CALLS, WORKER_WEB_SEARCHES, get_settings)
+from app.domain.checks import CHECK_TEXT, build_card, pick_best, review_result, signal_map, source_domains
+from app.domain.models import (Board, OrderOut, PlanOut, Request, Review, Run, Signal, Snapshot, Task, TaskOut,
+                               Trace, WorkerOut, WorkerResult)
 
 VERDICT_ORDER = {"cover": 0, "watch": 1, "drop": 2}
 
@@ -51,6 +51,7 @@ class WorkerJob(TypedDict):
     others: list[str]
     attempt: int
     feedback: str
+    found: list[Signal]  # 앞선 시도가 웹에서 찾은 신호
 
 
 def now_iso() -> str:
@@ -72,13 +73,22 @@ def clean_tasks(raw: list[TaskOut], signal_ids: set[str]) -> list[Task]:
     return tasks
 
 
+def limits(tool_calls: int, web_searches: int) -> list:
+    """전체 도구 호출과, 그 안에서 웹 검색 횟수를 막는다. 단일 에이전트도 같은 함수를 쓴다."""
+    out = [ToolCallLimitMiddleware(run_limit=tool_calls)]
+    if web_searches:
+        out.append(ToolCallLimitMiddleware(tool_name="web_search", run_limit=web_searches))
+    return out
+
+
 class Team:
     """실행 하나의 기록과 한도를 맡는다. 워커 스레드가 함께 쓰므로 잠금을 둔다."""
 
     def __init__(self, request: Request, on_update: Callable[[Run], None] | None, coordinator, worker,
-                 model_name: str):
+                 model_name: str, tavily_key: str = ""):
         self.request, self.on_update = request, on_update
         self.coordinator, self.worker_model = coordinator, worker
+        self.tavily_key = tavily_key
         self.lock = threading.Lock()
         self.started = time.monotonic()
         self.run = Run(id=f"run-{uuid.uuid4().hex[:12]}", mode="team", status="running", stage="collect",
@@ -142,34 +152,42 @@ class Team:
 
     def _send(self, state: TeamState, task: Task, attempt: int, feedback: str) -> Send:
         return Send("worker", {"task": task, "snapshot": state["snapshot"], "attempt": attempt, "feedback": feedback,
+                               "found": [f for r in state.get("results", []) if r.task_id == task.id for f in r.found],
                                "others": [t.title for t in state["tasks"] if t.id != task.id]})
 
     def worker(self, job: WorkerJob) -> dict:
         task, snapshot = job["task"], job["snapshot"]
-        mine = [s for s in snapshot.signals if s.id in task.signal_ids]
+        mine = [s for s in snapshot.signals if s.id in task.signal_ids] + job["found"]
         prompt = (f"{format_request(self.request)}\n\n맡은 이슈: {task.title}\n확인할 것: {task.instruction}\n"
                   f"다른 워커가 맡은 이슈: {'; '.join(job['others']) or '없음'}\n\n맡은 신호:\n{format_signals(mine)}")
         if job["feedback"]:
             prompt += f"\n\n[다시 맡긴 이유]\n{job['feedback']}"
         trace = Trace(instruction=prompt, started_at=now_iso())
+        web = (WebSearch(self.tavily_key, self.request.hours, f"w{task.id[1:]}-{job['attempt']}")
+               if self.tavily_key else None)
         result = WorkerResult(task_id=task.id, attempt=job["attempt"], status="failed", trace=trace)
         try:
-            out = self._run_worker(prompt, snapshot, trace)
+            out = self._run_worker(prompt, snapshot.signals + job["found"], trace, web)
             result = result.model_copy(update={"status": "ok", "verdict": out.verdict, "reason": out.reason,
                                                "evidence": out.evidence, "not_found": out.not_found})
         except Exception as exc:  # 워커 하나의 실패가 팀을 멈추지 않게 한다
             trace.error = describe_error(exc)
         trace.ended_at = now_iso()
+        if web:
+            result.found = web.found
         with self.lock:
             self.run.results.append(result)
             self.run.usage.tool_calls += len(trace.tool_calls)
+            self.run.usage.web_searches += sum(c["tool"] == "web_search" for c in trace.tool_calls)
+            self.run.quarantined += web.quarantined if web else []
             self._publish()
         return {"results": [result]}
 
-    def _run_worker(self, prompt: str, snapshot: Snapshot, trace: Trace) -> WorkerOut:
+    def _run_worker(self, prompt: str, signals: list[Signal], trace: Trace,
+                    web: WebSearch | None) -> WorkerOut:
         agent = create_agent(
-            self.worker_model, make_tools(snapshot.signals, trace.tool_calls), system_prompt=WORKER_SYSTEM,
-            middleware=[ToolCallLimitMiddleware(run_limit=WORKER_TOOL_CALLS)], response_format=WorkerOut)
+            self.worker_model, make_tools(signals, trace.tool_calls, web), system_prompt=WORKER_SYSTEM,
+            middleware=limits(WORKER_TOOL_CALLS, WORKER_WEB_SEARCHES if web else 0), response_format=WorkerOut)
         deadline = time.monotonic() + WORKER_TIMEOUT_S
         out = None
         self.check_budget()
@@ -191,7 +209,7 @@ class Team:
         return out
 
     def review(self, state: TeamState) -> dict:
-        signals = {s.id: s for s in state["snapshot"].signals}
+        signals = signal_map(state["snapshot"].signals, state["results"])
         done = {(r.task_id, r.attempt) for r in state.get("reviews", [])}
         new = [review_result(r, signals) for r in state["results"] if (r.task_id, r.attempt) not in done]
         retry = [r.task_id for r in new if not r.passed and r.attempt <= MAX_REDELEGATIONS]
@@ -212,7 +230,7 @@ class Team:
         return sends
 
     def synthesize(self, state: TeamState) -> dict:
-        signals = {s.id: s for s in state["snapshot"].signals}
+        signals = signal_map(state["snapshot"].signals, state["results"])
         reviews = {(r.task_id, r.attempt): r for r in state["reviews"]}
         cards, strength = [], {}
         for task in state["tasks"]:
@@ -254,11 +272,13 @@ class Team:
 
 
 def run_team(request: Request, snapshot: Snapshot | None = None, on_update: Callable[[Run], None] | None = None,
-             models: tuple | None = None, api_key: str | None = None) -> Run:
+             models: tuple | None = None, api_key: str | None = None,
+             tavily_key: str | None = None) -> Run:
     """팀을 끝까지 돌린다. 실패해도 예외 대신 status="failed"인 기록을 돌려준다."""
     settings = get_settings()
     names = list(dict.fromkeys([settings.coordinator_model, settings.worker_model]))
-    team = Team(request, on_update, None, None, " / ".join(names))
+    team = Team(request, on_update, None, None, " / ".join(names),
+                (tavily_key or "").strip() or settings.tavily_api_key)
     try:
         team.coordinator, team.worker_model = models or (make_model(settings.coordinator_model, api_key),
                                                          make_model(settings.worker_model, api_key))

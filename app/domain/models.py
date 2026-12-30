@@ -162,6 +162,7 @@ class Usage(BaseModel):
     input_tokens: int = 0
     output_tokens: int = 0
     tool_calls: int = 0
+    web_searches: int = 0
     elapsed_s: float = 0
 
 

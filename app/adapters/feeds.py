@@ -55,7 +55,6 @@ SOURCES: dict[str, list[Source]] = {
         Source("AI타임스", "AI타임스", "https://www.aitimes.com/rss/allArticle.xml", "aitimes.com", True),
         Source("InfoQ", "InfoQ", "https://feed.infoq.com/", "infoq.com"),
         Source("Simon Willison", "Simon Willison", "https://simonwillison.net/atom/everything/", "simonwillison.net"),
-        Source("GitHub Blog", "GitHub Blog", "https://github.blog/feed/", "github.blog"),
     ],
     "korea": [
         *[Source(f"연합뉴스/{s}", "연합뉴스", f"https://www.yna.co.kr/rss/{s}.xml", "yna.co.kr")
