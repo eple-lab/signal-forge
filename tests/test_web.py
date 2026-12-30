@@ -387,3 +387,17 @@ def test_youtube_key_reaches_runner_and_never_leaks(tmp_path, monkeypatch):
     app.state.jobs.wait()
     assert r.status_code == 202 and got == [user]
     assert user not in c.get("/api/runs/" + r.json()["id"]).text
+
+
+def test_cooldown_uses_cloudflare_address_behind_proxy(tmp_path):
+    def runner(request, **kw):
+        return Run(id="x", request=request, status="done")
+    app = create_app(runner=runner, examples_dir=tmp_path, trust_proxy=True)
+    c = TestClient(app)
+
+    def go(ip, hop):
+        r = c.post("/api/runs", json={"query": "a"}, headers={
+            "x-openai-key": "k" * 30, "cf-connecting-ip": ip, "x-forwarded-for": f"{ip}, {hop}"})
+        app.state.jobs.wait()
+        return r.status_code
+    assert [go("203.0.113.1", "10.0.0.1"), go("203.0.113.1", "10.0.0.2"), go("203.0.113.9", "10.0.0.2")] == [202, 429, 202]

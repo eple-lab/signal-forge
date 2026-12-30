@@ -105,6 +105,11 @@ def create_app(runner=None, examples_dir=None, settings_fn=get_settings, now_fn=
         # 프록시가 마지막에 덧붙인 값을 쓴다. 그래도 주소를 바꿔 가며 부를 수 있으므로
         # 비용의 본 방어는 하루 전체 한도(DEMO_DAILY_RUNS)와 모델 제공사의 지출 한도다.
         if behind_proxy:
+            # Render 앞에는 Cloudflare가 있다. 이 값은 Cloudflare가 직접 덮어써서 접속자가 꾸밀 수 없다.
+            # X-Forwarded-For의 마지막 값으로는 배포 시험에서 60초 제한이 듣지 않았다.
+            real = http.headers.get("cf-connecting-ip", "").strip()
+            if real:
+                return real[:100]
             forwarded = http.headers.get("x-forwarded-for", "").split(",")[-1].strip()
             if forwarded:
                 return forwarded[:100]
