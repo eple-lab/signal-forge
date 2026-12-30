@@ -157,6 +157,21 @@ def test_tools_and_wrapping():
     assert "본문" not in format_signals(SIGNALS)
 
 
+def test_server_tavily_key_only_with_server_key(monkeypatch):
+    monkeypatch.setenv("TAVILY_API_KEY", "server-tavily")
+    used = []
+    real = graph.Team.__init__
+
+    def spy(self, *args):
+        used.append(args[-1])
+        real(self, *args)
+    monkeypatch.setattr(graph.Team, "__init__", spy)
+    empty = snapshot().model_copy(update={"signals": []})
+    for kw in ({"api_key": "user"}, {}, {"api_key": "user", "tavily_key": "mine"}):
+        graph.run_team(Request(query="a"), empty, models=("c", "w"), **kw)
+    assert used == ["", "server-tavily", "mine"]
+
+
 def test_key_from_argument_first(monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "env-key")
     assert make_model("m", "user-key").openai_api_key.get_secret_value() == "user-key"

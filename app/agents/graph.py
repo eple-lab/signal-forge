@@ -277,8 +277,9 @@ def run_team(request: Request, snapshot: Snapshot | None = None, on_update: Call
     """팀을 끝까지 돌린다. 실패해도 예외 대신 status="failed"인 기록을 돌려준다."""
     settings = get_settings()
     names = list(dict.fromkeys([settings.coordinator_model, settings.worker_model]))
-    team = Team(request, on_update, None, None, " / ".join(names),
-                (tavily_key or "").strip() or settings.tavily_api_key)
+    # 접속자가 자기 키로 돌릴 때는 서버의 Tavily 키를 쓰지 않는다(하루 한도 없이 할당량이 나가는 것을 막기 위해)
+    web_key = (tavily_key or "").strip() or ("" if api_key else settings.tavily_api_key)
+    team = Team(request, on_update, None, None, " / ".join(names), web_key)
     try:
         team.coordinator, team.worker_model = models or (make_model(settings.coordinator_model, api_key),
                                                          make_model(settings.worker_model, api_key))
