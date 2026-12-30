@@ -9,7 +9,7 @@
 | [0005](0005-user-key-in-demo.md) | 공개 데모는 사용자의 API 키를 받는다 | eple 결정 |
 | [0006](0006-rss-only.md) | 유튜브 없이 RSS만 쓴다 | 0009로 바뀜 |
 | [0007](0007-tavily-worker-tool.md) | 워커에 Tavily 웹 검색을 준다 | eple 결정 |
-| [0008](0008-verdict-rule.md) | "지켜본다"는 사건 자체가 불확실할 때만 쓴다 | Claude 제안, eple 확인 대기 |
+| [0008](0008-verdict-rule.md) | "지켜본다"는 사건 자체가 불확실할 때만 쓴다 | Claude 제안, eple 확정 |
 | [0009](0009-youtube-as-interest-signal.md) | 유튜브를 관심 신호로 다시 넣는다 | eple 결정 |
 | [0010](0010-no-source-text-in-repo.md) | 공개 저장소에 매체 원문을 두지 않는다 | eple 결정 |
 
