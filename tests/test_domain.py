@@ -7,7 +7,7 @@ import pytest
 from pydantic import ValidationError
 
 from app.domain.checks import build_card, pick_best, review_result
-from app.domain.models import Evidence, Request, Review, Task, WorkerResult
+from app.domain.models import Evidence, Request, Review, SingleOut, Task, WorkerResult
 from tests.helpers import SIGNALS
 
 BY_ID = {s.id: s for s in SIGNALS}
@@ -69,3 +69,12 @@ def test_pick_best():
     assert pick_best([pair(1, False), pair(2, False)])[0].attempt == 2
     assert pick_best([pair(1, False), pair(2, False, "failed")])[0].attempt == 1
     assert pick_best([pair(1, False, "failed"), pair(2, False, "failed")])[0].attempt == 2
+
+
+def test_single_out_moves_misplaced_order_reason():
+    issue = {"title": "가", "verdict": "watch", "reason": "나", "evidence": [], "not_found": []}
+    out = SingleOut.model_validate_json(__import__("json").dumps({"issues": [issue, {"order_reason": "순서"}]}))
+    assert (len(out.issues), out.order_reason) == (1, "순서")
+    for bad in ({"issues": [issue]}, {"issues": [{"order_reason": "x", "title": "y"}]}, {"issues": []}):
+        with pytest.raises(ValidationError):
+            SingleOut.model_validate(bad)

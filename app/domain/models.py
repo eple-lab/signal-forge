@@ -8,10 +8,11 @@
 
 이력
 2026-12-30  eple  처음 작성 — 공통 데이터 형식
+2026-12-30  eple  단일 에이전트 답의 order_reason 자리 실수를 되돌림 (비교가 불공정했음)
 """
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 Field_ = Literal["ai_dev", "korea"]
 Verdict = Literal["cover", "watch", "drop"]
@@ -89,6 +90,16 @@ class IssueOut(WorkerOut):
 class SingleOut(BaseModel):
     issues: list[IssueOut]
     order_reason: str
+
+    @model_validator(mode="before")
+    @classmethod
+    def _move_order_reason(cls, data):
+        """모델이 order_reason을 issues의 마지막 칸에 넣는 일이 잦다. 내용은 그대로 두고 자리만 되돌린다."""
+        if isinstance(data, dict) and "order_reason" not in data and isinstance(data.get("issues"), list):
+            issues = data["issues"]
+            if issues and isinstance(issues[-1], dict) and set(issues[-1]) == {"order_reason"}:
+                return {**data, "issues": issues[:-1], "order_reason": issues[-1]["order_reason"]}
+        return data
 
 
 class OrderOut(BaseModel):
