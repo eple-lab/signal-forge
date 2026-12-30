@@ -1,0 +1,101 @@
+<!doctype html>
+<!--
+  Signal Forge 데모 화면의 뼈대.
+
+  하는 일
+  1. 실행 입력(본인 API 키 포함), 저장된 실행 고르기, 진행 단계, 결과 탭 네 개의 자리를 둔다.
+  2. 글은 app.js가 textContent로만 채운다. 바깥 CDN과 인라인 스크립트는 쓰지 않는다.
+  3. 키 칸에는 name을 두지 않는다. 스크립트가 없어도 주소에 실리지 않게 하기 위해서다.
+
+  근거: docs/01-prd.md 입력과 출력, docs/05-security-and-cost.md 웹과 수집
+
+  이력
+  2026-12-30  eple  처음 작성 — 데모 화면
+-->
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal Forge</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>Signal Forge</h1>
+      <p>지금 뜨는 이슈를 에이전트 팀이 나눠 확인하고, 무엇을 먼저 다룰지 정리합니다.</p>
+    </div>
+    <div class="saved">
+      <label for="saved">저장된 실행</label>
+      <select id="saved"><option value="">불러오는 중…</option></select>
+    </div>
+  </header>
+
+  <main>
+    <form id="form" class="panel form" method="post" novalidate>
+      <div class="f f-query">
+        <label for="query">요청문 <span id="count" class="dim">0/300</span></label>
+        <input id="query" maxlength="300" autocomplete="off" placeholder="예: 이번 주 개발 블로그 글감">
+      </div>
+      <div class="f">
+        <label for="field">분야</label>
+        <select id="field">
+          <option value="ai_dev">AI·개발</option>
+          <option value="korea">국내</option>
+        </select>
+      </div>
+      <div class="f">
+        <label for="hours">기간</label>
+        <select id="hours">
+          <option value="24">최근 24시간</option>
+          <option value="48" selected>최근 48시간</option>
+          <option value="72">최근 72시간</option>
+        </select>
+      </div>
+      <div class="f f-audience">
+        <label for="audience">독자</label>
+        <input id="audience" maxlength="50" autocomplete="off" placeholder="일반 독자">
+      </div>
+      <button id="run" type="submit" class="primary" disabled>실행하기</button>
+      <div class="f f-key">
+        <label for="key">OpenAI API 키 <span id="key-need" class="dim"></span></label>
+        <input id="key" type="password" maxlength="300" autocomplete="off" spellcheck="false" aria-describedby="key-help">
+      </div>
+      <div class="f f-tavily">
+        <label for="tavily">Tavily 키 <span class="dim">(선택, 없으면 RSS만으로 실행)</span></label>
+        <input id="tavily" type="password" maxlength="300" autocomplete="off" spellcheck="false" aria-describedby="key-help">
+      </div>
+      <p id="key-help" class="dim key-help">키는 이 실행에만 쓰고 저장하지 않습니다. 지출 한도를 정한 키를 권합니다.</p>
+      <p class="hint"><span id="why" role="status" aria-live="polite">실행할 수 있는지 확인하는 중입니다.</span>
+        <span class="dim">이름, 연락처 같은 개인정보는 넣지 마세요.</span></p>
+    </form>
+
+    <div id="notice" class="notice" role="alert" hidden></div>
+
+    <section id="result" aria-labelledby="result-title" hidden>
+      <div class="headline">
+        <span id="source" class="tag"></span>
+        <h2 id="result-title" tabindex="-1"></h2>
+        <button id="back" type="button" hidden>진행 중인 실행 보기 →</button>
+        <p id="meta" class="dim"></p>
+      </div>
+      <ol id="stages" class="stages" aria-label="진행 단계"></ol>
+      <p id="progress" class="dim" role="status" aria-live="polite"></p>
+      <div id="alerts"></div>
+      <div class="tabs" role="tablist" aria-label="결과 보기">
+        <button type="button" role="tab" id="tab-board" aria-controls="p-board">우선순위 보드</button>
+        <button type="button" role="tab" id="tab-team" aria-controls="p-team">팀이 일한 과정</button>
+        <button type="button" role="tab" id="tab-time" aria-controls="p-time">시간 막대</button>
+        <button type="button" role="tab" id="tab-usage" aria-controls="p-usage">사용량·경고</button>
+      </div>
+      <div id="p-board" role="tabpanel" aria-labelledby="tab-board"></div>
+      <div id="p-team" role="tabpanel" aria-labelledby="tab-team" hidden></div>
+      <div id="p-time" role="tabpanel" aria-labelledby="tab-time" hidden></div>
+      <div id="p-usage" role="tabpanel" aria-labelledby="tab-usage" hidden></div>
+    </section>
+    <p id="empty" class="panel dim">아직 저장된 실행이 없습니다. 위에 요청문을 적고 실행하면 결과가 여기에 나옵니다.</p>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
